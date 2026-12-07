@@ -56,6 +56,7 @@ const optLabelFrom = (opts, v) => (opts || []).find(o => o.v === v)?.label ?? v;
 function cellText(c, v) { if (empty(v)) return null; if (c.select) { const s = c.select.find(x => x[0] === v); return s ? s[1] : v; } return v; }
 
 /** Prüft Antworten auf Formregeln (z. B. "bis zu drei"). Gibt Liste von Fehlern { itemId, page, msg } zurück. */
+const toNum = (x) => Number(String(x).replace(/ca\.?|circa|m²|qm|m2|jahre?|ungefähr|~/gi, '').replace(',', '.').trim());
 export function validate(q, answers = {}) {
   const errors = [];
   for (const { page, item } of allItems(q, { internal: false })) {
@@ -63,7 +64,7 @@ export function validate(q, answers = {}) {
     if (item.required && empty(v)) errors.push({ itemId: item.id, page: page.id, msg: 'Diese Angabe ist erforderlich.' });
     if (item.type === 'multi' && item.max && Array.isArray(v) && v.length > item.max) errors.push({ itemId: item.id, page: page.id, msg: `Bitte höchstens ${item.max} Aspekte auswählen.` });
     if (item.type === 'matrix' && item.star && (answers[item.id + ':star'] || []).length > item.star.max) errors.push({ itemId: item.id, page: page.id, msg: `Bitte höchstens ${item.star.max} Prioritäten markieren.` });
-    if (item.type === 'fields') for (const f of item.fields) { const x = v?.[f.id]; if (f.input === 'number' && !empty(x) && !(Number(x) >= 0 && Number(x) < 100000)) errors.push({ itemId: item.id, page: page.id, msg: `${f.label.replace(/:$/, '')}: bitte eine Zahl angeben.` }); }
+    if (item.type === 'fields') for (const f of item.fields) { const x = v?.[f.id]; if (f.input === 'number' && !empty(x) && !(toNum(x) >= 0 && toNum(x) < 100000)) errors.push({ itemId: item.id, page: page.id, msg: `${f.label.replace(/:$/, '')}: bitte eine Zahl angeben.` }); }
   }
   return errors;
 }

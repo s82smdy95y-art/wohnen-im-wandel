@@ -184,10 +184,13 @@ function viewReview() {
   frame(
     h('div.section-head.stack', {}, h('h2', {}, 'Übersicht vor dem Absenden'),
       h('p', {}, `Sie haben ${cnt.n} von ${cnt.total} Fragen beantwortet. Über „Bearbeiten“ können Sie jede Angabe korrigieren.`)),
+    errs.length ? h('div.box.stack', {}, h('p', {}, h('strong', {}, 'Bitte kurz prüfen:')),
+      errs.map(e => { const i = S.q.pages.findIndex(p => p.id === e.page); const it = S.q.pages[i]?.items.find(x => x.id === e.itemId); return h('div', {}, h('p', {}, `${it?.nr && it.nr !== '00' ? it.nr + ' ' : ''}${it?.label || ''} – ${e.msg}`), h('button.btn.secondary.small', { type: 'button', onclick: () => viewPage(i) }, 'Zur Frage')); }),
+      h('p.small', {}, 'Sie können auch ohne Korrektur absenden.')) : null,
     pages,
-    h('div.box', { style: { marginTop: '40px' } }, h('p', {}, 'Nach dem Absenden wird Ihre Antwort-Nachricht für WhatsApp vorbereitet.'), errs.length ? h('p.errmsg', { role: 'alert' }, 'Bitte korrigieren Sie zuerst die markierten Angaben.') : null),
+    h('div.box', { style: { marginTop: '40px' } }, h('p', {}, 'Nach dem Absenden wird Ihre Antwort-Nachricht für WhatsApp vorbereitet.'), errs.length ? h('p.small', {}, 'Hinweise oben können Sie korrigieren – Absenden geht aber auch so.') : null),
     h('div.nav', {}, h('button.btn.secondary', { type: 'button', onclick: () => viewPage(S.q.pages.length - 1) }, 'Zurück'),
-      h('div.right', {}, h('button.btn', { type: 'button', disabled: errs.length > 0, onclick: () => { S.done = new Date().toISOString(); persist(); viewSend(); } }, 'Absenden'))));
+      h('div.right', {}, h('button.btn', { type: 'button', onclick: () => { S.done = new Date().toISOString(); persist(); viewSend(); } }, 'Absenden'))));
 }
 
 // ---------- Nachricht erzeugen ----------
