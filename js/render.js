@@ -22,7 +22,7 @@ export function renderItem(item, A, ctx) {
   const body = h('div.q-body');
   const W = widgets[item.type]; if (W) W(item, A, ctx, body, wrap);
   if (body.childNodes.length) wrap.append(body);
-  if (ctx.errors?.[item.id]) wrap.append(h('p.errmsg', { role: 'alert' }, ctx.errors[item.id]));
+  if (ctx.errors?.[item.id]) { wrap.classList.add('error'); const m = h('p.errmsg', { role: 'alert' }, ctx.errors[item.id]); const clearErr = () => { wrap.classList.remove('error'); m.remove(); delete ctx.errors[item.id]; wrap.removeEventListener('input', clearErr); wrap.removeEventListener('change', clearErr); }; wrap.addEventListener('input', clearErr); wrap.addEventListener('change', clearErr); const after = wrap.querySelector(':scope > .q-label, :scope > legend, :scope > h3, :scope > label'); after ? after.after(m) : wrap.prepend(m); }
   return wrap;
 }
 

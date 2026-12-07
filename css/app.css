@@ -53,7 +53,7 @@ small, .small { font-size: var(--fs-s); }
 .q.indent .q-body, .q.indent .hint, .q.indent .explain { margin-left: calc(var(--u) * 7); }
 .q.child { padding-top: calc(var(--u) * 1); border-bottom: 0; }
 .desc { margin-top: calc(var(--u) / 2); }
-.q.error { box-shadow: inset 4px 0 0 var(--black); padding-left: calc(var(--u) * 2); }
+.q.error { box-shadow: inset 6px 0 0 #c00000; padding-left: calc(var(--u) * 2); background: #fff4f4; } .q.error .errmsg { color: #c00000; }
 .errmsg { font-weight: 700; margin-top: var(--u); }
 .errmsg::before { content: "Hinweis: "; }
 
