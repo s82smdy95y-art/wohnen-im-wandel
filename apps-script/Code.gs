@@ -1,7 +1,7 @@
 // WOHNEN IM WANDEL – Empfänger für die Befragung (Google Apps Script, kostenlos).
 //
 // Einrichtung (einmalig):
-// 1. Neues Google Sheet anlegen → Erweiterungen → Apps Script → diesen Code einfügen → Speichern.
+// 1. script.google.com → Neues Projekt (oder im Google Sheet: Erweiterungen → Apps Script) → diesen Code einfügen → Speichern.
 // 2. Bereitstellen → Neue Bereitstellung → Typ „Web-App“ → Ausführen als: „Ich“, Zugriff: „Jeder“ → Bereitstellen.
 // 3. Die angezeigte Web-App-URL (endet auf /exec) in js/config.js bei ENDPOINT eintragen.
 //
@@ -11,6 +11,7 @@
 // einlesen; bereits importierte Interviews werden dort automatisch übersprungen.
 
 const ORDNER = 'Wohnen im Wandel – Antworten';
+const TABELLE = 'Wohnen im Wandel – Antworten';
 const SAMMEL = 'ALLE_ANTWORTEN_import.txt';
 const MAX_BYTES = 3 * 1024 * 1024;
 
@@ -58,8 +59,21 @@ function doPost(e) {
 // Aufruf der URL im Browser: zeigt nur, dass der Empfänger läuft (keine Daten).
 function doGet() { return antwort({ ok: true, dienst: 'Wohnen im Wandel – Empfänger' }); }
 
+// Einmal im Editor ausführen (▷ Ausführen): fragt die Google-Berechtigungen ab und legt Tabelle und Ordner an.
+function einrichten() { blattHolen(); ordnerHolen(ORDNER, DriveApp.getRootFolder()); }
+
 function blattHolen() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  // Im Sheet angelegt: diese Tabelle. Als eigenes Projekt: Tabelle gleichen Namens in Drive suchen oder anlegen.
+  let ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) {
+    const id = PropertiesService.getScriptProperties().getProperty('TABELLE_ID');
+    if (id) { try { ss = SpreadsheetApp.openById(id); } catch (x) { ss = null; } }
+    if (!ss) {
+      const it = DriveApp.getFilesByName(TABELLE);
+      ss = it.hasNext() ? SpreadsheetApp.open(it.next()) : SpreadsheetApp.create(TABELLE);
+      PropertiesService.getScriptProperties().setProperty('TABELLE_ID', ss.getId());
+    }
+  }
   let b = ss.getSheetByName('Antworten');
   if (!b) {
     b = ss.insertSheet('Antworten', 0);
