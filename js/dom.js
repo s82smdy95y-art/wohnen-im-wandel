@@ -1,7 +1,9 @@
 // Kleine DOM-Hilfen (kein Framework, keine externen Abhängigkeiten)
 export function h(tag, attrs = {}, ...kids) {
-  const [t, ...cls] = tag.split('.');
+  const [t0, ...cls] = tag.split('.');
+  const [t, id] = t0.split('#'); // „p#name.klasse“: Safari lehnt „#“ im Elementnamen ab
   const el = document.createElement(t || 'div');
+  if (id) el.id = id;
   if (cls.length) el.className = cls.join(' ');
   for (const [k, v] of Object.entries(attrs || {})) {
     if (v === undefined || v === null || v === false) continue;

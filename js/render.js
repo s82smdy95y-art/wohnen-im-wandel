@@ -1,5 +1,5 @@
 // Darstellung der Fragebogenelemente. Antworten werden in `A` (Objekt) gehalten; `changed()` speichert.
-import { h } from './dom.js?v=20261207c';
+import { h } from './dom.js?v=20261207d';
 let uid = 0; const nid = (p) => `${p}-${++uid}`;
 
 export function renderItem(item, A, ctx) {
