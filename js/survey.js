@@ -1,11 +1,12 @@
 // WOHNEN IM WANDEL – öffentliche Befragung.
-// Antworten werden auf dem Gerät zwischengespeichert und mit „Absenden“ direkt an Kens Google-Formular übermittelt
-// (in Teilstücken „WIWP.<schlüssel>.<k>.<n>.<daten>“, weil ein Formularfeld nur ca. 30.000 Zeichen annimmt).
+// Antworten werden auf dem Gerät zwischengespeichert und mit „Absenden“ direkt übermittelt:
+// 1) als E-Mail an Ken (Web3Forms) – Mailtext in der Verwaltung unter „Import“ einfügen;
+// 2) zur Sicherung an Kens Google-Formular (in Teilstücken „WIWP.<schlüssel>.<k>.<n>.<daten>“, max. ca. 30.000 Zeichen je Feld).
 // Der private Verwaltungsbereich setzt die Teilstücke beim Import wieder zu den WIW1-Codes zusammen.
 import { h, $, clear, fmtDate } from './dom.js';
 import { renderItem } from './render.js';
 import { flatten, validate, answeredCount } from './answers.js';
-import { CONTACT, FORM } from './config.js';
+import { CONTACT, FORM, MAIL } from './config.js';
 
 const app = $('#app');
 const LS = 'wiw_umfrage_v1';
@@ -80,7 +81,7 @@ function viewConsent() {
     h('div.section-head.stack', {}, h('h2', {}, 'Kurz vorab'),
       h('p', {}, 'Die Befragung gehört zur Masterthesis „Das Haus wird mehr.“ von Ken Venâncio an der HafenCity Universität Hamburg. Die Teilnahme ist freiwillig; Namen oder Adressen werden nicht abgefragt.')),
     h('dl.kv', { style: { marginTop: '24px' } },
-      h('dt', {}, 'Was passiert mit den Antworten?'), h('dd', {}, 'Sie werden beim Absenden direkt an Ken übermittelt, in seinem Google-Konto gespeichert und für die Thesis ausgewertet – auch mit Unterstützung von KI (Claude). Veröffentlicht werden nur zusammengefasste Ergebnisse ohne Namen.'),
+      h('dt', {}, 'Was passiert mit den Antworten?'), h('dd', {}, 'Sie werden beim Absenden direkt an Ken übermittelt (per E-Mail über den Dienst Web3Forms und zur Sicherung in sein Google-Konto) und für die Thesis ausgewertet – auch mit Unterstützung von KI (Claude). Veröffentlicht werden nur zusammengefasste Ergebnisse ohne Namen.'),
       h('dt', {}, 'Fotos'), h('dd', {}, 'Freiwillig. Bitte keine Gesichter oder Hausnummern fotografieren. Standortdaten der Fotos werden automatisch entfernt.'),
       h('dt', {}, 'Löschung'), h('dd', {}, `Die Angaben werden spätestens 6 Monate nach der Teilnahme gelöscht – auf Wunsch jederzeit früher: kurze Nachricht an Ken (${CONTACT.email}).`)),
     h('div.stack', { style: { marginTop: '32px' } },
@@ -257,11 +258,12 @@ async function viewSend() {
       // Nur die Codes übertragen (Zeichen A–Z, 0–9, . _ -), getrennt durch „~“
       const codes = [main, ...(S.consent.fotos ? photos.map(p => p.text) : [])].map(t => t.slice(t.indexOf('WIW1.'))).join('~');
       const key = S.id + '-' + Math.random().toString(36).slice(2, 6).toUpperCase().replace(/[^A-Z0-9]/g, 'X');
+      const mailOk = await sendMail(main, codes).catch(() => false);
       const size = 25000; const n = Math.ceil(codes.length / size);
       for (let k = 0; k < n; k++) {
         state.textContent = n > 1 ? `Wird gesendet … (${k + 1} von ${n}) – bitte die Seite geöffnet lassen.` : 'Wird gesendet … bitte die Seite geöffnet lassen.';
         const part = `WIWP.${key}.${k + 1}.${n}.${codes.slice(k * size, (k + 1) * size)}`;
-        await sendPart(part);
+        try { await sendPart(part); } catch (e) { if (!mailOk) throw e; break; }
       }
       S.sent = new Date().toISOString(); persist(); viewThanks();
     } catch (e) {
@@ -278,6 +280,27 @@ async function viewSend() {
     }
   }
   submit();
+}
+
+async function sendMail(main, codes) {
+  // Erst komplett mit Fotos; ist das zu groß, nur die Antworten (Fotos liegen dann im Google-Formular)
+  if (await sendMailOnce(main, codes.replace(/~/g, '\n\n'), '')) return true;
+  const n = (codes.match(/~/g) || []).length;
+  return n ? sendMailOnce(main, main.slice(main.indexOf('WIW1.')), `Hinweis: Die ${n} Foto(s) waren zu groß für diese Mail. Sie liegen im Google-Formular (Antworten herunterladen → Verwaltung → Import).`) : false;
+}
+async function sendMailOnce(main, body, note) {
+  const head = main.slice(0, main.indexOf('WIW1.')).replace(/Dazu \d+ Foto-Nachricht(en)?\.\n/, '').replace('Bitte unverändert senden.', '').trim();
+  const message = `${head}\n${note ? '\n' + note + '\n' : ''}\nSo importieren: Text dieser Mail lang drücken → „Alles auswählen“ → „Kopieren“ → Verwaltung → Import → einfügen → „Importieren“.\n\n${body}`;
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 60000);
+  try {
+    // FormData statt JSON: einfache Anfrage ohne CORS-Vorabprüfung
+    const fd = new FormData();
+    fd.append('access_key', MAIL.key); fd.append('subject', `Wohnen im Wandel – Antworten ${S.id}${S.test ? ' (TEST)' : ''}`);
+    fd.append('from_name', 'Wohnen im Wandel – Befragung'); fd.append('message', message);
+    const r = await fetch(MAIL.url, { method: 'POST', headers: { Accept: 'application/json' }, body: fd, signal: ctl.signal });
+    const j = await r.json().catch(() => ({}));
+    return !!j.success;
+  } catch { return false; } finally { clearTimeout(t); }
 }
 
 // Google-Formulare antworten ohne CORS-Freigabe: Die Antwort ist nicht lesbar, ein Netzwerkfehler wird aber erkannt.
