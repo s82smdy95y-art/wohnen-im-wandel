@@ -1,10 +1,11 @@
 // WOHNEN IM WANDEL – öffentliche Befragung.
-// Antworten werden auf dem Gerät zwischengespeichert und mit „Absenden“ direkt an Kens Google-Empfänger
-// (apps-script/Code.gs) übermittelt. Der Code darin wird im privaten Verwaltungsbereich eingelesen.
+// Antworten werden auf dem Gerät zwischengespeichert und mit „Absenden“ direkt an Kens Google-Formular übermittelt
+// (in Teilstücken „WIWP.<schlüssel>.<k>.<n>.<daten>“, weil ein Formularfeld nur ca. 30.000 Zeichen annimmt).
+// Der private Verwaltungsbereich setzt die Teilstücke beim Import wieder zu den WIW1-Codes zusammen.
 import { h, $, clear, fmtDate } from './dom.js';
 import { renderItem } from './render.js';
 import { flatten, validate, answeredCount } from './answers.js';
-import { CONTACT, ENDPOINT } from './config.js';
+import { CONTACT, FORM } from './config.js';
 
 const app = $('#app');
 const LS = 'wiw_umfrage_v1';
@@ -253,17 +254,15 @@ async function viewSend() {
     state.textContent = 'Wird gesendet … bitte die Seite geöffnet lassen.';
     try {
       const { main, photos } = await messages();
-      const consentFotos = !!S.consent.fotos;
-      const body = JSON.stringify({ id: S.id, test: S.test, submitted: S.done,
-        text: [main, ...(consentFotos ? photos.map(p => p.text) : [])].join('\n\n'),
-        photos: consentFotos ? S.photos.map(p => ({ slot: p.slot, b64: p.data.split(',')[1] })) : [] });
-      if (!ENDPOINT) throw new Error('Empfänger nicht eingerichtet');
-      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 90000);
-      // text/plain: kein CORS-Vorabcheck nötig
-      const r = await fetch(ENDPOINT, { method: 'POST', body, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, redirect: 'follow', signal: ctl.signal });
-      clearTimeout(t);
-      const res = await r.json();
-      if (!res.ok) throw new Error(res.error || 'Fehler');
+      // Nur die Codes übertragen (Zeichen A–Z, 0–9, . _ -), getrennt durch „~“
+      const codes = [main, ...(S.consent.fotos ? photos.map(p => p.text) : [])].map(t => t.slice(t.indexOf('WIW1.'))).join('~');
+      const key = S.id + '-' + Math.random().toString(36).slice(2, 6).toUpperCase().replace(/[^A-Z0-9]/g, 'X');
+      const size = 25000; const n = Math.ceil(codes.length / size);
+      for (let k = 0; k < n; k++) {
+        state.textContent = n > 1 ? `Wird gesendet … (${k + 1} von ${n}) – bitte die Seite geöffnet lassen.` : 'Wird gesendet … bitte die Seite geöffnet lassen.';
+        const part = `WIWP.${key}.${k + 1}.${n}.${codes.slice(k * size, (k + 1) * size)}`;
+        await sendPart(part);
+      }
       S.sent = new Date().toISOString(); persist(); viewThanks();
     } catch (e) {
       back.disabled = false;
@@ -279,6 +278,18 @@ async function viewSend() {
     }
   }
   submit();
+}
+
+// Google-Formulare antworten ohne CORS-Freigabe: Die Antwort ist nicht lesbar, ein Netzwerkfehler wird aber erkannt.
+async function sendPart(text) {
+  for (let attempt = 1; ; attempt++) {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 60000);
+    try {
+      await fetch(FORM.url, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ [FORM.field]: text }), signal: ctl.signal });
+      return;
+    } catch (e) { if (attempt >= 3) throw e; await new Promise(r => setTimeout(r, 1500 * attempt)); }
+    finally { clearTimeout(t); }
+  }
 }
 
 function viewThanks() {
