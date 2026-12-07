@@ -3,10 +3,10 @@
 // 1) als E-Mail an Ken (Web3Forms) – Mailtext in der Verwaltung unter „Import“ einfügen;
 // 2) zur Sicherung an Kens Google-Formular (in Teilstücken „WIWP.<schlüssel>.<k>.<n>.<daten>“, max. ca. 30.000 Zeichen je Feld).
 // Der private Verwaltungsbereich setzt die Teilstücke beim Import wieder zu den WIW1-Codes zusammen.
-import { h, $, clear, fmtDate } from './dom.js?v=20261207b';
-import { renderItem } from './render.js?v=20261207b';
-import { flatten, validate, answeredCount } from './answers.js?v=20261207b';
-import { CONTACT, FORM, MAIL } from './config.js?v=20261207b';
+import { h, $, clear, fmtDate } from './dom.js?v=20261207c';
+import { renderItem } from './render.js?v=20261207c';
+import { flatten, validate, answeredCount } from './answers.js?v=20261207c';
+import { CONTACT, FORM, MAIL } from './config.js?v=20261207c';
 
 const app = $('#app');
 const LS = 'wiw_umfrage_v1';
@@ -90,9 +90,11 @@ function viewConsent() {
     ),
     h('div.nav', {}, h('button.btn.secondary', { type: 'button', onclick: viewStart }, 'Zurück'),
       h('div.right', {}, h('button.btn', { type: 'button', onclick: () => {
-        c.teilnahme = true;
-        if (!S.id) { S.id = newId(); S.started = new Date().toISOString(); }
-        S.consent = { ...c, zeit: new Date().toISOString() }; persist(); viewPage(0);
+        try {
+          c.teilnahme = true;
+          if (!S.id) { S.id = newId(); S.started = new Date().toISOString(); }
+          S.consent = { ...c, zeit: new Date().toISOString() }; persist(); viewPage(0);
+        } catch (e) { (window.wiwErr || console.error)('Start: ' + (e && e.message || e) + (e && e.stack ? ' | ' + String(e.stack).split('\n')[0] : '')); }
       } }, 'Einverstanden und beginnen'))));
 }
 
@@ -325,7 +327,7 @@ function viewThanks() {
 
 // ---------- Start ----------
 (async function init() {
-  try { S.q = await (await fetch('./questionnaire.json?v=20261207b')).json(); }
+  try { S.q = await (await fetch('./questionnaire.json?v=20261207c')).json(); }
   catch { app.textContent = 'Die Befragung konnte nicht geladen werden. Bitte laden Sie die Seite neu.'; return; }
   S.test = location.hash === '#test';
   // Zurück-Taste des Geräts/Browsers: einen Schritt zurück innerhalb der Befragung statt die Seite zu verlassen
