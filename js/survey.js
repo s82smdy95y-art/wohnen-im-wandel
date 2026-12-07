@@ -198,8 +198,10 @@ const b64url = (bytes) => { let s = ''; for (let i = 0; i < bytes.length; i += 0
 async function pack(obj) {
   const raw = new TextEncoder().encode(JSON.stringify(obj));
   if (typeof CompressionStream === 'undefined') return 'J' + b64url(raw);
-  const out = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
-  return 'Z' + b64url(out);
+  try {
+    const out = new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());
+    return 'Z' + b64url(out);
+  } catch { return 'J' + b64url(raw); } // ältere Browser: unkomprimiert
 }
 async function messages() {
   const payload = { v: 1, id: S.id, qv: S.q.version, test: S.test, started: S.started, submitted: S.done, consent: S.consent, answers: S.answers, photos: S.photos.map(p => ({ slot: p.slot, w: p.w, h: p.h })) };
