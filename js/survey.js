@@ -113,6 +113,7 @@ async function shrink(file) {
   }
   throw new Error('Das Foto ist zu groß. Bitte ein anderes wählen.');
 }
+const photoDraws = new Set(); // alle Foto-Felder der aktuellen Seite
 function photoWidget(item, body) {
   const slot = item.type === 'sketch' ? 'skizze' : String(item.slot);
   const label = item.type === 'sketch' ? 'Skizze' : 'Foto';
@@ -123,7 +124,7 @@ function photoWidget(item, body) {
     clear(box);
     if (!S.consent.fotos) {
       const i = h('input', { type: 'checkbox', id: 'pc-' + slot });
-      i.addEventListener('change', () => { if (i.checked) { S.consent.fotos = true; persist(); draw(); } });
+      i.addEventListener('change', () => { if (i.checked) { S.consent.fotos = true; persist(); photoDraws.forEach(d => d()); } });
       box.append(h('p.small', {}, 'Für Fotos ist Ihr Einverständnis nötig:'), h('label.opt', { for: i.id }, i, h('span.ol', {}, 'Ich bin einverstanden, dass meine Fotos für die Thesis verwendet werden.')));
       return;
     }
@@ -140,12 +141,12 @@ function photoWidget(item, body) {
     try { const r = await shrink(f); S.photos = S.photos.filter(p => p.slot !== slot).concat([{ slot, ...r }]); persist(); draw(); msg.textContent = 'Bild hinzugefügt.'; }
     catch (e) { msg.textContent = e.message; }
   };
-  draw(); body.append(box);
+  photoDraws.add(draw); draw(); body.append(box);
 }
 
 // ---------- Fragebogenseiten ----------
 function viewPage(i) {
-  S.step = 'page'; S.page = i; persist();
+  S.step = 'page'; S.page = i; persist(); photoDraws.clear();
   const p = S.q.pages[i]; const n = S.q.pages.length;
   const content = h('div'); let lastNr = null;
   for (const it of p.items) {
@@ -263,7 +264,7 @@ async function viewSend() {
     canShare ? h('p', {}, 'Tippen Sie auf „Jetzt senden“. Wählen Sie dann „WhatsApp“ und Ken als Empfänger – und senden. Ihre Antworten und Fotos stecken zusammen in einer Datei.')
       : h('p', {}, 'Tippen Sie auf „Datei speichern“ und schicken Sie die Datei Ken per WhatsApp (Büroklammer bzw. Plus → Dokument) oder per E-Mail. Ihre Antworten und Fotos stecken zusammen in dieser einen Datei.'),
     h('div.btnrow', {}, canShare ? h('button.btn', { type: 'button', onclick: async () => {
-      try { await navigator.share({ files: [file], title: 'Wohnen im Wandel – ' + S.id }); shareState.textContent = '✓ Geteilt. Vielen Dank!'; }
+      try { await navigator.share({ files: [file] }); /* nur die Datei – mit Zusatztext verschickt WhatsApp am iPhone teils nur den Text */ shareState.textContent = '✓ Geteilt. Vielen Dank!'; }
       catch (e) { if (e?.name !== 'AbortError') shareState.textContent = 'Das hat nicht geklappt. Bitte „Datei speichern“ oder die andere Möglichkeit unten nutzen.'; }
     } }, 'Jetzt senden (WhatsApp)') : null,
       h('a.btn' + (canShare ? '.secondary' : ''), { href: URL.createObjectURL(file), download: file.name }, 'Datei speichern')),
@@ -289,5 +290,15 @@ async function viewSend() {
   try { S.q = await (await fetch('./questionnaire.json')).json(); }
   catch { app.textContent = 'Die Befragung konnte nicht geladen werden. Bitte laden Sie die Seite neu.'; return; }
   S.test = location.hash === '#test';
+  // Zurück-Taste des Geräts/Browsers: einen Schritt zurück innerhalb der Befragung statt die Seite zu verlassen
+  history.replaceState({ wiw: 'base' }, ''); history.pushState({ wiw: 'app' }, '');
+  window.addEventListener('popstate', () => {
+    if (S.step === 'start') { history.back(); return; }
+    history.pushState({ wiw: 'app' }, '');
+    if (S.step === 'consent') viewStart();
+    else if (S.step === 'page') S.page > 0 ? viewPage(S.page - 1) : viewConsent();
+    else if (S.step === 'review') viewPage(S.q.pages.length - 1);
+    else if (S.step === 'send') { S.done = null; persist(); viewReview(); }
+  });
   viewStart();
 })();
