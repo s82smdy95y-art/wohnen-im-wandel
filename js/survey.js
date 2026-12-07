@@ -206,6 +206,29 @@ async function messages() {
   const photos = S.photos.map(p => ({ slot: p.slot, text: `WOHNEN IM WANDEL – ${p.slot === 'skizze' ? 'Skizze' : 'Foto ' + p.slot} zu ${S.id}\n\nWIW1.F.${S.id}.${p.slot}.${p.data.split(',')[1].replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}` }));
   return { main, photos };
 }
+// ---------- Alles in EINER Datei (ZIP: Code-Datei für den Import + Fotos zum Ansehen) ----------
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = (b) => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zip(files) { // [{name, data: Uint8Array}] – unkomprimiert gespeichert (Fotos und Code sind schon komprimiert)
+  const enc = new TextEncoder(); const parts = []; const central = []; let off = 0;
+  const d = new Date(); const dosT = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), dosD = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  for (const f of files) {
+    const name = enc.encode(f.name); const crc = crc32(f.data); const n = f.data.length;
+    const lh = new DataView(new ArrayBuffer(30)); lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(10, dosT, true); lh.setUint16(12, dosD, true); lh.setUint32(14, crc, true); lh.setUint32(18, n, true); lh.setUint32(22, n, true); lh.setUint16(26, name.length, true);
+    parts.push(new Uint8Array(lh.buffer), name, f.data);
+    const ch = new DataView(new ArrayBuffer(46)); ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(12, dosT, true); ch.setUint16(14, dosD, true); ch.setUint32(16, crc, true); ch.setUint32(20, n, true); ch.setUint32(24, n, true); ch.setUint16(28, name.length, true); ch.setUint32(42, off, true);
+    central.push(new Uint8Array(ch.buffer), name); off += 30 + name.length + n;
+  }
+  const csize = central.reduce((a, x) => a + x.length, 0);
+  const end = new DataView(new ArrayBuffer(22)); end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, csize, true); end.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(end.buffer)], { type: 'application/zip' });
+}
+async function bundle() {
+  const { main, photos } = await messages(); const enc = new TextEncoder();
+  const files = [{ name: `${S.id}_import.txt`, data: enc.encode([main, ...photos.map(p => p.text)].join('\n\n')) }];
+  for (const p of S.photos) files.push({ name: `${S.id}_${p.slot === 'skizze' ? 'skizze' : 'foto_' + p.slot}.jpg`, data: Uint8Array.from(atob(p.data.split(',')[1]), c => c.charCodeAt(0)) });
+  return new File([zip(files)], `Wohnen-im-Wandel_${S.id}${S.test ? '_TEST' : ''}.zip`, { type: 'application/zip' });
+}
 const waLink = (text) => `https://wa.me/${CONTACT.whatsapp || ''}?text=${encodeURIComponent(text)}`;
 
 async function viewSend() {
@@ -227,11 +250,29 @@ async function viewSend() {
       status, ta);
   };
   const total = 1 + photos.length;
+  const file = await bundle().catch(() => null);
+  const canShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
+  const shareState = h('p', { 'aria-live': 'polite', style: { fontWeight: '700' } });
+  const oneStep = file ? h('section.box.stack', { style: { marginTop: '24px' } },
+    h('h3', {}, 'Senden – alles in einer Nachricht'),
+    canShare ? h('p', {}, 'Tippen Sie auf „Jetzt senden“. Wählen Sie dann „WhatsApp“ und Ken als Empfänger – und senden. Ihre Antworten und Fotos stecken zusammen in einer Datei.')
+      : h('p', {}, 'Tippen Sie auf „Datei speichern“ und schicken Sie die Datei Ken per WhatsApp (Büroklammer bzw. Plus → Dokument) oder per E-Mail. Ihre Antworten und Fotos stecken zusammen in dieser einen Datei.'),
+    h('div.btnrow', {}, canShare ? h('button.btn', { type: 'button', onclick: async () => {
+      try { await navigator.share({ files: [file], title: 'Wohnen im Wandel – ' + S.id }); shareState.textContent = '✓ Geteilt. Vielen Dank!'; }
+      catch (e) { if (e?.name !== 'AbortError') shareState.textContent = 'Das hat nicht geklappt. Bitte „Datei speichern“ oder die andere Möglichkeit unten nutzen.'; }
+    } }, 'Jetzt senden (WhatsApp)') : null,
+      h('a.btn' + (canShare ? '.secondary' : ''), { href: URL.createObjectURL(file), download: file.name }, 'Datei speichern')),
+    shareState) : null;
   frame(
+
     h('div.section-head.stack', {}, h('h2', {}, 'Fast geschafft – bitte jetzt senden'),
-      h('p', {}, `Ihre Antworten sind fertig vorbereitet (Interview ${S.id}). Damit sie bei Ken ankommen, senden Sie ${total > 1 ? `die folgenden ${total} Nachrichten` : 'die folgende Nachricht'} per WhatsApp. Der lange Code am Ende enthält Ihre Antworten – bitte nicht verändern.`)),
-    block('Antworten', main, 1, total),
-    photos.map((p, k) => block(p.slot === 'skizze' ? 'Skizze' : `Foto ${p.slot}`, p.text, k + 2, total)),
+      h('p', {}, `Ihre Antworten sind fertig vorbereitet (Interview ${S.id}).`)),
+    oneStep,
+    (() => {
+      const alt = h('div.stack', {}, h('p.small', {}, `Als Textnachricht${total > 1 ? `en (${total} Stück)` : ''}: Der lange Code enthält Ihre Antworten – bitte nicht verändern.`), block('Antworten', main, 1, total), photos.map((p, k) => block(p.slot === 'skizze' ? 'Skizze' : `Foto ${p.slot}`, p.text, k + 2, total)));
+      return oneStep ? h('details', { style: { marginTop: '24px' } }, h('summary', {}, 'Klappt nicht? Andere Möglichkeit'), alt) : alt;
+    })(),
+
     h('div.notice.small', { style: { marginTop: '24px' } }, `Kein WhatsApp? Dann den Text per E-Mail an ${CONTACT.email} schicken. `, h('a', { href: `mailto:${CONTACT.email}?subject=${encodeURIComponent('Wohnen im Wandel – ' + S.id)}` }, 'E-Mail öffnen')),
     h('div.section-head.stack', { style: { marginTop: '40px' } }, h('h3', {}, 'Vielen Dank für Ihre Teilnahme!'),
       h('p.small', {}, 'Diese Seite bleibt auf Ihrem Gerät gespeichert. Sie können sie erneut öffnen, falls eine Nachricht nicht angekommen ist.')),
