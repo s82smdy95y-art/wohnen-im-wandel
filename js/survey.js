@@ -73,7 +73,6 @@ function viewConsent() {
   S.step = 'consent';
   const c = { ...S.consent };
   const cb = (key, text, req) => { const i = h('input', { type: 'checkbox', id: 'c-' + key }); i.checked = !!c[key]; i.addEventListener('change', () => { c[key] = i.checked; }); return h('label.opt', { for: 'c-' + key }, i, h('span.ol', {}, text, req ? h('strong', {}, ' (erforderlich)') : ' (freiwillig)')); };
-  const err = h('p.errmsg', { hidden: true, role: 'alert' }, 'Bitte bestätigen Sie den ersten Punkt, um zu beginnen.');
   frame(
     h('div.section-head.stack', {}, h('h2', {}, 'Kurz vorab'),
       h('p', {}, 'Die Befragung gehört zur Masterthesis „Das Haus wird mehr.“ von Ken Venâncio an der HafenCity Universität Hamburg. Die Teilnahme ist freiwillig; Namen oder Adressen werden nicht abgefragt.')),
@@ -82,12 +81,12 @@ function viewConsent() {
       h('dt', {}, 'Fotos'), h('dd', {}, 'Freiwillig. Bitte keine Gesichter oder Hausnummern fotografieren. Standortdaten der Fotos werden automatisch entfernt.'),
       h('dt', {}, 'Löschung'), h('dd', {}, `Die Angaben werden spätestens 6 Monate nach der Teilnahme gelöscht – auf Wunsch jederzeit früher: kurze Nachricht an Ken (${CONTACT.email}).`)),
     h('div.stack', { style: { marginTop: '32px' } },
-      cb('teilnahme', 'Ich bin einverstanden, dass meine Antworten für die Masterthesis ausgewertet werden.', true),
+      h('p', {}, h('strong', {}, 'Mit „Einverstanden und beginnen“ stimmen Sie zu, dass Ihre Antworten für die Masterthesis ausgewertet werden.')),
       cb('fotos', 'Ich bin einverstanden, dass meine Fotos (falls ich welche hinzufüge) für die Thesis verwendet werden.', false),
-      err),
+    ),
     h('div.nav', {}, h('button.btn.secondary', { type: 'button', onclick: viewStart }, 'Zurück'),
       h('div.right', {}, h('button.btn', { type: 'button', onclick: () => {
-        if (!c.teilnahme) { err.hidden = false; return; }
+        c.teilnahme = true;
         if (!S.id) { S.id = newId(); S.started = new Date().toISOString(); }
         S.consent = { ...c, zeit: new Date().toISOString() }; persist(); viewPage(0);
       } }, 'Einverstanden und beginnen'))));
