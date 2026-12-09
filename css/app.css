@@ -182,3 +182,5 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 .radio-line { --cols: 3; }
 details.group-more > summary { cursor: pointer; font-weight: 700; padding: calc(var(--u) * 1) 0; }
 .opts.radio-line { display: flex; flex-wrap: wrap; gap: calc(var(--u) * .5) calc(var(--u) * 3); }
+.preview-page { margin-top: calc(var(--u) * 6); padding-top: calc(var(--u) * 3); border-top: 3px solid var(--black); }
+@media print { .preview-page { break-before: page; } .preview-page .q { break-inside: avoid; } }

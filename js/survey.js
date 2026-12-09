@@ -3,10 +3,10 @@
 // 1) als E-Mail an Ken (Web3Forms) – Mailtext in der Verwaltung unter „Import“ einfügen;
 // 2) zur Sicherung an Kens Google-Formular (in Teilstücken „WIWP.<schlüssel>.<k>.<n>.<daten>“, max. ca. 30.000 Zeichen je Feld).
 // Der private Verwaltungsbereich setzt die Teilstücke beim Import wieder zu den WIW1-Codes zusammen.
-import { h, $, clear, fmtDate } from './dom.js?v=20261209v8b';
-import { renderItem } from './render.js?v=20261209v8b';
-import { flatten, validate, answeredCount } from './answers.js?v=20261209v8b';
-import { CONTACT, FORM, MAIL } from './config.js?v=20261209v8b';
+import { h, $, clear, fmtDate } from './dom.js?v=20261209v8c';
+import { renderItem } from './render.js?v=20261209v8c';
+import { flatten, validate, answeredCount } from './answers.js?v=20261209v8c';
+import { CONTACT, FORM, MAIL } from './config.js?v=20261209v8c';
 
 const app = $('#app');
 const LS = 'wiw_umfrage_v1';
@@ -49,6 +49,24 @@ function ask(text, yes = 'Ja', no = 'Abbrechen') {
       h('div.btnrow', {}, h('button.btn.secondary', { type: 'button', onclick: () => close(false) }, no), h('button.btn', { type: 'button', onclick: () => close(true) }, yes))));
     document.body.append(ov); ov.querySelector('.btn').focus();
   });
+}
+
+// ---------- Vorschau: kompletter Bogen auf einer Seite (nichts wird gespeichert oder gesendet) ----------
+function viewPreview() {
+  S.step = 'preview';
+  const A = {}; // nur für die Vorschau, wird nie gespeichert
+  const ctx = { changed: () => {}, explanations: {}, photo: (item, body) => body.append(h('p.small.muted', {}, item.type === 'sketch' ? '[Hier kann ein Foto der Skizze aufgenommen oder hochgeladen werden.]' : '[Hier kann ein Foto aufgenommen oder hochgeladen werden.]')), errors: {} };
+  const pages = S.q.pages.map((p, i) => {
+    const content = h('div'); let lastNr = null;
+    for (const it of p.items) { const showNr = it.nr !== '00' && it.nr !== lastNr; lastNr = it.nr; content.append(renderItem(it, A, { ...ctx, showNr, indent: p.id !== 'p00' })); }
+    return h('section.preview-page', {}, h('p.small.muted', {}, `Abschnitt ${i + 1} von ${S.q.pages.length}`), h('div.section-head', {}, h('h2', {}, p.section), h('p.sub', {}, p.sub), p.intro ? h('p.page-intro', {}, p.intro) : null), content);
+  });
+  frame(
+    h('div.box.stack.no-print', {}, h('p', {}, h('strong', {}, 'Vorschau des kompletten Fragebogens (Fassung ' + S.q.version + ')')),
+      h('p.small', {}, 'Hier sehen Sie alle Fragen auf einer Seite. Sie können probeweise etwas anklicken – es wird nichts gespeichert und nichts gesendet.'),
+      h('div.btnrow', {}, h('button.btn', { type: 'button', onclick: () => window.print() }, 'Drucken / als PDF speichern'), h('a.btn.secondary', { href: './' }, 'Zur Befragung'))),
+    h('div.section-head.stack', {}, h('h2', {}, 'Einführung'), h('h3', { style: { marginTop: '24px' } }, S.q.intro.heading), S.q.intro.paragraphs.map(p => h('p', {}, p))),
+    pages);
 }
 
 // ---------- Start ----------
@@ -328,12 +346,15 @@ function viewThanks() {
 
 // ---------- Start ----------
 (async function init() {
-  try { S.q = await (await fetch('./questionnaire.json?v=20261209v8b')).json(); }
+  try { S.q = await (await fetch('./questionnaire.json?v=20261209v8c')).json(); }
   catch { app.textContent = 'Die Befragung konnte nicht geladen werden. Bitte laden Sie die Seite neu.'; return; }
   S.test = location.hash === '#test';
+  window.addEventListener('hashchange', () => { if (location.hash === '#vorschau' || S.step === 'preview') location.reload(); });
+  if (location.hash === '#vorschau') { viewPreview(); return; }
   // Zurück-Taste des Geräts/Browsers: einen Schritt zurück innerhalb der Befragung statt die Seite zu verlassen
   history.replaceState({ wiw: 'base' }, ''); history.pushState({ wiw: 'app' }, '');
   window.addEventListener('popstate', () => {
+    if (location.hash === '#vorschau') return; // Wechsel in die Vorschau: lädt neu (siehe hashchange)
     if (S.step === 'start') { history.back(); return; }
     history.pushState({ wiw: 'app' }, '');
     if (S.step === 'consent') viewStart();
