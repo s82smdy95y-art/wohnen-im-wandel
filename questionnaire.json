@@ -1,1 +1,2596 @@
-{"version":"V07","title":"WOHNEN IM WANDEL.","kicker":"MASTERTHESIS / ANALYSE A / INTERVIEWBOGEN","footer":"V07 · HCU Hamburg","intro":{"heading":"Vielen Dank, dass Sie sich Zeit für meine Befragung nehmen!","paragraphs":["Für meine Masterarbeit an der HafenCity Universität Hamburg möchte ich herausfinden, wie Menschen wohnen, was ihnen dabei wichtig ist und wie sich ihre Bedürfnisse im Laufe des Lebens verändern.","Mich interessieren Ihre persönlichen Erfahrungen. Es gibt keine richtigen oder falschen Antworten.","Stichpunkte genügen. Fragen, die Sie nicht beantworten möchten, können Sie einfach auslassen."]},"pages":[{"id":"p00","page":1,"section":"00 / WOHNPROFIL","sub":"Angaben zur aktuellen Wohnsituation","items":[{"id":"antwortperspektive","nr":"00","type":"choice","label":"Antwortperspektive","cols":3,"options":[{"v":"einzelperson","label":"Einzelperson"},{"v":"paar_gemeinsam","label":"Paar / gemeinsam"},{"v":"weitere_haushaltsmitglieder","label":"Weitere Haushaltsmitglieder"}]},{"id":"altersgruppe","nr":"00","type":"multi","label":"Altersgruppe (bei mehreren Befragten jeweils angeben)","cols":4,"options":[{"v":"18_29","label":"18–29"},{"v":"30_39","label":"30–39"},{"v":"40_49","label":"40–49"},{"v":"50_59","label":"50–59"},{"v":"60_69","label":"60–69"},{"v":"70_79","label":"70–79"},{"v":"80","label":"80+"},{"v":"keine_angabe","label":"Keine Angabe"}]},{"id":"haushaltsform","nr":"00","type":"choice","label":"Haushaltsform","cols":3,"options":[{"v":"alleinlebend","label":"Alleinlebend"},{"v":"paar","label":"Paar"},{"v":"familie_mit_kindern","label":"Familie mit Kindern"},{"v":"alleinerziehend","label":"Alleinerziehend"},{"v":"mehrgenerationen","label":"Mehrgenerationen"},{"v":"wg_sonstiges","label":"WG / Sonstiges"}]},{"id":"haushaltsmitglieder","nr":"00","type":"text","label":"Haushaltsmitglieder (Altersgruppen und Beziehung):","lines":1,"inline":true},{"id":"wohnform","nr":"00","type":"choice","label":"Wohnform","cols":3,"options":[{"v":"einfamilienhaus","label":"Einfamilienhaus"},{"v":"doppelhaus","label":"Doppelhaus"},{"v":"reihenhaus","label":"Reihenhaus"},{"v":"wohnung","label":"Wohnung"},{"v":"sonstiges","label":"Sonstiges:","other":true}]},{"id":"wohnverhaeltnis","nr":"00","type":"choice","label":"Wohnverhältnis","cols":2,"options":[{"v":"eigentum_selbst_genutzt","label":"Eigentum, selbst genutzt"},{"v":"eigentum_teilweise_vermietet","label":"Eigentum, teilweise vermietet"},{"v":"miete","label":"Miete"},{"v":"untermiete_mietfrei","label":"Untermiete / mietfrei"},{"v":"sonstiges","label":"Sonstiges:","other":true}]},{"id":"baujahr","nr":"00","type":"choice","label":"Baujahr des Gebäudes (falls bekannt)","cols":3,"options":[{"v":"vor_1950","label":"Vor 1950"},{"v":"1950_1959","label":"1950–1959"},{"v":"1960_1969","label":"1960–1969"},{"v":"1970_1979","label":"1970–1979"},{"v":"nach_1979","label":"Nach 1979"},{"v":"unbekannt","label":"Unbekannt"}]},{"id":"flaechen","nr":"00","type":"fields","label":"Wohn- und Außenflächen","fields":[{"id":"personen","label":"Personen:","input":"number"},{"id":"wohnflaeche","label":"Wohnfläche ca.:","suffix":"m²","input":"number","unknown":"unbekannt"},{"id":"zimmer","label":"Zimmer:","input":"number"},{"id":"wohndauer","label":"Wohndauer:","suffix":"Jahre","input":"number"}]},{"id":"aussenflaechen","nr":"00","type":"multi","label":"","aria":"Wohn- und Außenflächen","cols":3,"options":[{"v":"garten","label":"Garten"},{"v":"terrasse","label":"Terrasse"},{"v":"balkon","label":"Balkon"},{"v":"keller","label":"Keller"},{"v":"dachboden","label":"Dachboden"},{"v":"garage_stellplatz","label":"Garage / Stellplatz"},{"v":"keine_aussenflaeche","label":"Keine Außenfläche"}]},{"id":"wohnperspektive","nr":"00","type":"multi","label":"Wohnperspektive (Mehrfachauswahl)","cols":3,"options":[{"v":"bleiben","label":"Bleiben"},{"v":"eigenheim_suchen","label":"Eigenheim suchen"},{"v":"umziehen","label":"Umziehen"},{"v":"wohnraum_veraendern","label":"Wohnraum verändern"},{"v":"unentschlossen","label":"Unentschlossen"}]},{"id":"schwierige_wege","nr":"00","type":"text","label":"Welche Wege oder Tätigkeiten sind zu Hause schwierig? (freiwillig)","lines":1}]},{"id":"p01","page":2,"section":"I / WANDEL","sub":"A.01–A.03 · Wohnbiografie, Raumaneignung, Flächenbedarf","items":[{"id":"q01_stationen","nr":"01","type":"table","label":"Wie hat sich Ihr Wohnen im Laufe Ihres Lebens verändert?","hint":"Bis zu fünf Wohnstationen. Auch Veränderungen innerhalb derselben Wohnung oder desselben Hauses erfassen. Ungefähre Angaben genügen.","rowCount":5,"rowLabel":"Wohnstation","columns":[{"id":"zeitraum","label":"Zeitraum"},{"id":"wohnform","label":"Wohnform"},{"id":"personen","label":"Personen"},{"id":"flaeche","label":"Fläche ca."},{"id":"anlass","label":"Anlass"},{"id":"veraenderung","label":"Räumliche Veränderung"}]},{"id":"q01_ereignisse","nr":"01","type":"multi","label":"Welche Ereignisse haben Ihre Wohnsituation verändert?","hint":"Zuerst frei erzählen lassen, anschließend ergänzen. Mehrfachauswahl möglich.","cols":2,"options":[{"v":"auszug_elternhaus","label":"Auszug Elternhaus"},{"v":"zusammenziehen","label":"Zusammenziehen"},{"v":"geburt_familiengruendung","label":"Geburt / Familiengründung"},{"v":"auszug_der_kinder","label":"Auszug der Kinder"},{"v":"rueckkehr_erwachsener_kinder","label":"Rückkehr erwachsener Kinder"},{"v":"trennung","label":"Trennung"},{"v":"verlust_eines_haushaltsmitglieds","label":"Verlust eines Haushaltsmitglieds"},{"v":"berufliche_veraenderung","label":"Berufliche Veränderung"},{"v":"ruhestand","label":"Ruhestand"},{"v":"veraenderter_unterstuetzungsbedarf","label":"Veränderter Unterstützungsbedarf"},{"v":"zuzug_von_angehoerigen","label":"Zuzug von Angehörigen"},{"v":"eigentumserwerb_erbschaft","label":"Eigentumserwerb / Erbschaft"},{"v":"veraenderte_finanzielle_situation","label":"Veränderte finanzielle Situation"},{"v":"umbau_anbau","label":"Umbau / Anbau"},{"v":"keine_sonstiges","label":"Keine / Sonstiges"}]},{"id":"q01_raeume","nr":"01","type":"text","label":"Welche Räume haben ihre Funktion verändert? (früher / heute / Anlass)","lines":3}]},{"id":"p02","page":3,"section":"I / WANDEL","sub":"A.02–A.03 · Zufriedenheit und Wohnfläche","items":[{"id":"q02_zufriedenheit","nr":"02","type":"choice","label":"Wie zufrieden sind Sie mit Ihrer aktuellen Wohnsituation?","cols":5,"scale":true,"options":[{"v":"sehr_unzufrieden","label":"Sehr unzufrieden"},{"v":"eher_unzufrieden","label":"Eher unzufrieden"},{"v":"teils_teils","label":"Teils/teils"},{"v":"eher_zufrieden","label":"Eher zufrieden"},{"v":"sehr_zufrieden","label":"Sehr zufrieden"}]},{"id":"q02_aspekte","nr":"02","type":"matrix","label":"","aria":"Wohnaspekte","rowHeader":"Wohnaspekt","columns":[{"v":"funktioniert_gut","label":"Funktioniert gut"},{"v":"stoert","label":"Stört"}],"rows":[{"id":"flaeche_raumzahl","label":"Fläche / Raumzahl"},{"id":"zuschnitt_aufteilung","label":"Zuschnitt / Aufteilung"},{"id":"ruhe_schall","label":"Ruhe / Schall"},{"id":"kosten","label":"Kosten"},{"id":"aufwand_haus_garten","label":"Aufwand Haus / Garten"},{"id":"lage_nachbarschaft","label":"Lage / Nachbarschaft"},{"id":"zugaenglichkeit","label":"Zugänglichkeit"}]},{"id":"q02_wichtig","nr":"02","type":"text","label":"Was ist besonders wichtig?","lines":1},{"id":"q03_flaeche","nr":"03","type":"choice","label":"Entspricht Ihre aktuelle Wohnfläche Ihren Bedürfnissen?","cols":5,"scale":true,"options":[{"v":"deutlich_zu_klein","label":"Deutlich zu klein"},{"v":"eher_zu_klein","label":"Eher zu klein"},{"v":"angemessen","label":"Angemessen"},{"v":"eher_zu_gross","label":"Eher zu groß"},{"v":"deutlich_zu_gross","label":"Deutlich zu groß"}]},{"id":"q03_aspekte","nr":"03","type":"multi","label":"","aria":"Betroffene Aspekte","cols":3,"options":[{"v":"flaeche_insgesamt","label":"Fläche insgesamt"},{"v":"zuschnitt","label":"Zuschnitt"},{"v":"raumzahl","label":"Raumzahl"},{"v":"lage_der_raeume","label":"Lage der Räume"},{"v":"ausstattung","label":"Ausstattung"},{"v":"treppen_geschosse","label":"Treppen / Geschosse"},{"v":"aussenflaeche","label":"Außenfläche"},{"v":"sonstiges","label":"Sonstiges"}]},{"id":"q03_hauptgrund","nr":"03","type":"text","label":"Was ist der Hauptgrund?","lines":2}]},{"id":"p03","page":4,"section":"I / WANDEL","sub":"A.02–A.03 · Tätigkeiten und Raumangebot","items":[{"id":"q04_taetigkeiten","nr":"04","type":"table","label":"Welche Tätigkeiten finden bei Ihnen statt und wo?","hint":"Häufigkeit: T = täglich, W = wöchentlich, S = seltener, N = nie. Bedarf: F = fehlt, R = reicht, U = unklar, X = nicht benötigt. Auch gewünschte Tätigkeiten erfassen, die derzeit nicht möglich sind.","rowHeader":"Tätigkeit","rows":[{"id":"kochen_essen","label":"Kochen / Essen"},{"id":"gemeinschaft_entspannen","label":"Gemeinschaft / Entspannen"},{"id":"schlafen_erwachsene","label":"Schlafen (Erwachsene)"},{"id":"schlafen_kinder","label":"Schlafen (Kinder)"},{"id":"spielen_lernen","label":"Spielen / Lernen"},{"id":"koerperpflege_bad","label":"Körperpflege / Bad"},{"id":"gaeste_empfangen_uebernachten","label":"Gäste empfangen / Übernachten"},{"id":"arbeiten_zu_hause","label":"Arbeiten zu Hause"},{"id":"hobby_werken_musik","label":"Hobby / Werken / Musik"},{"id":"rueckzug_alleinsein","label":"Rückzug / Alleinsein"},{"id":"waesche_hauswirtschaft","label":"Wäsche / Hauswirtschaft"},{"id":"lagern_aufbewahren","label":"Lagern / Aufbewahren"},{"id":"betreuung_unterstuetzung","label":"Betreuung / Unterstützung"},{"id":"aufenthalt_im_freien","label":"Aufenthalt im Freien"},{"id":"sonstiges","label":"Sonstiges:","other":true}],"columns":[{"id":"ort","label":"Ort / Raum heute"},{"id":"haeufigkeit","label":"Häufigkeit","select":[["T","T = täglich"],["W","W = wöchentlich"],["S","S = seltener"],["N","N = nie"]]},{"id":"bedarf","label":"Bedarf","select":[["F","F = fehlt"],["R","R = reicht"],["U","U = unklar"],["X","X = nicht benötigt"]]}]},{"id":"q04_ungenutzt","nr":"04","type":"table","label":"Welche Räume oder Flächen werden selten oder nie genutzt?","hint":"Auch Keller, Dachboden oder Garage berücksichtigen, sofern vorhanden.","rowCount":3,"rowLabel":"Raum","columns":[{"id":"raum","label":"Raum / Bereich"},{"id":"warum","label":"Warum wird er behalten?"},{"id":"verzichtbar","label":"Verzichtbar?"}]},{"id":"q04_konflikte","nr":"04","type":"text","label":"Welche Tätigkeiten finden gleichzeitig statt? Wo entstehen Konflikte?","lines":2}]},{"id":"p04","page":5,"section":"I / WANDEL","sub":"A.02–A.03 · Raum und Zeit","items":[{"id":"q05_info","nr":"05","type":"info","label":"Für welche Tätigkeiten sind bestimmte räumliche Bedingungen besonders wichtig?","hint":"Bis zu drei konkrete Bedarfe, auch fehlende Funktionen. Jeweils angeben, ob aktuell erlebt oder gewünscht."},{"id":"q05_bedarf1","nr":"05","type":"group","label":"Bedarf 1","items":[{"id":"taetigkeit","type":"text","label":"Bedarf 1 / Tätigkeit:","lines":1,"inline":true,"strong":true},{"id":"status","type":"choice","label":"aktuell / gewünscht:","cols":2,"inline":true,"strong":true,"options":[{"v":"aktuell","label":"aktuell"},{"v":"gewuenscht","label":"gewünscht"}]},{"id":"haeufigkeit","type":"fields","label":"","fields":[{"id":"anzahl","label":"Häufigkeit:","input":"text","size":"s"},{"id":"pro","label":"pro","input":"select","options":["Tag","Woche","Monat","Jahr"]},{"id":"dauer","label":"Dauer je Nutzung:","input":"text"}]},{"id":"personen_zeit","type":"fields","label":"","fields":[{"id":"personen","label":"Personen gleichzeitig:","input":"text","size":"s"},{"id":"tageszeit","label":"Tageszeit:","input":"text"}]},{"id":"gleichzeitig","type":"text","label":"Welche andere Tätigkeit findet zur gleichen Zeit statt?","lines":1,"inline":true},{"id":"schutzbedarf","type":"multi","label":"Schutzbedarf","cols":3,"options":[{"v":"ruhe_schallschutz","label":"Ruhe / Schallschutz"},{"v":"sichtschutz","label":"Sichtschutz"},{"v":"abschliessbarkeit","label":"Abschließbarkeit"},{"v":"keiner","label":"Keiner"},{"v":"sonstiges","label":"Sonstiges"}]},{"id":"eigener_raum","type":"choice","label":"Eigener Raum erforderlich?","cols":3,"options":[{"v":"ja","label":"Ja"},{"v":"nein","label":"Nein"},{"v":"zeitweise","label":"Zeitweise"}]},{"id":"verfuegbarkeit","type":"choice","label":"Verfügbarkeit","cols":3,"options":[{"v":"jederzeit","label":"Jederzeit"},{"v":"kurzfristig","label":"Kurzfristig"},{"v":"nach_absprache","label":"Nach Absprache"},{"v":"zu_festen_zeiten","label":"Zu festen Zeiten"},{"v":"unklar","label":"Unklar"}]},{"id":"warum","type":"text","label":"Warum / besondere Bedingungen:","lines":1,"inline":true}]},{"id":"q05_bedarf2","nr":"05","type":"group","label":"Bedarf 2","items":[{"id":"taetigkeit","type":"text","label":"Bedarf 2 / Tätigkeit:","lines":1,"inline":true,"strong":true},{"id":"status","type":"choice","label":"aktuell / gewünscht:","cols":2,"inline":true,"strong":true,"options":[{"v":"aktuell","label":"aktuell"},{"v":"gewuenscht","label":"gewünscht"}]},{"id":"haeufigkeit","type":"fields","label":"","fields":[{"id":"anzahl","label":"Häufigkeit:","input":"text","size":"s"},{"id":"pro","label":"pro","input":"select","options":["Tag","Woche","Monat","Jahr"]},{"id":"dauer","label":"Dauer je Nutzung:","input":"text"}]},{"id":"personen_zeit","type":"fields","label":"","fields":[{"id":"personen","label":"Personen gleichzeitig:","input":"text","size":"s"},{"id":"tageszeit","label":"Tageszeit:","input":"text"}]},{"id":"gleichzeitig","type":"text","label":"Welche andere Tätigkeit findet zur gleichen Zeit statt?","lines":1,"inline":true},{"id":"schutzbedarf","type":"multi","label":"Schutzbedarf","cols":3,"options":[{"v":"ruhe_schallschutz","label":"Ruhe / Schallschutz"},{"v":"sichtschutz","label":"Sichtschutz"},{"v":"abschliessbarkeit","label":"Abschließbarkeit"},{"v":"keiner","label":"Keiner"},{"v":"sonstiges","label":"Sonstiges"}]},{"id":"eigener_raum","type":"choice","label":"Eigener Raum erforderlich?","cols":3,"options":[{"v":"ja","label":"Ja"},{"v":"nein","label":"Nein"},{"v":"zeitweise","label":"Zeitweise"}]},{"id":"verfuegbarkeit","type":"choice","label":"Verfügbarkeit","cols":3,"options":[{"v":"jederzeit","label":"Jederzeit"},{"v":"kurzfristig","label":"Kurzfristig"},{"v":"nach_absprache","label":"Nach Absprache"},{"v":"zu_festen_zeiten","label":"Zu festen Zeiten"},{"v":"unklar","label":"Unklar"}]},{"id":"warum","type":"text","label":"Warum / besondere Bedingungen:","lines":1,"inline":true}]},{"id":"q05_bedarf3","nr":"05","type":"group","label":"Bedarf 3","items":[{"id":"taetigkeit","type":"text","label":"Bedarf 3 / Tätigkeit:","lines":1,"inline":true,"strong":true},{"id":"status","type":"choice","label":"aktuell / gewünscht:","cols":2,"inline":true,"strong":true,"options":[{"v":"aktuell","label":"aktuell"},{"v":"gewuenscht","label":"gewünscht"}]},{"id":"haeufigkeit","type":"fields","label":"","fields":[{"id":"anzahl","label":"Häufigkeit:","input":"text","size":"s"},{"id":"pro","label":"pro","input":"select","options":["Tag","Woche","Monat","Jahr"]},{"id":"dauer","label":"Dauer je Nutzung:","input":"text"}]},{"id":"personen_zeit","type":"fields","label":"","fields":[{"id":"personen","label":"Personen gleichzeitig:","input":"text","size":"s"},{"id":"tageszeit","label":"Tageszeit:","input":"text"}]},{"id":"gleichzeitig","type":"text","label":"Welche andere Tätigkeit findet zur gleichen Zeit statt?","lines":1,"inline":true},{"id":"schutzbedarf","type":"multi","label":"Schutzbedarf","cols":3,"options":[{"v":"ruhe_schallschutz","label":"Ruhe / Schallschutz"},{"v":"sichtschutz","label":"Sichtschutz"},{"v":"abschliessbarkeit","label":"Abschließbarkeit"},{"v":"keiner","label":"Keiner"},{"v":"sonstiges","label":"Sonstiges"}]},{"id":"eigener_raum","type":"choice","label":"Eigener Raum erforderlich?","cols":3,"options":[{"v":"ja","label":"Ja"},{"v":"nein","label":"Nein"},{"v":"zeitweise","label":"Zeitweise"}]},{"id":"verfuegbarkeit","type":"choice","label":"Verfügbarkeit","cols":3,"options":[{"v":"jederzeit","label":"Jederzeit"},{"v":"kurzfristig","label":"Kurzfristig"},{"v":"nach_absprache","label":"Nach Absprache"},{"v":"zu_festen_zeiten","label":"Zu festen Zeiten"},{"v":"unklar","label":"Unklar"}]},{"id":"warum","type":"text","label":"Warum / besondere Bedingungen:","lines":1,"inline":true}]}]},{"id":"p05","page":6,"section":"I / WANDEL","sub":"A.01–A.03 · Zukünftige Wohnbedürfnisse","items":[{"id":"q06_offen","nr":"06","type":"text","label":"Welche Veränderungen Ihrer Wohnbedürfnisse erwarten Sie?","hint":"Zuerst offen fragen. Anschließend die zutreffenden Erwartungen ergänzen. Zeitraum: unter 2 / 2–5 / 5–10 / über 10 Jahre / unklar. Sicherheit: sicher / möglich / unklar.","lines":2},{"id":"q06_erwartungen","nr":"06","type":"table","label":"","aria":"Erwartungen","rowHeader":"Erwartung","rows":[{"id":"mehr_wohnflaeche","label":"Mehr Wohnfläche"},{"id":"weniger_wohnflaeche","label":"Weniger Wohnfläche"},{"id":"mehr_rueckzug","label":"Mehr Rückzug"},{"id":"mehr_platz_fuer_familie","label":"Mehr Platz für Familie"},{"id":"mehr_platz_zum_arbeiten","label":"Mehr Platz zum Arbeiten"},{"id":"barriereaermer_wohnen","label":"Barriereärmer wohnen"},{"id":"unterstuetzung_im_alltag","label":"Unterstützung im Alltag"},{"id":"weniger_aufwand_haus_garten","label":"Weniger Aufwand Haus / Garten"},{"id":"mehr_soziale_naehe","label":"Mehr soziale Nähe"},{"id":"keine_veraenderung_unklar","label":"Keine Veränderung / unklar"},{"id":"sonstiges","label":"Sonstiges"}],"columns":[{"id":"zeitraum","label":"Zeitraum","select":[["unter 2","unter 2 Jahre"],["2–5","2–5 Jahre"],["5–10","5–10 Jahre"],["über 10","über 10 Jahre"],["unklar","unklar"]]},{"id":"sicherheit","label":"Sicherheit","select":[["sicher","sicher"],["möglich","möglich"],["unklar","unklar"]]},{"id":"ausloeser","label":"Auslöser"}]},{"id":"q06_danach","nr":"06","type":"text","label":"Welche weitere Veränderung könnte danach folgen?","hint":"Auch Rückkehr zu einer früheren Nutzung oder unverändertes Wohnen sind denkbar. Keine Vorhersage erforderlich.","lines":4}]},{"id":"p06","page":7,"section":"II / KONTINUITÄT","sub":"A.04–A.05 · Bindung, Privatheit und Wohnqualitäten","items":[{"id":"q07_zuhause","nr":"07","type":"multi","label":"Was macht für Sie persönlich Ihr Zuhause aus?","hint":"Bis zu drei besonders wichtige Aspekte auswählen.","max":3,"cols":3,"options":[{"v":"erinnerungen","label":"Erinnerungen"},{"v":"familie_angehoerige","label":"Familie / Angehörige"},{"v":"vertraute_raeume","label":"Vertraute Räume"},{"v":"persoenliche_gestaltung","label":"Persönliche Gestaltung"},{"v":"garten_aussenraum","label":"Garten / Außenraum"},{"v":"nachbarschaft","label":"Nachbarschaft"},{"v":"gewohnheiten","label":"Gewohnheiten"},{"v":"sicherheit","label":"Sicherheit"},{"v":"eigentum","label":"Eigentum"},{"v":"selbstbestimmung","label":"Selbstbestimmung"},{"v":"sonstiges","label":"Sonstiges"}]},{"id":"q07_erhalten","nr":"07","type":"text","label":"Was müsste bei einer Veränderung unbedingt erhalten bleiben?","lines":3},{"id":"q08_orte","nr":"08","type":"matrix","label":"Wie wichtig ist es Ihnen, an folgenden Orten zu bleiben?","rowHeader":"Wohnaspekt","columns":[{"v":"unwichtig","label":"Unwichtig"},{"v":"eher_unwichtig","label":"Eher unwichtig"},{"v":"teils_teils","label":"Teils/teils"},{"v":"wichtig","label":"Wichtig"},{"v":"sehr_wichtig","label":"Sehr wichtig"}],"rows":[{"id":"im_selben_haus_derselben_wohnung","label":"Im selben Haus / derselben Wohnung"},{"id":"in_derselben_nachbarschaft","label":"In derselben Nachbarschaft"},{"id":"im_selben_ort_stadtteil","label":"Im selben Ort / Stadtteil"}]},{"id":"q08_bindet","nr":"08","type":"text","label":"Was bindet Sie besonders?","lines":1},{"id":"q09_qualitaeten","nr":"09","type":"matrix","label":"Welche Wohnqualitäten sind für Sie besonders wichtig?","hint":"Bewerten Sie die Aspekte. Markieren Sie anschließend bis zu drei persönliche Prioritäten mit einem Stern.","rowHeader":"Wohnaspekt","columns":[{"v":"unwichtig","label":"Unwichtig"},{"v":"eher_unwichtig","label":"Eher unwichtig"},{"v":"teils_teils","label":"Teils/teils"},{"v":"wichtig","label":"Wichtig"},{"v":"sehr_wichtig","label":"Sehr wichtig"}],"star":{"max":3,"label":"Priorität (Stern)"},"rows":[{"id":"ruhe_schallschutz","label":"Ruhe / Schallschutz"},{"id":"privatheit_rueckzug","label":"Privatheit / Rückzug"},{"id":"naehe_zu_anderen_menschen","label":"Nähe zu anderen Menschen"},{"id":"eigenstaendiger_zugang","label":"Eigenständiger Zugang"},{"id":"individuelle_gestaltung","label":"Individuelle Gestaltung"},{"id":"garten_aussenraum","label":"Garten / Außenraum"},{"id":"raeume_anders_nutzen_koennen","label":"Räume anders nutzen können"},{"id":"zugaenglichkeit_barrierefreiheit","label":"Zugänglichkeit / Barrierefreiheit"},{"id":"planbare_wohnkosten","label":"Planbare Wohnkosten"},{"id":"geringer_unterhaltsaufwand","label":"Geringer Unterhaltsaufwand"},{"id":"niedrige_energiekosten","label":"Niedrige Energiekosten"},{"id":"lage_erreichbarkeit","label":"Lage / Erreichbarkeit"}]}]},{"id":"p07","page":8,"section":"III / SELBSTBESTIMMUNG","sub":"A.06–A.07 · Erfahrungen und Veränderungsbereitschaft","items":[{"id":"q10_geteilt","nr":"10","type":"choice","label":"Haben Sie selbst schon einmal Wohnraum mit einem anderen Haushalt geteilt?","hint":"Zum Beispiel zeitweise Aufnahme, Vermietung, Untervermietung oder Mehrgenerationenwohnen.","cols":2,"options":[{"v":"ja_aktuell","label":"Ja, aktuell"},{"v":"ja_frueher","label":"Ja, früher"},{"v":"nein_konkret_erwogen","label":"Nein, konkret erwogen"},{"v":"nein","label":"Nein"}]},{"id":"q10_wer","nr":"10","type":"text","label":"Mit wem, wie lange und welche Bereiche wurden gemeinsam oder getrennt genutzt?","lines":1},{"id":"q10_erfahrung","nr":"10","type":"text","label":"Was hat gut funktioniert? Was war schwierig? Würden Sie es wieder tun?","lines":2},{"id":"q11_denkbar","nr":"11","type":"text","label":"Welche Veränderungen Ihrer Wohnsituation wären für Sie denkbar?","hint":"Zuerst frei antworten lassen. Auch keine Veränderung ist eine mögliche Antwort.","lines":2},{"id":"q12_moeglichkeiten","nr":"12","type":"matrix","label":"Welche der folgenden Möglichkeiten kommen für Sie infrage?","hint":"Nur zutreffende Optionen bewerten. Bereits umgesetzt und konkret geplant getrennt erfassen. E = Perspektive derjenigen, die Raum bereitstellen könnten. I = Perspektive derjenigen, die Raum suchen. Beide Perspektiven sind unabhängig vom Eigentumsstatus möglich.","rowHeader":"Wohnaspekt","columns":[{"v":"nein","label":"Nein"},{"v":"eher_nein","label":"Eher nein"},{"v":"denkbar","label":"Denkbar"},{"v":"konkret_geplant","label":"Konkret geplant"},{"v":"umgesetzt","label":"Umgesetzt"},{"v":"nicht_zutreffend","label":"Nicht zutreffend"}],"rows":[{"id":"raeume_anders_nutzen","label":"Räume anders nutzen"},{"id":"wohnbereich_verkleinern","label":"Wohnbereich verkleinern"},{"id":"wohnbereich_vergroessern","label":"Wohnbereich vergrößern"},{"id":"raeume_zeitweise_anderen_ueberlassen","label":"Räume zeitweise anderen überlassen"},{"id":"raeume_dauerhaft_anderen_ueberlassen","label":"Räume dauerhaft anderen überlassen"},{"id":"wohnbereiche_gemeinsam_nutzen","label":"Wohnbereiche gemeinsam nutzen"},{"id":"e_eigenstaendigen_wohnbereich_schaffen","label":"E: Eigenständigen Wohnbereich schaffen"},{"id":"e_haus_erweitern_grundstueck_nutzen","label":"E: Haus erweitern / Grundstück nutzen"},{"id":"i_in_einen_bereich_eines_bestehenden_hauses_einziehen","label":"I: In einen Bereich eines bestehenden Hauses einziehen"},{"id":"umziehen","label":"Umziehen"},{"id":"unveraendert_wohnen","label":"Unverändert wohnen"}]},{"id":"q12_warum","nr":"12","type":"text","label":"Warum / warum nicht?","lines":1}]},{"id":"p08","page":9,"section":"III / SELBSTBESTIMMUNG","sub":"A.05–A.06 · Privatheit, Gemeinschaft und räumliche Konstellationen","items":[{"id":"q13_personen","nr":"13","type":"table","label":"Mit wem könnten Sie Wohnbereiche oder Außenflächen gemeinsam nutzen?","hint":"Jeweils Ja / Nein / unter Bedingungen. Bei fehlender Relevanz offenlassen.","rowHeader":"Person","rows":[{"id":"eigene_kinder","label":"Eigene Kinder"},{"id":"eltern","label":"Eltern"},{"id":"weitere_angehoerige","label":"Weitere Angehörige"},{"id":"freunde","label":"Freunde"},{"id":"bekannte_nachbarn","label":"Bekannte / Nachbarn"},{"id":"andere_haushalte_mieter","label":"Andere Haushalte / Mieter"},{"id":"unbekannte_ggf_vermittelt","label":"Unbekannte, ggf. vermittelt"},{"id":"unterstuetzungs_pflegeperson","label":"Unterstützungs- / Pflegeperson"},{"id":"mit_niemandem","label":"Mit niemandem"}],"columns":[{"id":"wohnbereiche","label":"Wohnbereiche (J / N / B)","select":[["J","J = Ja"],["N","N = Nein"],["B","B = unter Bedingungen"]]},{"id":"aussenflaechen","label":"Außenflächen (J / N / B)","select":[["J","J = Ja"],["N","N = Nein"],["B","B = unter Bedingungen"]]}]},{"id":"q13_beziehung","nr":"13","type":"text","label":"Welche Rolle spielt die persönliche Beziehung?","lines":2},{"id":"q14_info","nr":"14","type":"info","label":"Welche Formen des Zusammenwohnens wären für Sie vorstellbar?","hint":"Gleiche Annahmen für alle drei Fälle: zwei eigenständige Haushalte, vergleichbare Kosten und dieselbe persönliche Beziehung. Die Beispiele sind keine Entwurfsvorschläge."},{"id":"q14_a","nr":"14","type":"choice","label":"A / GETRENNT","desc":"Zwei getrennte Wohnbereiche mit eigenem Zugang.","cols":3,"options":[{"v":"nicht_vorstellbar","label":"Nicht vorstellbar"},{"v":"unter_bedingungen","label":"Unter Bedingungen"},{"v":"vorstellbar","label":"Vorstellbar"}]},{"id":"q14_b","nr":"14","type":"choice","label":"B / ZEITWEISE","desc":"Getrennte Wohnbereiche, einzelne Räume können nach Absprache zeitweise genutzt werden.","cols":3,"options":[{"v":"nicht_vorstellbar","label":"Nicht vorstellbar"},{"v":"unter_bedingungen","label":"Unter Bedingungen"},{"v":"vorstellbar","label":"Vorstellbar"}]},{"id":"q14_c","nr":"14","type":"choice","label":"C / GEMEINSAM","desc":"Eigene Rückzugsbereiche, einzelne Wohnbereiche werden dauerhaft gemeinsam genutzt.","cols":3,"options":[{"v":"nicht_vorstellbar","label":"Nicht vorstellbar"},{"v":"unter_bedingungen","label":"Unter Bedingungen"},{"v":"vorstellbar","label":"Vorstellbar"}]},{"id":"q14_passt","nr":"14","type":"text","label":"Welche Form passt am ehesten zu Ihnen? Warum?","lines":3}]},{"id":"p09","page":10,"section":"III / SELBSTBESTIMMUNG","sub":"A.05–A.07 · Raumzuordnung und Sicherheit","items":[{"id":"q14a_bereiche","nr":"14a","type":"matrix","label":"Welche Bereiche möchten Sie allein nutzen, welche könnten Sie teilen?","hint":"Bezogen auf die bevorzugte Wohnform. Wenn keine Form passend ist, als nicht zutreffend kennzeichnen.","rowHeader":"Wohnaspekt","columns":[{"v":"nur_eigener_haushalt","label":"Nur eigener Haushalt"},{"v":"zeitweise_gemeinsam","label":"Zeitweise gemeinsam"},{"v":"dauerhaft_gemeinsam","label":"Dauerhaft gemeinsam"},{"v":"nicht_relevant","label":"Nicht relevant"}],"rows":[{"id":"eingang_flur","label":"Eingang / Flur"},{"id":"kueche_essen","label":"Küche / Essen"},{"id":"wohnzimmer","label":"Wohnzimmer"},{"id":"bad_wc","label":"Bad / WC"},{"id":"schlafraeume","label":"Schlafräume"},{"id":"gaestezimmer","label":"Gästezimmer"},{"id":"arbeits_hobbybereich","label":"Arbeits- / Hobbybereich"},{"id":"waschkueche_technik","label":"Waschküche / Technik"},{"id":"keller_abstellflaechen","label":"Keller / Abstellflächen"},{"id":"garten_terrasse","label":"Garten / Terrasse"},{"id":"garage_stellplatz","label":"Garage / Stellplatz"}]},{"id":"q14a_bedingungen","nr":"14a","type":"multi","label":"Unter welchen Bedingungen wäre eine gemeinsame Nutzung möglich?","cols":3,"options":[{"v":"eigener_eingang","label":"Eigener Eingang"},{"v":"abschliessbarer_bereich","label":"Abschließbarer Bereich"},{"v":"eigene_kueche","label":"Eigene Küche"},{"v":"eigenes_bad","label":"Eigenes Bad"},{"v":"schallschutz","label":"Schallschutz"},{"v":"sichtschutz","label":"Sichtschutz"},{"v":"eigener_aussenraum","label":"Eigener Außenraum"},{"v":"feste_nutzungsregeln","label":"Feste Nutzungsregeln"},{"v":"klare_kostenaufteilung","label":"Klare Kostenaufteilung"},{"v":"vertrauen","label":"Vertrauen"},{"v":"gesicherte_verfuegbarkeit","label":"Gesicherte Verfügbarkeit"},{"v":"sonstiges","label":"Sonstiges"}]},{"id":"q15_info","nr":"15","type":"info","label":"Welche Sicherheit benötigen Sie bei einer veränderten Raumzuordnung?","hint":"E: Wenn Sie Raum bereitstellen könnten. I: Wenn Sie zusätzlichen Wohnraum suchen."},{"id":"q15_e","nr":"15","type":"choice","label":"E / Wie wichtig wäre es, bereitgestellten Raum später wieder selbst nutzen zu können?","cols":3,"options":[{"v":"unwichtig","label":"Unwichtig"},{"v":"eher_unwichtig","label":"Eher unwichtig"},{"v":"teils_teils","label":"Teils/teils"},{"v":"wichtig","label":"Wichtig"},{"v":"sehr_wichtig","label":"Sehr wichtig"},{"v":"nicht_zutreffend","label":"Nicht zutreffend"}]},{"id":"q15_e_situationen","nr":"15","type":"text","label":"In welchen Situationen? Wäre eine geringere Einnahme dafür akzeptabel?","lines":2},{"id":"q15_i","nr":"15","type":"choice","label":"I / Wie lange müssten Sie verlässlich dort wohnen können?","cols":3,"options":[{"v":"unter_2_jahren","label":"Unter 2 Jahren"},{"v":"2_5_jahre","label":"2–5 Jahre"},{"v":"5_10_jahre","label":"5–10 Jahre"},{"v":"ueber_10_jahre","label":"Über 10 Jahre"},{"v":"unbefristet","label":"Unbefristet"},{"v":"unklar","label":"Unklar"}]},{"id":"q15_i_bedingungen","nr":"15","type":"text","label":"Welche Bedingungen wären für Ihre Wohnsicherheit entscheidend?","lines":2}]},{"id":"p10","page":11,"section":"III / SELBSTBESTIMMUNG","sub":"A.06–A.07 · Voraussetzungen, Hemmnisse und Anreize","items":[{"id":"q16_offen","nr":"16","type":"text","label":"Was könnte Sie daran hindern, Ihre Wohnsituation zu verändern?","hint":"Zuerst offen fragen, anschließend Auswahl ergänzen.","lines":1},{"id":"q16_hemmnisse","nr":"16","type":"multi","label":"","aria":"Hemmnisse","cols":2,"options":[{"v":"verlust_von_privatheit","label":"Verlust von Privatheit"},{"v":"verlust_vertrauter_raeume","label":"Verlust vertrauter Räume"},{"v":"baulicher_aufwand_baustelle","label":"Baulicher Aufwand / Baustelle"},{"v":"kosten_finanzierung","label":"Kosten / Finanzierung"},{"v":"organisatorischer_aufwand","label":"Organisatorischer Aufwand"},{"v":"konflikte_mit_anderen","label":"Konflikte mit anderen"},{"v":"unsichere_zukunft","label":"Unsichere Zukunft"},{"v":"rechtliche_unsicherheit","label":"Rechtliche Unsicherheit"},{"v":"fehlende_beratung","label":"Fehlende Beratung"},{"v":"familie_stimmt_nicht_zu","label":"Familie stimmt nicht zu"},{"v":"eigentuemer_muesste_zustimmen","label":"Eigentümer müsste zustimmen"},{"v":"fehlendes_angebot","label":"Fehlendes Angebot"},{"v":"kein_persoenlicher_bedarf","label":"Kein persönlicher Bedarf"},{"v":"keine_bedenken","label":"Keine Bedenken"},{"v":"sonstiges","label":"Sonstiges"}]},{"id":"q16_groesstes","nr":"16","type":"text","label":"Was ist das größte Hindernis?","lines":1},{"id":"q17_offen","nr":"17","type":"text","label":"Was könnte eine räumliche Veränderung für Sie attraktiv machen?","hint":"Zuerst offen fragen, anschließend Auswahl ergänzen.","lines":1},{"id":"q17_anreize","nr":"17","type":"multi","label":"","aria":"Anreize","cols":2,"options":[{"v":"geringere_wohnkosten","label":"Geringere Wohnkosten"},{"v":"zusaetzliche_einnahmen","label":"Zusätzliche Einnahmen"},{"v":"weniger_unterhaltsaufwand","label":"Weniger Unterhaltsaufwand"},{"v":"mehr_platz_fuer_eigene_beduerfnisse","label":"Mehr Platz für eigene Bedürfnisse"},{"v":"unterstuetzung_im_alltag","label":"Unterstützung im Alltag"},{"v":"mehr_soziale_naehe","label":"Mehr soziale Nähe"},{"v":"selbststaendigkeit_im_alter","label":"Selbstständigkeit im Alter"},{"v":"wohnraum_fuer_angehoerige","label":"Wohnraum für Angehörige"},{"v":"einfacher_baulicher_eingriff","label":"Einfacher baulicher Eingriff"},{"v":"beratung_vermittlung","label":"Beratung / Vermittlung"},{"v":"foerderung","label":"Förderung"},{"v":"spaetere_anpassungsmoeglichkeit","label":"Spätere Anpassungsmöglichkeit"},{"v":"nichts_davon","label":"Nichts davon"},{"v":"sonstiges","label":"Sonstiges"}]},{"id":"q17_zustimmen","nr":"17","type":"multi","label":"Wer müsste zustimmen oder mitentscheiden?","cols":3,"options":[{"v":"partner_partnerin","label":"Partner / Partnerin"},{"v":"kinder_angehoerige","label":"Kinder / Angehörige"},{"v":"miteigentuemer_erben","label":"Miteigentümer / Erben"},{"v":"eigentuemer_verwaltung","label":"Eigentümer / Verwaltung"},{"v":"bank","label":"Bank"},{"v":"behoerde","label":"Behörde"},{"v":"weitere_beteiligte","label":"Weitere Beteiligte"},{"v":"niemand","label":"Niemand"}]},{"id":"q18_info","nr":"18","type":"info","label":"Unter welchen Bedingungen wäre eine langfristige Anpassung umsetzbar?","hint":"Nur zutreffende Perspektive, freiwillig. Keine konkreten Beträge ohne definiertes Wohnangebot oder Umbau erforderlich."},{"id":"q18_aufwand","nr":"18","type":"choice","label":"Wäre ein einmaliger baulicher Aufwand denkbar, wenn spätere Anpassungen einfacher würden?","cols":3,"options":[{"v":"ja","label":"Ja"},{"v":"eher_ja","label":"Eher ja"},{"v":"eher_nein","label":"Eher nein"},{"v":"nein","label":"Nein"},{"v":"unklar","label":"Unklar"},{"v":"nicht_zutreffend","label":"Nicht zutreffend"}]},{"id":"q18_bedingungen","nr":"18","type":"text","label":"Welche finanziellen Bedingungen, Bauzeit oder Belastungen wären akzeptabel?","lines":2}]},{"id":"p11","page":12,"section":"IV / VISUELL-BIOGRAFISCHE VERTIEFUNG","sub":"Freiwillige Ergänzung · Wohnalltag und räumliche Qualitäten","items":[{"id":"v01_info","nr":"V01","type":"info","label":"Zwei Fotografien Ihres Zuhauses","hint":"Einzelne Raumausschnitte oder Gegenstände genügen. Alternativ können Sie die Orte beschreiben. Die Bilder können separat mit Interview-ID an den Interviewer übermittelt werden und gemeinsam besprochen werden."},{"id":"v01_bild1","nr":"V01","type":"photo","slot":1,"label":"Bild 01 / Welchen Ort schätzen Sie besonders und warum?","lines":3},{"id":"v01_bild2","nr":"V01","type":"photo","slot":2,"label":"Bild 02 / Welchen Ort würden Sie verändern und warum?","hint":"Auch kein Veränderungswunsch ist eine mögliche Antwort.","lines":3},{"id":"v02_skizze","nr":"V02","type":"sketch","label":"Wie nutzen Sie Ihr Zuhause im Alltag?","hint":"Optional: vereinfachte Skizze der wichtigsten Wohnbereiche auf einem separaten Blatt. Keine maßstäbliche Zeichnung erforderlich. Markieren Sie Tätigkeiten, Wege, gemeinsame Nutzung und mögliche Konflikte."},{"id":"v03_zeiten","nr":"V03","type":"table","label":"Wann finden Ihre wichtigsten Tätigkeiten statt?","hint":"Typischer Werktag und Wochenende. Nur relevante Tätigkeiten, Personen und Orte eintragen. Angaben aus Frage 05 können übernommen werden.","rowHeader":"Zeit","rows":[{"id":"morgens","label":"Morgens"},{"id":"tagsueber","label":"Tagsüber"},{"id":"abends","label":"Abends"},{"id":"nachts_falls_relevant","label":"Nachts (falls relevant)"}],"columns":[{"id":"werktag","label":"Werktag: Tätigkeit / Ort / Personen","multiline":true},{"id":"wochenende","label":"Wochenende: Tätigkeit / Ort / Personen","multiline":true}]},{"id":"v03_langfristig","nr":"V03","type":"text","label":"Was müsste Ihr Zuhause langfristig ermöglichen?","lines":3},{"id":"v03_wichtiges","nr":"V03","type":"text","label":"Gibt es etwas Wichtiges zum Wohnen, das noch nicht angesprochen wurde?","lines":2}]}]}
+{
+ "version": "V08",
+ "title": "WOHNEN IM WANDEL.",
+ "kicker": "MASTERTHESIS · BEFRAGUNG ZUM WOHNEN",
+ "footer": "V08 · HCU Hamburg",
+ "intro": {
+  "heading": "Vielen Dank, dass Sie sich Zeit für meine Befragung nehmen!",
+  "paragraphs": [
+   "Für meine Masterarbeit an der HafenCity Universität Hamburg möchte ich herausfinden, wie Menschen wohnen, was ihnen dabei wichtig ist und wie sich ihre Bedürfnisse im Laufe des Lebens verändern.",
+   "Mich interessieren Ihre persönlichen Erfahrungen. Es gibt keine richtigen oder falschen Antworten.",
+   "Unter vielen Fragen steht eine kurze Erklärung und ein Beispiel. Stichpunkte genügen. Fragen, die Sie nicht beantworten möchten oder die Sie nicht betreffen, lassen Sie einfach aus."
+  ]
+ },
+ "pages": [
+  {
+   "id": "p00",
+   "page": 1,
+   "section": "Teil 1 · Ihr Wohnen heute",
+   "sub": "Ein paar Angaben zu Ihnen und Ihrer Wohnung",
+   "items": [
+    {
+     "id": "antwortperspektive",
+     "nr": "00",
+     "type": "choice",
+     "label": "Wer beantwortet diesen Fragebogen?",
+     "cols": 3,
+     "options": [
+      {
+       "v": "einzelperson",
+       "label": "Ich allein"
+      },
+      {
+       "v": "paar_gemeinsam",
+       "label": "Wir als Paar gemeinsam"
+      },
+      {
+       "v": "weitere_haushaltsmitglieder",
+       "label": "Mehrere Personen aus dem Haushalt"
+      }
+     ]
+    },
+    {
+     "id": "altersgruppe",
+     "nr": "00",
+     "type": "multi",
+     "label": "Wie alt sind Sie?",
+     "cols": 4,
+     "options": [
+      {
+       "v": "18_29",
+       "label": "18–29"
+      },
+      {
+       "v": "30_39",
+       "label": "30–39"
+      },
+      {
+       "v": "40_49",
+       "label": "40–49"
+      },
+      {
+       "v": "50_59",
+       "label": "50–59"
+      },
+      {
+       "v": "60_69",
+       "label": "60–69"
+      },
+      {
+       "v": "70_79",
+       "label": "70–79"
+      },
+      {
+       "v": "80",
+       "label": "80+"
+      },
+      {
+       "v": "keine_angabe",
+       "label": "Keine Angabe"
+      }
+     ],
+     "hint": "Wenn mehrere Personen antworten: bitte für jede Person das Alter ankreuzen."
+    },
+    {
+     "id": "haushaltsform",
+     "nr": "00",
+     "type": "choice",
+     "label": "Wie leben Sie?",
+     "cols": 3,
+     "options": [
+      {
+       "v": "alleinlebend",
+       "label": "Allein"
+      },
+      {
+       "v": "paar",
+       "label": "Als Paar"
+      },
+      {
+       "v": "familie_mit_kindern",
+       "label": "Als Familie mit Kindern"
+      },
+      {
+       "v": "alleinerziehend",
+       "label": "Alleinerziehend"
+      },
+      {
+       "v": "mehrgenerationen",
+       "label": "Mehrere Generationen (z. B. mit Eltern oder Enkeln)"
+      },
+      {
+       "v": "wg_sonstiges",
+       "label": "WG / Sonstiges"
+      }
+     ]
+    },
+    {
+     "id": "haushaltsmitglieder",
+     "nr": "00",
+     "type": "text",
+     "label": "Wer wohnt noch bei Ihnen?",
+     "lines": 1,
+     "inline": true,
+     "example": "Ehemann (65), Tochter (19)"
+    },
+    {
+     "id": "wohnform",
+     "nr": "00",
+     "type": "choice",
+     "label": "Wie wohnen Sie?",
+     "cols": 3,
+     "options": [
+      {
+       "v": "einfamilienhaus",
+       "label": "Einfamilienhaus"
+      },
+      {
+       "v": "doppelhaus",
+       "label": "Doppelhaushälfte"
+      },
+      {
+       "v": "reihenhaus",
+       "label": "Reihenhaus"
+      },
+      {
+       "v": "wohnung",
+       "label": "Wohnung"
+      },
+      {
+       "v": "sonstiges",
+       "label": "Sonstiges:",
+       "other": true
+      }
+     ]
+    },
+    {
+     "id": "wohnverhaeltnis",
+     "nr": "00",
+     "type": "choice",
+     "label": "Gehört Ihnen die Wohnung oder das Haus?",
+     "cols": 2,
+     "options": [
+      {
+       "v": "eigentum_selbst_genutzt",
+       "label": "Ja, Eigentum – wir wohnen allein darin"
+      },
+      {
+       "v": "eigentum_teilweise_vermietet",
+       "label": "Ja, Eigentum – ein Teil ist vermietet"
+      },
+      {
+       "v": "miete",
+       "label": "Nein, ich wohne zur Miete"
+      },
+      {
+       "v": "untermiete_mietfrei",
+       "label": "Untermiete / ich wohne mietfrei"
+      },
+      {
+       "v": "sonstiges",
+       "label": "Sonstiges:",
+       "other": true
+      }
+     ]
+    },
+    {
+     "id": "baujahr",
+     "nr": "00",
+     "type": "choice",
+     "label": "Wann wurde das Gebäude ungefähr gebaut?",
+     "cols": 3,
+     "options": [
+      {
+       "v": "vor_1950",
+       "label": "Vor 1950"
+      },
+      {
+       "v": "1950_1959",
+       "label": "1950–1959"
+      },
+      {
+       "v": "1960_1969",
+       "label": "1960–1969"
+      },
+      {
+       "v": "1970_1979",
+       "label": "1970–1979"
+      },
+      {
+       "v": "nach_1979",
+       "label": "Nach 1979"
+      },
+      {
+       "v": "unbekannt",
+       "label": "Weiß ich nicht"
+      }
+     ],
+     "hint": "Nur wenn Sie es wissen – sonst „Weiß ich nicht“."
+    },
+    {
+     "id": "flaechen",
+     "nr": "00",
+     "type": "fields",
+     "label": "Wie groß ist Ihr Zuhause?",
+     "fields": [
+      {
+       "id": "personen",
+       "label": "Personen im Haushalt:",
+       "input": "number"
+      },
+      {
+       "id": "wohnflaeche",
+       "label": "Wohnfläche ca.:",
+       "suffix": "m²",
+       "input": "number",
+       "unknown": "unbekannt"
+      },
+      {
+       "id": "zimmer",
+       "label": "Anzahl Zimmer:",
+       "input": "number"
+      },
+      {
+       "id": "wohndauer",
+       "label": "Hier wohnhaft seit ca.:",
+       "suffix": "Jahre",
+       "input": "number"
+      }
+     ],
+     "hint": "Ungefähre Zahlen reichen."
+    },
+    {
+     "id": "aussenflaechen",
+     "nr": "00",
+     "type": "multi",
+     "label": "Was gehört noch dazu?",
+     "aria": "Wohn- und Außenflächen",
+     "cols": 3,
+     "options": [
+      {
+       "v": "garten",
+       "label": "Garten"
+      },
+      {
+       "v": "terrasse",
+       "label": "Terrasse"
+      },
+      {
+       "v": "balkon",
+       "label": "Balkon"
+      },
+      {
+       "v": "keller",
+       "label": "Keller"
+      },
+      {
+       "v": "dachboden",
+       "label": "Dachboden"
+      },
+      {
+       "v": "garage_stellplatz",
+       "label": "Garage / Stellplatz"
+      },
+      {
+       "v": "keine_aussenflaeche",
+       "label": "Nichts davon"
+      }
+     ],
+     "hint": "Kreuzen Sie alles an, was es bei Ihnen gibt."
+    },
+    {
+     "id": "wohnperspektive",
+     "nr": "00",
+     "type": "multi",
+     "label": "Was haben Sie in den nächsten Jahren vor?",
+     "cols": 3,
+     "options": [
+      {
+       "v": "bleiben",
+       "label": "Hier wohnen bleiben"
+      },
+      {
+       "v": "eigenheim_suchen",
+       "label": "Ein eigenes Haus / eine eigene Wohnung suchen"
+      },
+      {
+       "v": "umziehen",
+       "label": "Umziehen"
+      },
+      {
+       "v": "wohnraum_veraendern",
+       "label": "Die Wohnung / das Haus verändern (z. B. umbauen)"
+      },
+      {
+       "v": "unentschlossen",
+       "label": "Weiß ich noch nicht"
+      }
+     ],
+     "hint": "Mehrere Antworten möglich."
+    },
+    {
+     "id": "schwierige_wege",
+     "nr": "00",
+     "type": "text",
+     "label": "Gibt es zu Hause Wege oder Tätigkeiten, die Ihnen schwerfallen?",
+     "lines": 1,
+     "hint": "Freiwillig.",
+     "example": "Die Treppe in den Keller, die Wäsche nach oben tragen."
+    }
+   ],
+   "intro": "Zum Einstieg: Wer wohnt bei Ihnen, und wie wohnen Sie? Ungefähre Angaben reichen."
+  },
+  {
+   "id": "p01",
+   "page": 2,
+   "section": "Teil 2 · Ihr Wohnen früher",
+   "sub": "Wie sich Ihr Wohnen verändert hat",
+   "items": [
+    {
+     "id": "q01_stationen",
+     "nr": "01",
+     "type": "table",
+     "label": "Wo und wie haben Sie bisher gewohnt?",
+     "hint": "Tragen Sie Ihre wichtigsten Wohnungen oder Häuser ein (bis zu fünf), am besten von früher bis heute. Auch ein Umbau oder ein Zimmertausch in derselben Wohnung zählt. Ungefähre Angaben reichen.",
+     "rowCount": 5,
+     "rowLabel": "Wohnstation",
+     "columns": [
+      {
+       "id": "zeitraum",
+       "label": "Wann? (von–bis)"
+      },
+      {
+       "id": "wohnform",
+       "label": "Wie? (Wohnung, Haus …)"
+      },
+      {
+       "id": "personen",
+       "label": "Wie viele Personen?"
+      },
+      {
+       "id": "flaeche",
+       "label": "Wie groß? (ca. m²)"
+      },
+      {
+       "id": "anlass",
+       "label": "Warum dorthin?"
+      },
+      {
+       "id": "veraenderung",
+       "label": "Was hat sich räumlich verändert?"
+      }
+     ],
+     "example": "1985–1995 · Wohnung · 2 Personen · 60 m² · Hochzeit · erste gemeinsame Wohnung"
+    },
+    {
+     "id": "q01_ereignisse",
+     "nr": "01",
+     "type": "multi",
+     "label": "Welche Ereignisse haben Ihre Wohnsituation verändert?",
+     "hint": "Kreuzen Sie alles an, was auf Sie zutrifft.",
+     "cols": 2,
+     "options": [
+      {
+       "v": "auszug_elternhaus",
+       "label": "Auszug Elternhaus"
+      },
+      {
+       "v": "zusammenziehen",
+       "label": "Zusammenziehen"
+      },
+      {
+       "v": "geburt_familiengruendung",
+       "label": "Geburt / Familiengründung"
+      },
+      {
+       "v": "auszug_der_kinder",
+       "label": "Auszug der Kinder"
+      },
+      {
+       "v": "rueckkehr_erwachsener_kinder",
+       "label": "Rückkehr erwachsener Kinder"
+      },
+      {
+       "v": "trennung",
+       "label": "Trennung"
+      },
+      {
+       "v": "verlust_eines_haushaltsmitglieds",
+       "label": "Jemand aus dem Haushalt ist verstorben oder ausgezogen"
+      },
+      {
+       "v": "berufliche_veraenderung",
+       "label": "Berufliche Veränderung"
+      },
+      {
+       "v": "ruhestand",
+       "label": "Ruhestand"
+      },
+      {
+       "v": "veraenderter_unterstuetzungsbedarf",
+       "label": "Mehr Hilfe im Alltag nötig (für mich oder Angehörige)"
+      },
+      {
+       "v": "zuzug_von_angehoerigen",
+       "label": "Angehörige sind eingezogen"
+      },
+      {
+       "v": "eigentumserwerb_erbschaft",
+       "label": "Kauf oder Erbschaft einer Wohnung / eines Hauses"
+      },
+      {
+       "v": "veraenderte_finanzielle_situation",
+       "label": "Veränderte finanzielle Situation"
+      },
+      {
+       "v": "umbau_anbau",
+       "label": "Umbau / Anbau"
+      },
+      {
+       "v": "keine_sonstiges",
+       "label": "Keines davon / Sonstiges"
+      }
+     ]
+    },
+    {
+     "id": "q01_raeume",
+     "nr": "01",
+     "type": "text",
+     "label": "Haben Räume bei Ihnen eine andere Nutzung bekommen?",
+     "lines": 3,
+     "hint": "Was war der Raum früher, was ist er heute, und warum?",
+     "example": "Früher Kinderzimmer, heute Arbeitszimmer – seit unsere Tochter ausgezogen ist."
+    }
+   ],
+   "intro": "Hier geht es um Ihre „Wohngeschichte“: Wo und wie haben Sie früher gewohnt, und was hat sich wann verändert?"
+  },
+  {
+   "id": "p02",
+   "page": 3,
+   "section": "Teil 3 · Was passt, was nicht",
+   "sub": "Zufriedenheit und Größe der Wohnung",
+   "items": [
+    {
+     "id": "q02_zufriedenheit",
+     "nr": "02",
+     "type": "choice",
+     "label": "Wie zufrieden sind Sie mit Ihrer jetzigen Wohnsituation?",
+     "cols": 5,
+     "scale": true,
+     "options": [
+      {
+       "v": "sehr_zufrieden",
+       "label": "Sehr zufrieden"
+      },
+      {
+       "v": "eher_zufrieden",
+       "label": "Eher zufrieden"
+      },
+      {
+       "v": "teils_teils",
+       "label": "Teils/teils"
+      },
+      {
+       "v": "eher_unzufrieden",
+       "label": "Eher unzufrieden"
+      },
+      {
+       "v": "sehr_unzufrieden",
+       "label": "Sehr unzufrieden"
+      }
+     ]
+    },
+    {
+     "id": "q02_aspekte",
+     "nr": "02",
+     "type": "matrix",
+     "label": "Was funktioniert gut, und was stört Sie?",
+     "aria": "Wohnaspekte",
+     "rowHeader": "Wohnaspekt",
+     "columns": [
+      {
+       "v": "funktioniert_gut",
+       "label": "Funktioniert gut"
+      },
+      {
+       "v": "stoert",
+       "label": "Stört"
+      }
+     ],
+     "rows": [
+      {
+       "id": "flaeche_raumzahl",
+       "label": "Größe / Anzahl der Zimmer"
+      },
+      {
+       "id": "zuschnitt_aufteilung",
+       "label": "Aufteilung der Räume"
+      },
+      {
+       "id": "ruhe_schall",
+       "label": "Ruhe / Lärm"
+      },
+      {
+       "id": "kosten",
+       "label": "Kosten"
+      },
+      {
+       "id": "aufwand_haus_garten",
+       "label": "Arbeit mit Haus / Garten"
+      },
+      {
+       "id": "lage_nachbarschaft",
+       "label": "Lage / Nachbarschaft"
+      },
+      {
+       "id": "zugaenglichkeit",
+       "label": "Zugang (z. B. Treppen, Stufen)"
+      }
+     ],
+     "hint": "Kreuzen Sie pro Zeile an, was zutrifft. Zeilen, zu denen Sie nichts sagen möchten, lassen Sie leer."
+    },
+    {
+     "id": "q02_wichtig",
+     "nr": "02",
+     "type": "text",
+     "label": "Was ist Ihnen an Ihrer Wohnsituation besonders wichtig?",
+     "lines": 1,
+     "example": "Dass ich den Garten habe und die Nachbarn kenne."
+    },
+    {
+     "id": "q03_flaeche",
+     "nr": "03",
+     "type": "choice",
+     "label": "Passt die Größe Ihrer Wohnung / Ihres Hauses zu Ihnen?",
+     "cols": 5,
+     "scale": true,
+     "options": [
+      {
+       "v": "deutlich_zu_klein",
+       "label": "Deutlich zu klein"
+      },
+      {
+       "v": "eher_zu_klein",
+       "label": "Eher zu klein"
+      },
+      {
+       "v": "angemessen",
+       "label": "Passt genau"
+      },
+      {
+       "v": "eher_zu_gross",
+       "label": "Eher zu groß"
+      },
+      {
+       "v": "deutlich_zu_gross",
+       "label": "Deutlich zu groß"
+      }
+     ]
+    },
+    {
+     "id": "q03_aspekte",
+     "nr": "03",
+     "type": "multi",
+     "label": "Woran liegt das?",
+     "aria": "Betroffene Aspekte",
+     "cols": 3,
+     "options": [
+      {
+       "v": "flaeche_insgesamt",
+       "label": "Die Fläche insgesamt"
+      },
+      {
+       "v": "zuschnitt",
+       "label": "Die Aufteilung der Räume"
+      },
+      {
+       "v": "raumzahl",
+       "label": "Die Anzahl der Zimmer"
+      },
+      {
+       "v": "lage_der_raeume",
+       "label": "Wo die Räume liegen (z. B. Schlafzimmer oben)"
+      },
+      {
+       "v": "ausstattung",
+       "label": "Die Ausstattung (z. B. Bad, Küche)"
+      },
+      {
+       "v": "treppen_geschosse",
+       "label": "Treppen / mehrere Etagen"
+      },
+      {
+       "v": "aussenflaeche",
+       "label": "Garten / Balkon"
+      },
+      {
+       "v": "sonstiges",
+       "label": "Sonstiges"
+      }
+     ],
+     "hint": "Kreuzen Sie alles an, was zutrifft."
+    },
+    {
+     "id": "q03_hauptgrund",
+     "nr": "03",
+     "type": "text",
+     "label": "Was ist der wichtigste Grund?",
+     "lines": 2,
+     "example": "Seit die Kinder ausgezogen sind, stehen zwei Zimmer leer."
+    }
+   ],
+   "intro": "Wie gut passt Ihre jetzige Wohnung zu Ihrem Leben?"
+  },
+  {
+   "id": "p03",
+   "page": 4,
+   "section": "Teil 3 · Was passt, was nicht",
+   "sub": "Was Sie zu Hause tun",
+   "items": [
+    {
+     "id": "q04_taetigkeiten",
+     "nr": "04",
+     "type": "table",
+     "label": "Was machen Sie zu Hause, wo und wie oft – und reicht der Platz dafür?",
+     "hint": "Füllen Sie nur die Zeilen aus, die bei Ihnen vorkommen. Tragen Sie auch Dinge ein, die Sie gern zu Hause machen würden, für die aber der Platz fehlt.",
+     "rowHeader": "Tätigkeit",
+     "rows": [
+      {
+       "id": "kochen_essen",
+       "label": "Kochen / Essen"
+      },
+      {
+       "id": "gemeinschaft_entspannen",
+       "label": "Gemeinschaft / Entspannen"
+      },
+      {
+       "id": "schlafen_erwachsene",
+       "label": "Schlafen (Erwachsene)"
+      },
+      {
+       "id": "schlafen_kinder",
+       "label": "Schlafen (Kinder)"
+      },
+      {
+       "id": "spielen_lernen",
+       "label": "Spielen / Lernen"
+      },
+      {
+       "id": "koerperpflege_bad",
+       "label": "Körperpflege / Bad"
+      },
+      {
+       "id": "gaeste_empfangen_uebernachten",
+       "label": "Gäste empfangen / Übernachten"
+      },
+      {
+       "id": "arbeiten_zu_hause",
+       "label": "Arbeiten zu Hause"
+      },
+      {
+       "id": "hobby_werken_musik",
+       "label": "Hobby / Werken / Musik"
+      },
+      {
+       "id": "rueckzug_alleinsein",
+       "label": "Rückzug / Alleinsein"
+      },
+      {
+       "id": "waesche_hauswirtschaft",
+       "label": "Wäsche / Hauswirtschaft"
+      },
+      {
+       "id": "lagern_aufbewahren",
+       "label": "Lagern / Aufbewahren"
+      },
+      {
+       "id": "betreuung_unterstuetzung",
+       "label": "Betreuung / Unterstützung"
+      },
+      {
+       "id": "aufenthalt_im_freien",
+       "label": "Aufenthalt im Freien"
+      },
+      {
+       "id": "sonstiges",
+       "label": "Sonstiges:",
+       "other": true
+      }
+     ],
+     "columns": [
+      {
+       "id": "ort",
+       "label": "Wo? (Raum)"
+      },
+      {
+       "id": "haeufigkeit",
+       "label": "Wie oft?",
+       "select": [
+        [
+         "T",
+         "täglich"
+        ],
+        [
+         "W",
+         "wöchentlich"
+        ],
+        [
+         "S",
+         "seltener"
+        ],
+        [
+         "N",
+         "nie"
+        ]
+       ]
+      },
+      {
+       "id": "bedarf",
+       "label": "Reicht der Platz?",
+       "select": [
+        [
+         "R",
+         "Platz reicht"
+        ],
+        [
+         "F",
+         "Platz fehlt"
+        ],
+        [
+         "U",
+         "weiß nicht"
+        ],
+        [
+         "X",
+         "brauche ich nicht"
+        ]
+       ]
+      }
+     ],
+     "example": "Arbeiten zu Hause · am Esstisch · wöchentlich · Platz fehlt"
+    },
+    {
+     "id": "q04_ungenutzt",
+     "nr": "04",
+     "type": "table",
+     "label": "Gibt es Räume oder Flächen, die Sie selten oder nie nutzen?",
+     "hint": "Denken Sie auch an Keller, Dachboden, Garage oder Gästezimmer.",
+     "rowCount": 3,
+     "rowLabel": "Raum",
+     "columns": [
+      {
+       "id": "raum",
+       "label": "Welcher Raum?"
+      },
+      {
+       "id": "warum",
+       "label": "Warum behalten Sie ihn?"
+      },
+      {
+       "id": "verzichtbar",
+       "label": "Könnten Sie darauf verzichten?"
+      }
+     ],
+     "example": "Gästezimmer · wird für Besuch der Enkel behalten · ja, eigentlich verzichtbar"
+    },
+    {
+     "id": "q04_konflikte",
+     "nr": "04",
+     "type": "text",
+     "label": "Was machen Sie oder andere gleichzeitig – und wo stören Sie sich dabei gegenseitig?",
+     "lines": 2,
+     "example": "Wenn mein Mann telefoniert, kann ich im Wohnzimmer nicht fernsehen."
+    }
+   ],
+   "intro": "Was machen Sie zu Hause, wo, und reicht der Platz dafür?"
+  },
+  {
+   "id": "p04",
+   "page": 5,
+   "section": "Teil 3 · Was passt, was nicht",
+   "sub": "Was bestimmte Tätigkeiten brauchen",
+   "items": [
+    {
+     "id": "q05_info",
+     "nr": "05",
+     "type": "info",
+     "label": "Für welche Tätigkeiten brauchen Sie besondere räumliche Bedingungen?",
+     "hint": "Zum Beispiel Ruhe, eine Tür zum Schließen oder einen eigenen Raum. Das kann etwas sein, das Sie schon machen, oder etwas, das Sie sich wünschen. Eine Tätigkeit reicht – die zweite und dritte sind freiwillig."
+    },
+    {
+     "id": "q05_bedarf1",
+     "nr": "05",
+     "type": "group",
+     "label": "Tätigkeit 1",
+     "items": [
+      {
+       "id": "taetigkeit",
+       "type": "text",
+       "label": "Tätigkeit:",
+       "lines": 1,
+       "inline": true,
+       "strong": true
+      },
+      {
+       "id": "status",
+       "type": "choice",
+       "label": "Machen Sie das schon oder wünschen Sie es sich?",
+       "cols": 2,
+       "inline": true,
+       "strong": true,
+       "options": [
+        {
+         "v": "aktuell",
+         "label": "Mache ich schon"
+        },
+        {
+         "v": "gewuenscht",
+         "label": "Wünsche ich mir"
+        }
+       ]
+      },
+      {
+       "id": "haeufigkeit",
+       "type": "fields",
+       "label": "",
+       "fields": [
+        {
+         "id": "anzahl",
+         "label": "Wie oft?",
+         "input": "text",
+         "size": "s"
+        },
+        {
+         "id": "pro",
+         "label": "mal pro",
+         "input": "select",
+         "options": [
+          "Tag",
+          "Woche",
+          "Monat",
+          "Jahr"
+         ]
+        },
+        {
+         "id": "dauer",
+         "label": "Wie lange jeweils?",
+         "input": "text"
+        }
+       ]
+      },
+      {
+       "id": "personen_zeit",
+       "type": "fields",
+       "label": "",
+       "fields": [
+        {
+         "id": "personen",
+         "label": "Wie viele Personen gleichzeitig?",
+         "input": "text",
+         "size": "s"
+        },
+        {
+         "id": "tageszeit",
+         "label": "Zu welcher Tageszeit?",
+         "input": "text"
+        }
+       ]
+      },
+      {
+       "id": "gleichzeitig",
+       "type": "text",
+       "label": "Was passiert zur gleichen Zeit sonst noch bei Ihnen zu Hause?",
+       "lines": 1,
+       "inline": true
+      },
+      {
+       "id": "schutzbedarf",
+       "type": "multi",
+       "label": "Was brauchen Sie dafür?",
+       "cols": 3,
+       "options": [
+        {
+         "v": "ruhe_schallschutz",
+         "label": "Ruhe / Schallschutz"
+        },
+        {
+         "v": "sichtschutz",
+         "label": "Sichtschutz (nicht gesehen werden)"
+        },
+        {
+         "v": "abschliessbarkeit",
+         "label": "Eine Tür zum Abschließen"
+        },
+        {
+         "v": "keiner",
+         "label": "Nichts davon"
+        },
+        {
+         "v": "sonstiges",
+         "label": "Sonstiges"
+        }
+       ]
+      },
+      {
+       "id": "eigener_raum",
+       "type": "choice",
+       "label": "Brauchen Sie dafür einen eigenen Raum?",
+       "cols": 3,
+       "options": [
+        {
+         "v": "ja",
+         "label": "Ja"
+        },
+        {
+         "v": "zeitweise",
+         "label": "Zeitweise"
+        },
+        {
+         "v": "nein",
+         "label": "Nein"
+        }
+       ]
+      },
+      {
+       "id": "verfuegbarkeit",
+       "type": "choice",
+       "label": "Wann muss der Raum dafür frei sein?",
+       "cols": 3,
+       "options": [
+        {
+         "v": "jederzeit",
+         "label": "Jederzeit"
+        },
+        {
+         "v": "kurzfristig",
+         "label": "Spontan / kurzfristig"
+        },
+        {
+         "v": "nach_absprache",
+         "label": "Nach Absprache"
+        },
+        {
+         "v": "zu_festen_zeiten",
+         "label": "Zu festen Zeiten"
+        },
+        {
+         "v": "unklar",
+         "label": "Weiß nicht"
+        }
+       ]
+      },
+      {
+       "id": "warum",
+       "type": "text",
+       "label": "Warum ist das wichtig? Gibt es Besonderheiten?",
+       "lines": 1,
+       "inline": true
+      }
+     ],
+     "example": "Homeoffice · wünsche ich mir · 3 mal pro Woche, ganztags · 1 Person · Ruhe und eine Tür zum Schließen · eigener Raum: ja"
+    },
+    {
+     "id": "q05_bedarf2",
+     "nr": "05",
+     "type": "group",
+     "label": "Tätigkeit 2 (freiwillig)",
+     "items": [
+      {
+       "id": "taetigkeit",
+       "type": "text",
+       "label": "Tätigkeit:",
+       "lines": 1,
+       "inline": true,
+       "strong": true
+      },
+      {
+       "id": "status",
+       "type": "choice",
+       "label": "Machen Sie das schon oder wünschen Sie es sich?",
+       "cols": 2,
+       "inline": true,
+       "strong": true,
+       "options": [
+        {
+         "v": "aktuell",
+         "label": "Mache ich schon"
+        },
+        {
+         "v": "gewuenscht",
+         "label": "Wünsche ich mir"
+        }
+       ]
+      },
+      {
+       "id": "haeufigkeit",
+       "type": "fields",
+       "label": "",
+       "fields": [
+        {
+         "id": "anzahl",
+         "label": "Wie oft?",
+         "input": "text",
+         "size": "s"
+        },
+        {
+         "id": "pro",
+         "label": "mal pro",
+         "input": "select",
+         "options": [
+          "Tag",
+          "Woche",
+          "Monat",
+          "Jahr"
+         ]
+        },
+        {
+         "id": "dauer",
+         "label": "Wie lange jeweils?",
+         "input": "text"
+        }
+       ]
+      },
+      {
+       "id": "personen_zeit",
+       "type": "fields",
+       "label": "",
+       "fields": [
+        {
+         "id": "personen",
+         "label": "Wie viele Personen gleichzeitig?",
+         "input": "text",
+         "size": "s"
+        },
+        {
+         "id": "tageszeit",
+         "label": "Zu welcher Tageszeit?",
+         "input": "text"
+        }
+       ]
+      },
+      {
+       "id": "gleichzeitig",
+       "type": "text",
+       "label": "Was passiert zur gleichen Zeit sonst noch bei Ihnen zu Hause?",
+       "lines": 1,
+       "inline": true
+      },
+      {
+       "id": "schutzbedarf",
+       "type": "multi",
+       "label": "Was brauchen Sie dafür?",
+       "cols": 3,
+       "options": [
+        {
+         "v": "ruhe_schallschutz",
+         "label": "Ruhe / Schallschutz"
+        },
+        {
+         "v": "sichtschutz",
+         "label": "Sichtschutz (nicht gesehen werden)"
+        },
+        {
+         "v": "abschliessbarkeit",
+         "label": "Eine Tür zum Abschließen"
+        },
+        {
+         "v": "keiner",
+         "label": "Nichts davon"
+        },
+        {
+         "v": "sonstiges",
+         "label": "Sonstiges"
+        }
+       ]
+      },
+      {
+       "id": "eigener_raum",
+       "type": "choice",
+       "label": "Brauchen Sie dafür einen eigenen Raum?",
+       "cols": 3,
+       "options": [
+        {
+         "v": "ja",
+         "label": "Ja"
+        },
+        {
+         "v": "zeitweise",
+         "label": "Zeitweise"
+        },
+        {
+         "v": "nein",
+         "label": "Nein"
+        }
+       ]
+      },
+      {
+       "id": "verfuegbarkeit",
+       "type": "choice",
+       "label": "Wann muss der Raum dafür frei sein?",
+       "cols": 3,
+       "options": [
+        {
+         "v": "jederzeit",
+         "label": "Jederzeit"
+        },
+        {
+         "v": "kurzfristig",
+         "label": "Spontan / kurzfristig"
+        },
+        {
+         "v": "nach_absprache",
+         "label": "Nach Absprache"
+        },
+        {
+         "v": "zu_festen_zeiten",
+         "label": "Zu festen Zeiten"
+        },
+        {
+         "v": "unklar",
+         "label": "Weiß nicht"
+        }
+       ]
+      },
+      {
+       "id": "warum",
+       "type": "text",
+       "label": "Warum ist das wichtig? Gibt es Besonderheiten?",
+       "lines": 1,
+       "inline": true
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "q05_bedarf3",
+     "nr": "05",
+     "type": "group",
+     "label": "Tätigkeit 3 (freiwillig)",
+     "items": [
+      {
+       "id": "taetigkeit",
+       "type": "text",
+       "label": "Tätigkeit:",
+       "lines": 1,
+       "inline": true,
+       "strong": true
+      },
+      {
+       "id": "status",
+       "type": "choice",
+       "label": "Machen Sie das schon oder wünschen Sie es sich?",
+       "cols": 2,
+       "inline": true,
+       "strong": true,
+       "options": [
+        {
+         "v": "aktuell",
+         "label": "Mache ich schon"
+        },
+        {
+         "v": "gewuenscht",
+         "label": "Wünsche ich mir"
+        }
+       ]
+      },
+      {
+       "id": "haeufigkeit",
+       "type": "fields",
+       "label": "",
+       "fields": [
+        {
+         "id": "anzahl",
+         "label": "Wie oft?",
+         "input": "text",
+         "size": "s"
+        },
+        {
+         "id": "pro",
+         "label": "mal pro",
+         "input": "select",
+         "options": [
+          "Tag",
+          "Woche",
+          "Monat",
+          "Jahr"
+         ]
+        },
+        {
+         "id": "dauer",
+         "label": "Wie lange jeweils?",
+         "input": "text"
+        }
+       ]
+      },
+      {
+       "id": "personen_zeit",
+       "type": "fields",
+       "label": "",
+       "fields": [
+        {
+         "id": "personen",
+         "label": "Wie viele Personen gleichzeitig?",
+         "input": "text",
+         "size": "s"
+        },
+        {
+         "id": "tageszeit",
+         "label": "Zu welcher Tageszeit?",
+         "input": "text"
+        }
+       ]
+      },
+      {
+       "id": "gleichzeitig",
+       "type": "text",
+       "label": "Was passiert zur gleichen Zeit sonst noch bei Ihnen zu Hause?",
+       "lines": 1,
+       "inline": true
+      },
+      {
+       "id": "schutzbedarf",
+       "type": "multi",
+       "label": "Was brauchen Sie dafür?",
+       "cols": 3,
+       "options": [
+        {
+         "v": "ruhe_schallschutz",
+         "label": "Ruhe / Schallschutz"
+        },
+        {
+         "v": "sichtschutz",
+         "label": "Sichtschutz (nicht gesehen werden)"
+        },
+        {
+         "v": "abschliessbarkeit",
+         "label": "Eine Tür zum Abschließen"
+        },
+        {
+         "v": "keiner",
+         "label": "Nichts davon"
+        },
+        {
+         "v": "sonstiges",
+         "label": "Sonstiges"
+        }
+       ]
+      },
+      {
+       "id": "eigener_raum",
+       "type": "choice",
+       "label": "Brauchen Sie dafür einen eigenen Raum?",
+       "cols": 3,
+       "options": [
+        {
+         "v": "ja",
+         "label": "Ja"
+        },
+        {
+         "v": "zeitweise",
+         "label": "Zeitweise"
+        },
+        {
+         "v": "nein",
+         "label": "Nein"
+        }
+       ]
+      },
+      {
+       "id": "verfuegbarkeit",
+       "type": "choice",
+       "label": "Wann muss der Raum dafür frei sein?",
+       "cols": 3,
+       "options": [
+        {
+         "v": "jederzeit",
+         "label": "Jederzeit"
+        },
+        {
+         "v": "kurzfristig",
+         "label": "Spontan / kurzfristig"
+        },
+        {
+         "v": "nach_absprache",
+         "label": "Nach Absprache"
+        },
+        {
+         "v": "zu_festen_zeiten",
+         "label": "Zu festen Zeiten"
+        },
+        {
+         "v": "unklar",
+         "label": "Weiß nicht"
+        }
+       ]
+      },
+      {
+       "id": "warum",
+       "type": "text",
+       "label": "Warum ist das wichtig? Gibt es Besonderheiten?",
+       "lines": 1,
+       "inline": true
+      }
+     ],
+     "collapsed": true
+    }
+   ],
+   "intro": "Manche Dinge brauchen besondere Räume, z. B. Ruhe zum Arbeiten oder Platz für Besuch. Beschreiben Sie hier bis zu drei solche Tätigkeiten."
+  },
+  {
+   "id": "p05",
+   "page": 6,
+   "section": "Teil 4 · Ihre Zukunft",
+   "sub": "Was sich ändern könnte",
+   "items": [
+    {
+     "id": "q06_offen",
+     "nr": "06",
+     "type": "text",
+     "label": "Wie könnten sich Ihre Wohnwünsche in Zukunft verändern?",
+     "hint": "Schreiben Sie zuerst in eigenen Worten. Darunter können Sie zusätzlich ankreuzen.",
+     "lines": 2,
+     "example": "Wenn wir älter werden, wird uns das Haus mit Garten zu viel Arbeit."
+    },
+    {
+     "id": "q06_erwartungen",
+     "nr": "06",
+     "type": "table",
+     "label": "Was erwarten Sie – und wann ungefähr?",
+     "aria": "Erwartungen",
+     "rowHeader": "Erwartung",
+     "rows": [
+      {
+       "id": "mehr_wohnflaeche",
+       "label": "Mehr Wohnfläche"
+      },
+      {
+       "id": "weniger_wohnflaeche",
+       "label": "Weniger Wohnfläche"
+      },
+      {
+       "id": "mehr_rueckzug",
+       "label": "Mehr Rückzug"
+      },
+      {
+       "id": "mehr_platz_fuer_familie",
+       "label": "Mehr Platz für Familie"
+      },
+      {
+       "id": "mehr_platz_zum_arbeiten",
+       "label": "Mehr Platz zum Arbeiten"
+      },
+      {
+       "id": "barriereaermer_wohnen",
+       "label": "Ohne Treppen / barrierearm wohnen"
+      },
+      {
+       "id": "unterstuetzung_im_alltag",
+       "label": "Unterstützung im Alltag"
+      },
+      {
+       "id": "weniger_aufwand_haus_garten",
+       "label": "Weniger Aufwand Haus / Garten"
+      },
+      {
+       "id": "mehr_soziale_naehe",
+       "label": "Mehr Kontakt zu anderen Menschen"
+      },
+      {
+       "id": "keine_veraenderung_unklar",
+       "label": "Keine Veränderung / unklar"
+      },
+      {
+       "id": "sonstiges",
+       "label": "Sonstiges"
+      }
+     ],
+     "columns": [
+      {
+       "id": "zeitraum",
+       "label": "Wann ungefähr?",
+       "select": [
+        [
+         "unter 2",
+         "in weniger als 2 Jahren"
+        ],
+        [
+         "2–5",
+         "in 2–5 Jahren"
+        ],
+        [
+         "5–10",
+         "in 5–10 Jahren"
+        ],
+        [
+         "über 10",
+         "in mehr als 10 Jahren"
+        ],
+        [
+         "unklar",
+         "weiß nicht"
+        ]
+       ]
+      },
+      {
+       "id": "sicherheit",
+       "label": "Wie sicher?",
+       "select": [
+        [
+         "sicher",
+         "sicher"
+        ],
+        [
+         "möglich",
+         "möglich"
+        ],
+        [
+         "unklar",
+         "weiß nicht"
+        ]
+       ]
+      },
+      {
+       "id": "ausloeser",
+       "label": "Warum? (Auslöser)"
+      }
+     ],
+     "hint": "Füllen Sie nur die Zeilen aus, die für Sie zutreffen.",
+     "example": "Weniger Aufwand Haus / Garten · 5–10 Jahre · möglich · Alter, Gesundheit"
+    },
+    {
+     "id": "q06_danach",
+     "nr": "06",
+     "type": "text",
+     "label": "Und was könnte danach kommen?",
+     "hint": "Auch „zurück wie früher“ oder „alles bleibt so“ sind mögliche Antworten. Es geht nur um Ihre Vermutung.",
+     "lines": 4,
+     "example": "Wenn ich allein bin, könnte jemand aus der Familie in die Einliegerwohnung ziehen."
+    }
+   ],
+   "intro": "Wie könnten sich Ihre Wohnwünsche in den nächsten Jahren verändern? Es geht nicht um sichere Vorhersagen, sondern um Ihre Einschätzung."
+  },
+  {
+   "id": "p06",
+   "page": 7,
+   "section": "Teil 5 · Was Ihnen wichtig ist",
+   "sub": "Ihr Zuhause, Ihr Ort und was Ihnen beim Wohnen wichtig ist",
+   "items": [
+    {
+     "id": "q07_zuhause",
+     "nr": "07",
+     "type": "multi",
+     "label": "Was macht für Sie persönlich Ihr Zuhause aus?",
+     "hint": "Wählen Sie die bis zu drei wichtigsten Punkte.",
+     "max": 3,
+     "cols": 3,
+     "options": [
+      {
+       "v": "erinnerungen",
+       "label": "Erinnerungen"
+      },
+      {
+       "v": "familie_angehoerige",
+       "label": "Familie / Angehörige"
+      },
+      {
+       "v": "vertraute_raeume",
+       "label": "Vertraute Räume"
+      },
+      {
+       "v": "persoenliche_gestaltung",
+       "label": "Persönliche Gestaltung"
+      },
+      {
+       "v": "garten_aussenraum",
+       "label": "Garten / draußen sein"
+      },
+      {
+       "v": "nachbarschaft",
+       "label": "Nachbarschaft"
+      },
+      {
+       "v": "gewohnheiten",
+       "label": "Gewohnheiten"
+      },
+      {
+       "v": "sicherheit",
+       "label": "Sicherheit"
+      },
+      {
+       "v": "eigentum",
+       "label": "Eigentum"
+      },
+      {
+       "v": "selbstbestimmung",
+       "label": "Selbst bestimmen können"
+      },
+      {
+       "v": "sonstiges",
+       "label": "Sonstiges"
+      }
+     ]
+    },
+    {
+     "id": "q07_erhalten",
+     "nr": "07",
+     "type": "text",
+     "label": "Was müsste bei einer Veränderung unbedingt bleiben?",
+     "lines": 3,
+     "example": "Mein eigenes Schlafzimmer und der Blick in den Garten."
+    },
+    {
+     "id": "q08_orte",
+     "nr": "08",
+     "type": "matrix",
+     "label": "Wie wichtig ist es Ihnen, hier wohnen zu bleiben?",
+     "rowHeader": "Wohnaspekt",
+     "columns": [
+      {
+       "v": "sehr_wichtig",
+       "label": "Sehr wichtig"
+      },
+      {
+       "v": "wichtig",
+       "label": "Wichtig"
+      },
+      {
+       "v": "teils_teils",
+       "label": "Teils/teils"
+      },
+      {
+       "v": "eher_unwichtig",
+       "label": "Eher unwichtig"
+      },
+      {
+       "v": "unwichtig",
+       "label": "Unwichtig"
+      }
+     ],
+     "rows": [
+      {
+       "id": "im_selben_haus_derselben_wohnung",
+       "label": "Im selben Haus / in derselben Wohnung"
+      },
+      {
+       "id": "in_derselben_nachbarschaft",
+       "label": "In derselben Nachbarschaft"
+      },
+      {
+       "id": "im_selben_ort_stadtteil",
+       "label": "Im selben Ort / Stadtteil"
+      }
+     ],
+     "hint": "Kreuzen Sie pro Zeile an, wie wichtig es Ihnen ist."
+    },
+    {
+     "id": "q08_bindet",
+     "nr": "08",
+     "type": "text",
+     "label": "Was hält Sie besonders hier?",
+     "lines": 1,
+     "example": "Meine Freundinnen wohnen in der Nähe, und ich kenne jeden Weg."
+    },
+    {
+     "id": "q09_qualitaeten",
+     "nr": "09",
+     "type": "matrix",
+     "label": "Was ist Ihnen beim Wohnen wichtig?",
+     "hint": "Kreuzen Sie pro Zeile an, wie wichtig Ihnen der Punkt ist. Setzen Sie danach bei den drei wichtigsten Punkten einen ★.",
+     "rowHeader": "Wohnaspekt",
+     "columns": [
+      {
+       "v": "sehr_wichtig",
+       "label": "Sehr wichtig"
+      },
+      {
+       "v": "wichtig",
+       "label": "Wichtig"
+      },
+      {
+       "v": "teils_teils",
+       "label": "Teils/teils"
+      },
+      {
+       "v": "eher_unwichtig",
+       "label": "Eher unwichtig"
+      },
+      {
+       "v": "unwichtig",
+       "label": "Unwichtig"
+      }
+     ],
+     "star": {
+      "max": 3,
+      "label": "Am wichtigsten (★)"
+     },
+     "rows": [
+      {
+       "id": "ruhe_schallschutz",
+       "label": "Ruhe / wenig Lärm"
+      },
+      {
+       "id": "privatheit_rueckzug",
+       "label": "Für sich sein können"
+      },
+      {
+       "id": "naehe_zu_anderen_menschen",
+       "label": "Andere Menschen in der Nähe"
+      },
+      {
+       "id": "eigenstaendiger_zugang",
+       "label": "Eigener Eingang"
+      },
+      {
+       "id": "individuelle_gestaltung",
+       "label": "Selbst einrichten und gestalten"
+      },
+      {
+       "id": "garten_aussenraum",
+       "label": "Garten / draußen sein"
+      },
+      {
+       "id": "raeume_anders_nutzen_koennen",
+       "label": "Räume später anders nutzen können"
+      },
+      {
+       "id": "zugaenglichkeit_barrierefreiheit",
+       "label": "Ohne Treppen / barrierefrei"
+      },
+      {
+       "id": "planbare_wohnkosten",
+       "label": "Gut planbare Wohnkosten"
+      },
+      {
+       "id": "geringer_unterhaltsaufwand",
+       "label": "Wenig Arbeit mit Haus und Garten"
+      },
+      {
+       "id": "niedrige_energiekosten",
+       "label": "Niedrige Energiekosten"
+      },
+      {
+       "id": "lage_erreichbarkeit",
+       "label": "Gute Lage / gut erreichbar"
+      }
+     ]
+    }
+   ],
+   "intro": "Was macht Ihr Zuhause aus, und was soll auf jeden Fall bleiben?"
+  },
+  {
+   "id": "p07",
+   "page": 8,
+   "section": "Teil 6 · Veränderungen",
+   "sub": "Erfahrungen und was für Sie denkbar wäre",
+   "items": [
+    {
+     "id": "q10_geteilt",
+     "nr": "10",
+     "type": "choice",
+     "label": "Haben Sie schon einmal mit einem anderen Haushalt zusammengewohnt?",
+     "hint": "Zum Beispiel: jemanden bei sich aufgenommen, ein Zimmer oder eine Wohnung im Haus vermietet, mit Eltern oder erwachsenen Kindern unter einem Dach gewohnt.",
+     "cols": 2,
+     "options": [
+      {
+       "v": "ja_aktuell",
+       "label": "Ja, aktuell"
+      },
+      {
+       "v": "ja_frueher",
+       "label": "Ja, früher"
+      },
+      {
+       "v": "nein_konkret_erwogen",
+       "label": "Nein, aber schon ernsthaft überlegt"
+      },
+      {
+       "v": "nein",
+       "label": "Nein"
+      }
+     ]
+    },
+    {
+     "id": "q10_wer",
+     "nr": "10",
+     "type": "text",
+     "label": "Falls ja: Mit wem, wie lange, und welche Räume haben Sie geteilt?",
+     "lines": 1,
+     "example": "Mit meiner Mutter, 5 Jahre. Eigene Zimmer, Küche und Garten gemeinsam."
+    },
+    {
+     "id": "q10_erfahrung",
+     "nr": "10",
+     "type": "text",
+     "label": "Was hat gut geklappt, was war schwierig? Würden Sie es wieder machen?",
+     "lines": 2,
+     "example": "Gut: Hilfe im Alltag. Schwierig: wenig Ruhe. Ja, aber mit eigenem Bad."
+    },
+    {
+     "id": "q11_denkbar",
+     "nr": "11",
+     "type": "text",
+     "label": "Welche Veränderungen Ihrer Wohnsituation könnten Sie sich vorstellen?",
+     "hint": "Schreiben Sie in eigenen Worten. Auch „nichts, alles soll bleiben, wie es ist“ ist eine gute Antwort. In der nächsten Frage können Sie zusätzlich ankreuzen.",
+     "lines": 2,
+     "example": "Das Kinderzimmer steht leer – daraus könnte ein Gästezimmer oder eine kleine Wohnung werden."
+    },
+    {
+     "id": "q12_moeglichkeiten",
+     "nr": "12",
+     "type": "matrix",
+     "label": "Was davon kommt für Sie in Frage?",
+     "hint": "Kreuzen Sie pro Zeile an, was zutrifft. Zeilen, die Sie nicht betreffen, lassen Sie leer oder wählen „Betrifft mich nicht“.",
+     "rowHeader": "Wohnaspekt",
+     "columns": [
+      {
+       "v": "umgesetzt",
+       "label": "Schon gemacht"
+      },
+      {
+       "v": "konkret_geplant",
+       "label": "Fest geplant"
+      },
+      {
+       "v": "denkbar",
+       "label": "Denkbar"
+      },
+      {
+       "v": "eher_nein",
+       "label": "Eher nein"
+      },
+      {
+       "v": "nein",
+       "label": "Nein"
+      },
+      {
+       "v": "nicht_zutreffend",
+       "label": "Betrifft mich nicht"
+      }
+     ],
+     "rows": [
+      {
+       "id": "raeume_anders_nutzen",
+       "label": "Räume anders nutzen"
+      },
+      {
+       "id": "wohnbereich_verkleinern",
+       "label": "Kleiner wohnen"
+      },
+      {
+       "id": "wohnbereich_vergroessern",
+       "label": "Größer wohnen"
+      },
+      {
+       "id": "raeume_zeitweise_anderen_ueberlassen",
+       "label": "Räume zeitweise anderen überlassen (z. B. Gästezimmer)"
+      },
+      {
+       "id": "raeume_dauerhaft_anderen_ueberlassen",
+       "label": "Räume dauerhaft anderen überlassen (z. B. vermieten)"
+      },
+      {
+       "id": "wohnbereiche_gemeinsam_nutzen",
+       "label": "Räume mit anderen gemeinsam nutzen"
+      },
+      {
+       "id": "e_eigenstaendigen_wohnbereich_schaffen",
+       "label": "Aus einem Teil Ihres Zuhauses eine eigene kleine Wohnung machen"
+      },
+      {
+       "id": "e_haus_erweitern_grundstueck_nutzen",
+       "label": "Haus anbauen oder auf dem Grundstück neu bauen"
+      },
+      {
+       "id": "i_in_einen_bereich_eines_bestehenden_hauses_einziehen",
+       "label": "Selbst in einen Teil eines anderen Hauses einziehen"
+      },
+      {
+       "id": "umziehen",
+       "label": "Umziehen"
+      },
+      {
+       "id": "unveraendert_wohnen",
+       "label": "Alles so lassen, wie es ist"
+      }
+     ],
+     "example": "„Räume anders nutzen“ → Denkbar: aus dem Gästezimmer ein Arbeitszimmer machen."
+    },
+    {
+     "id": "q12_warum",
+     "nr": "12",
+     "type": "text",
+     "label": "Warum – oder warum nicht?",
+     "lines": 1,
+     "example": "Eine Einliegerwohnung wäre gut, aber der Umbau ist zu teuer."
+    }
+   ],
+   "intro": "Haben Sie schon einmal mit anderen zusammengewohnt? Und was könnten Sie sich für die Zukunft vorstellen? Auch „alles soll bleiben, wie es ist“ ist eine wichtige Antwort."
+  },
+  {
+   "id": "p08",
+   "page": 9,
+   "section": "Teil 7 · Zusammen wohnen",
+   "sub": "Mit wem und wie",
+   "items": [
+    {
+     "id": "q13_personen",
+     "nr": "13",
+     "type": "table",
+     "label": "Mit wem könnten Sie Wohnbereiche oder Außenflächen gemeinsam nutzen?",
+     "hint": "Wohnbereiche sind z. B. Küche, Wohnzimmer oder Bad. Außenflächen sind z. B. Garten oder Terrasse. Personen, die für Sie nicht in Frage kommen, können Sie überspringen.",
+     "rowHeader": "Person",
+     "rows": [
+      {
+       "id": "eigene_kinder",
+       "label": "Eigene Kinder"
+      },
+      {
+       "id": "eltern",
+       "label": "Eltern"
+      },
+      {
+       "id": "weitere_angehoerige",
+       "label": "Weitere Angehörige"
+      },
+      {
+       "id": "freunde",
+       "label": "Freunde"
+      },
+      {
+       "id": "bekannte_nachbarn",
+       "label": "Bekannte / Nachbarn"
+      },
+      {
+       "id": "andere_haushalte_mieter",
+       "label": "Andere Haushalte / Mieter"
+      },
+      {
+       "id": "unbekannte_ggf_vermittelt",
+       "label": "Fremde (z. B. vermittelt)"
+      },
+      {
+       "id": "unterstuetzungs_pflegeperson",
+       "label": "Unterstützungs- / Pflegeperson"
+      },
+      {
+       "id": "mit_niemandem",
+       "label": "Mit niemandem"
+      }
+     ],
+     "columns": [
+      {
+       "id": "wohnbereiche",
+       "label": "Wohnbereiche im Haus",
+       "select": [
+        [
+         "J",
+         "Ja"
+        ],
+        [
+         "B",
+         "Unter Bedingungen"
+        ],
+        [
+         "N",
+         "Nein"
+        ]
+       ]
+      },
+      {
+       "id": "aussenflaechen",
+       "label": "Garten / Außenflächen",
+       "select": [
+        [
+         "J",
+         "Ja"
+        ],
+        [
+         "B",
+         "Unter Bedingungen"
+        ],
+        [
+         "N",
+         "Nein"
+        ]
+       ]
+      }
+     ],
+     "layout": "radios"
+    },
+    {
+     "id": "q13_beziehung",
+     "nr": "13",
+     "type": "text",
+     "label": "Welche Rolle spielt die persönliche Beziehung?",
+     "lines": 2,
+     "hint": "Ist es für Sie ein Unterschied, ob Sie jemanden gut kennen oder nicht? Gibt es Bedingungen?",
+     "example": "Mit meiner Familie könnte ich die Küche teilen. Mit Fremden nur, wenn jeder einen eigenen Eingang hat."
+    },
+    {
+     "id": "q14_info",
+     "nr": "14",
+     "type": "info",
+     "label": "Welche Formen des Zusammenwohnens wären für Sie vorstellbar?",
+     "hint": "Stellen Sie sich vor, zwei Haushalte wohnen in einem Haus. Kosten und Personen sind in allen drei Fällen gleich – nur die Aufteilung der Räume ist anders. Die Beispiele sind keine Planungen, sie sollen nur helfen, es sich vorzustellen."
+    },
+    {
+     "id": "q14_a",
+     "nr": "14",
+     "type": "choice",
+     "label": "A · Getrennt",
+     "desc": "Zwei getrennte Wohnbereiche mit eigenem Zugang.",
+     "cols": 3,
+     "options": [
+      {
+       "v": "vorstellbar",
+       "label": "Vorstellbar"
+      },
+      {
+       "v": "unter_bedingungen",
+       "label": "Unter Bedingungen"
+      },
+      {
+       "v": "nicht_vorstellbar",
+       "label": "Nicht vorstellbar"
+      }
+     ],
+     "example": "Eine Einliegerwohnung mit eigener Haustür."
+    },
+    {
+     "id": "q14_b",
+     "nr": "14",
+     "type": "choice",
+     "label": "B · Zeitweise gemeinsam",
+     "desc": "Getrennte Wohnbereiche. Einzelne Räume können nach Absprache zeitweise gemeinsam genutzt werden.",
+     "cols": 3,
+     "options": [
+      {
+       "v": "vorstellbar",
+       "label": "Vorstellbar"
+      },
+      {
+       "v": "unter_bedingungen",
+       "label": "Unter Bedingungen"
+      },
+      {
+       "v": "nicht_vorstellbar",
+       "label": "Nicht vorstellbar"
+      }
+     ],
+     "example": "Jeder hat seine Wohnung, das Gästezimmer oder der Garten wird bei Bedarf geteilt."
+    },
+    {
+     "id": "q14_c",
+     "nr": "14",
+     "type": "choice",
+     "label": "C · Gemeinsam",
+     "desc": "Jeder hat eigene Rückzugsräume. Einzelne Wohnbereiche werden dauerhaft gemeinsam genutzt.",
+     "cols": 3,
+     "options": [
+      {
+       "v": "vorstellbar",
+       "label": "Vorstellbar"
+      },
+      {
+       "v": "unter_bedingungen",
+       "label": "Unter Bedingungen"
+      },
+      {
+       "v": "nicht_vorstellbar",
+       "label": "Nicht vorstellbar"
+      }
+     ],
+     "example": "Eigene Schlafzimmer und Bäder, aber eine gemeinsame Küche."
+    },
+    {
+     "id": "q14_passt",
+     "nr": "14",
+     "type": "text",
+     "label": "Welche Form passt am ehesten zu Ihnen? Warum?",
+     "lines": 3,
+     "example": "A, weil ich meine Ruhe brauche, aber gern Hilfe in der Nähe hätte."
+    }
+   ],
+   "intro": "Hier geht es darum, ob Sie sich vorstellen können, Räume mit anderen Menschen zu teilen, und mit wem. Auch „mit niemandem“ ist eine wichtige Antwort."
+  },
+  {
+   "id": "p09",
+   "page": 10,
+   "section": "Teil 7 · Zusammen wohnen",
+   "sub": "Welche Räume, und was Ihnen Sicherheit gibt",
+   "items": [
+    {
+     "id": "q14a_bereiche",
+     "nr": "14a",
+     "type": "matrix",
+     "label": "Welche Räume möchten Sie nur für sich, welche könnten Sie teilen?",
+     "hint": "Denken Sie an die Form aus Frage 14, die am besten zu Ihnen passt. Passt keine, wählen Sie „Betrifft mich nicht“.",
+     "rowHeader": "Wohnaspekt",
+     "columns": [
+      {
+       "v": "nur_eigener_haushalt",
+       "label": "Nur für uns"
+      },
+      {
+       "v": "zeitweise_gemeinsam",
+       "label": "Zeitweise teilen"
+      },
+      {
+       "v": "dauerhaft_gemeinsam",
+       "label": "Dauerhaft teilen"
+      },
+      {
+       "v": "nicht_relevant",
+       "label": "Betrifft mich nicht"
+      }
+     ],
+     "rows": [
+      {
+       "id": "eingang_flur",
+       "label": "Eingang / Flur"
+      },
+      {
+       "id": "kueche_essen",
+       "label": "Küche / Essen"
+      },
+      {
+       "id": "wohnzimmer",
+       "label": "Wohnzimmer"
+      },
+      {
+       "id": "bad_wc",
+       "label": "Bad / WC"
+      },
+      {
+       "id": "schlafraeume",
+       "label": "Schlafräume"
+      },
+      {
+       "id": "gaestezimmer",
+       "label": "Gästezimmer"
+      },
+      {
+       "id": "arbeits_hobbybereich",
+       "label": "Arbeits- / Hobbybereich"
+      },
+      {
+       "id": "waschkueche_technik",
+       "label": "Waschküche / Hausanschlussraum"
+      },
+      {
+       "id": "keller_abstellflaechen",
+       "label": "Keller / Abstellraum"
+      },
+      {
+       "id": "garten_terrasse",
+       "label": "Garten / Terrasse"
+      },
+      {
+       "id": "garage_stellplatz",
+       "label": "Garage / Stellplatz"
+      }
+     ]
+    },
+    {
+     "id": "q14a_bedingungen",
+     "nr": "14a",
+     "type": "multi",
+     "label": "Was müsste gegeben sein, damit Sie Räume teilen würden?",
+     "cols": 3,
+     "options": [
+      {
+       "v": "eigener_eingang",
+       "label": "Eigener Eingang"
+      },
+      {
+       "v": "abschliessbarer_bereich",
+       "label": "Ein Bereich, den ich abschließen kann"
+      },
+      {
+       "v": "eigene_kueche",
+       "label": "Eigene Küche"
+      },
+      {
+       "v": "eigenes_bad",
+       "label": "Eigenes Bad"
+      },
+      {
+       "v": "schallschutz",
+       "label": "Guter Schallschutz"
+      },
+      {
+       "v": "sichtschutz",
+       "label": "Sichtschutz"
+      },
+      {
+       "v": "eigener_aussenraum",
+       "label": "Eigener Platz draußen"
+      },
+      {
+       "v": "feste_nutzungsregeln",
+       "label": "Feste Absprachen, wer was wann nutzt"
+      },
+      {
+       "v": "klare_kostenaufteilung",
+       "label": "Klare Aufteilung der Kosten"
+      },
+      {
+       "v": "vertrauen",
+       "label": "Vertrauen zu den Personen"
+      },
+      {
+       "v": "gesicherte_verfuegbarkeit",
+       "label": "Sicherheit, dass ich meine Räume weiter nutzen kann"
+      },
+      {
+       "v": "sonstiges",
+       "label": "Sonstiges"
+      }
+     ],
+     "hint": "Kreuzen Sie alles an, was für Sie wichtig wäre."
+    },
+    {
+     "id": "q15_info",
+     "nr": "15",
+     "type": "info",
+     "label": "Was würde Ihnen Sicherheit geben?",
+     "hint": "Die erste Frage ist für den Fall, dass Sie Platz abgeben könnten. Die zweite für den Fall, dass Sie selbst Platz suchen. Beantworten Sie, was auf Sie zutrifft."
+    },
+    {
+     "id": "q15_e",
+     "nr": "15",
+     "type": "choice",
+     "label": "Falls Sie Platz abgeben könnten: Wie wichtig wäre es Ihnen, die Räume später wieder selbst nutzen zu können?",
+     "cols": 3,
+     "options": [
+      {
+       "v": "sehr_wichtig",
+       "label": "Sehr wichtig"
+      },
+      {
+       "v": "wichtig",
+       "label": "Wichtig"
+      },
+      {
+       "v": "teils_teils",
+       "label": "Teils/teils"
+      },
+      {
+       "v": "eher_unwichtig",
+       "label": "Eher unwichtig"
+      },
+      {
+       "v": "unwichtig",
+       "label": "Unwichtig"
+      },
+      {
+       "v": "nicht_zutreffend",
+       "label": "Betrifft mich nicht"
+      }
+     ],
+     "example": "Sehr wichtig – falls meine Kinder zurückkommen oder ich Pflege brauche."
+    },
+    {
+     "id": "q15_e_situationen",
+     "nr": "15",
+     "type": "text",
+     "label": "In welchen Situationen? Würden Sie dafür auch weniger Miete verlangen?",
+     "lines": 2,
+     "example": "Wenn ich selbst Hilfe brauche. Ja, dafür würde ich weniger Miete nehmen."
+    },
+    {
+     "id": "q15_i",
+     "nr": "15",
+     "type": "choice",
+     "label": "Falls Sie selbst Platz suchen: Wie lange müssten Sie sicher dort wohnen bleiben können?",
+     "cols": 3,
+     "options": [
+      {
+       "v": "unter_2_jahren",
+       "label": "Unter 2 Jahren"
+      },
+      {
+       "v": "2_5_jahre",
+       "label": "2–5 Jahre"
+      },
+      {
+       "v": "5_10_jahre",
+       "label": "5–10 Jahre"
+      },
+      {
+       "v": "ueber_10_jahre",
+       "label": "Über 10 Jahre"
+      },
+      {
+       "v": "unbefristet",
+       "label": "Unbegrenzt"
+      },
+      {
+       "v": "unklar",
+       "label": "Weiß nicht"
+      }
+     ]
+    },
+    {
+     "id": "q15_i_bedingungen",
+     "nr": "15",
+     "type": "text",
+     "label": "Was wäre Ihnen dafür besonders wichtig?",
+     "lines": 2,
+     "example": "Ein fester Mietvertrag und eine eigene Klingel."
+    }
+   ],
+   "intro": "Falls Sie sich ein Zusammenwohnen vorstellen können: Welche Räume würden Sie teilen, und was bräuchten Sie dafür?"
+  },
+  {
+   "id": "p10",
+   "page": 11,
+   "section": "Teil 8 · Was hindert, was hilft",
+   "sub": "Hindernisse und Anreize",
+   "items": [
+    {
+     "id": "q16_offen",
+     "nr": "16",
+     "type": "text",
+     "label": "Was könnte Sie davon abhalten, Ihre Wohnsituation zu verändern?",
+     "hint": "Schreiben Sie zuerst in eigenen Worten. Darunter können Sie zusätzlich ankreuzen.",
+     "lines": 1,
+     "example": "Ich hätte Angst, dass es Streit gibt, und ein Umbau wäre mir zu viel."
+    },
+    {
+     "id": "q16_hemmnisse",
+     "nr": "16",
+     "type": "multi",
+     "label": "Was davon trifft auf Sie zu?",
+     "aria": "Hemmnisse",
+     "cols": 2,
+     "options": [
+      {
+       "v": "verlust_von_privatheit",
+       "label": "Weniger Privatsphäre"
+      },
+      {
+       "v": "verlust_vertrauter_raeume",
+       "label": "Vertraute Räume aufgeben"
+      },
+      {
+       "v": "baulicher_aufwand_baustelle",
+       "label": "Umbau / Baustelle"
+      },
+      {
+       "v": "kosten_finanzierung",
+       "label": "Kosten / Finanzierung"
+      },
+      {
+       "v": "organisatorischer_aufwand",
+       "label": "Zu viel Organisation"
+      },
+      {
+       "v": "konflikte_mit_anderen",
+       "label": "Angst vor Streit mit anderen"
+      },
+      {
+       "v": "unsichere_zukunft",
+       "label": "Unsichere Zukunft"
+      },
+      {
+       "v": "rechtliche_unsicherheit",
+       "label": "Unsicherheit bei Recht und Verträgen"
+      },
+      {
+       "v": "fehlende_beratung",
+       "label": "Keine Beratung"
+      },
+      {
+       "v": "familie_stimmt_nicht_zu",
+       "label": "Meine Familie ist dagegen"
+      },
+      {
+       "v": "eigentuemer_muesste_zustimmen",
+       "label": "Vermieter / Eigentümer müsste zustimmen"
+      },
+      {
+       "v": "fehlendes_angebot",
+       "label": "Es gibt kein passendes Angebot"
+      },
+      {
+       "v": "kein_persoenlicher_bedarf",
+       "label": "Ich brauche keine Veränderung"
+      },
+      {
+       "v": "keine_bedenken",
+       "label": "Ich habe keine Bedenken"
+      },
+      {
+       "v": "sonstiges",
+       "label": "Sonstiges"
+      }
+     ],
+     "hint": "Kreuzen Sie alles an, was zutrifft."
+    },
+    {
+     "id": "q16_groesstes",
+     "nr": "16",
+     "type": "text",
+     "label": "Was ist das größte Hindernis?",
+     "lines": 1,
+     "example": "Die Kosten für den Umbau."
+    },
+    {
+     "id": "q17_offen",
+     "nr": "17",
+     "type": "text",
+     "label": "Was würde eine Veränderung für Sie attraktiv machen?",
+     "hint": "Schreiben Sie zuerst in eigenen Worten. Darunter können Sie zusätzlich ankreuzen.",
+     "lines": 1,
+     "example": "Wenn jemand im Haus wäre, der mir im Alltag hilft."
+    },
+    {
+     "id": "q17_anreize",
+     "nr": "17",
+     "type": "multi",
+     "label": "Was davon würde Ihnen gefallen?",
+     "aria": "Anreize",
+     "cols": 2,
+     "options": [
+      {
+       "v": "geringere_wohnkosten",
+       "label": "Geringere Wohnkosten"
+      },
+      {
+       "v": "zusaetzliche_einnahmen",
+       "label": "Zusätzliche Einnahmen"
+      },
+      {
+       "v": "weniger_unterhaltsaufwand",
+       "label": "Weniger Arbeit mit Haus und Garten"
+      },
+      {
+       "v": "mehr_platz_fuer_eigene_beduerfnisse",
+       "label": "Mehr Platz für eigene Bedürfnisse"
+      },
+      {
+       "v": "unterstuetzung_im_alltag",
+       "label": "Unterstützung im Alltag"
+      },
+      {
+       "v": "mehr_soziale_naehe",
+       "label": "Mehr Kontakt zu anderen Menschen"
+      },
+      {
+       "v": "selbststaendigkeit_im_alter",
+       "label": "Im Alter selbstständig bleiben"
+      },
+      {
+       "v": "wohnraum_fuer_angehoerige",
+       "label": "Wohnraum für Angehörige"
+      },
+      {
+       "v": "einfacher_baulicher_eingriff",
+       "label": "Nur ein kleiner Umbau nötig"
+      },
+      {
+       "v": "beratung_vermittlung",
+       "label": "Beratung / Hilfe bei der Suche"
+      },
+      {
+       "v": "foerderung",
+       "label": "Finanzielle Förderung"
+      },
+      {
+       "v": "spaetere_anpassungsmoeglichkeit",
+       "label": "Später wieder änderbar"
+      },
+      {
+       "v": "nichts_davon",
+       "label": "Nichts davon"
+      },
+      {
+       "v": "sonstiges",
+       "label": "Sonstiges"
+      }
+     ],
+     "hint": "Kreuzen Sie alles an, was zutrifft."
+    },
+    {
+     "id": "q17_zustimmen",
+     "nr": "17",
+     "type": "multi",
+     "label": "Wer müsste zustimmen oder mitentscheiden?",
+     "cols": 3,
+     "options": [
+      {
+       "v": "partner_partnerin",
+       "label": "Partner / Partnerin"
+      },
+      {
+       "v": "kinder_angehoerige",
+       "label": "Kinder / Angehörige"
+      },
+      {
+       "v": "miteigentuemer_erben",
+       "label": "Miteigentümer / Erben"
+      },
+      {
+       "v": "eigentuemer_verwaltung",
+       "label": "Vermieter / Eigentümer / Hausverwaltung"
+      },
+      {
+       "v": "bank",
+       "label": "Bank"
+      },
+      {
+       "v": "behoerde",
+       "label": "Behörde"
+      },
+      {
+       "v": "weitere_beteiligte",
+       "label": "Weitere Beteiligte"
+      },
+      {
+       "v": "niemand",
+       "label": "Niemand"
+      }
+     ],
+     "hint": "Kreuzen Sie alle an, die mitreden müssten."
+    },
+    {
+     "id": "q18_info",
+     "nr": "18",
+     "type": "info",
+     "label": "Was wäre für eine dauerhafte Veränderung für Sie machbar?",
+     "hint": "Beantworten Sie nur, was auf Sie zutrifft. Sie müssen keine Beträge nennen."
+    },
+    {
+     "id": "q18_aufwand",
+     "nr": "18",
+     "type": "choice",
+     "label": "Wären Sie bereit, einmal umzubauen, wenn Ihr Zuhause dadurch später leichter anzupassen wäre?",
+     "cols": 3,
+     "options": [
+      {
+       "v": "ja",
+       "label": "Ja"
+      },
+      {
+       "v": "eher_ja",
+       "label": "Eher ja"
+      },
+      {
+       "v": "eher_nein",
+       "label": "Eher nein"
+      },
+      {
+       "v": "nein",
+       "label": "Nein"
+      },
+      {
+       "v": "unklar",
+       "label": "Weiß nicht"
+      },
+      {
+       "v": "nicht_zutreffend",
+       "label": "Betrifft mich nicht"
+      }
+     ],
+     "example": "z. B. eine zweite Haustür oder ein Bad im Erdgeschoss einbauen."
+    },
+    {
+     "id": "q18_bedingungen",
+     "nr": "18",
+     "type": "text",
+     "label": "Was wäre für Sie in Ordnung – bei Kosten, Bauzeit oder Belastung?",
+     "lines": 2,
+     "example": "Ein paar Wochen Baustelle wären okay, aber keine hohen Kredite."
+    }
+   ],
+   "intro": "Was spricht für Sie gegen eine Veränderung Ihrer Wohnsituation, und was würde sie attraktiv machen?"
+  },
+  {
+   "id": "p11",
+   "page": 12,
+   "section": "Teil 9 · Fotos und Alltag (freiwillig)",
+   "sub": "Ihr Zuhause in Bildern",
+   "items": [
+    {
+     "id": "v01_info",
+     "nr": "V01",
+     "type": "info",
+     "label": "Zwei Fotos von Ihrem Zuhause",
+     "hint": "Freiwillig. Ein Ausschnitt eines Raumes oder ein Gegenstand genügt. Bitte keine Gesichter oder Hausnummern. Statt eines Fotos können Sie den Ort auch nur beschreiben."
+    },
+    {
+     "id": "v01_bild1",
+     "nr": "V01",
+     "type": "photo",
+     "slot": 1,
+     "label": "Bild 1 · Welchen Ort mögen Sie besonders, und warum?",
+     "lines": 3,
+     "example": "Mein Sessel am Fenster – dort lese ich jeden Morgen."
+    },
+    {
+     "id": "v01_bild2",
+     "nr": "V01",
+     "type": "photo",
+     "slot": 2,
+     "label": "Bild 2 · Welchen Ort würden Sie gern verändern, und warum?",
+     "hint": "Auch „nichts“ ist eine mögliche Antwort.",
+     "lines": 3,
+     "example": "Das enge Bad – mit Rollator komme ich da schlecht hinein."
+    },
+    {
+     "id": "v02_skizze",
+     "nr": "V02",
+     "type": "sketch",
+     "label": "Wie nutzen Sie Ihr Zuhause im Alltag? (Skizze)",
+     "hint": "Freiwillig. Zeichnen Sie auf einem Blatt Papier einen einfachen Grundriss Ihrer wichtigsten Räume – es muss nicht genau sein. Markieren Sie z. B., wo Sie was machen, welche Wege Sie gehen und wo es eng wird. Dann einfach abfotografieren."
+    },
+    {
+     "id": "v03_zeiten",
+     "nr": "V03",
+     "type": "table",
+     "label": "Wann machen Sie was zu Hause?",
+     "hint": "Denken Sie an einen normalen Werktag und ein Wochenende. Tragen Sie nur ein, was für Sie wichtig ist: was, wo und mit wem.",
+     "rowHeader": "Zeit",
+     "rows": [
+      {
+       "id": "morgens",
+       "label": "Morgens"
+      },
+      {
+       "id": "tagsueber",
+       "label": "Tagsüber"
+      },
+      {
+       "id": "abends",
+       "label": "Abends"
+      },
+      {
+       "id": "nachts_falls_relevant",
+       "label": "Nachts (falls relevant)"
+      }
+     ],
+     "columns": [
+      {
+       "id": "werktag",
+       "label": "Werktag: was, wo, mit wem?",
+       "multiline": true
+      },
+      {
+       "id": "wochenende",
+       "label": "Wochenende: was, wo, mit wem?",
+       "multiline": true
+      }
+     ],
+     "example": "Morgens / Werktag: Frühstück, Küche, mit Partner"
+    },
+    {
+     "id": "v03_langfristig",
+     "nr": "V03",
+     "type": "text",
+     "label": "Was sollte Ihr Zuhause auf lange Sicht möglich machen?",
+     "lines": 3,
+     "example": "Dass ich auch mit 85 noch allein zurechtkomme und Besuch übernachten kann."
+    },
+    {
+     "id": "v03_wichtiges",
+     "nr": "V03",
+     "type": "text",
+     "label": "Gibt es noch etwas Wichtiges zum Thema Wohnen, das Sie sagen möchten?",
+     "lines": 2
+    }
+   ],
+   "intro": "Dieser Teil ist freiwillig. Fotos und eine einfache Skizze helfen mir sehr, Ihr Zuhause besser zu verstehen."
+  }
+ ]
+}

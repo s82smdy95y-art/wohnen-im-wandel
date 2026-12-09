@@ -3,10 +3,10 @@
 // 1) als E-Mail an Ken (Web3Forms) – Mailtext in der Verwaltung unter „Import“ einfügen;
 // 2) zur Sicherung an Kens Google-Formular (in Teilstücken „WIWP.<schlüssel>.<k>.<n>.<daten>“, max. ca. 30.000 Zeichen je Feld).
 // Der private Verwaltungsbereich setzt die Teilstücke beim Import wieder zu den WIW1-Codes zusammen.
-import { h, $, clear, fmtDate } from './dom.js?v=20261207d';
-import { renderItem } from './render.js?v=20261207d';
-import { flatten, validate, answeredCount } from './answers.js?v=20261207d';
-import { CONTACT, FORM, MAIL } from './config.js?v=20261207d';
+import { h, $, clear, fmtDate } from './dom.js?v=20261209v8';
+import { renderItem } from './render.js?v=20261209v8';
+import { flatten, validate, answeredCount } from './answers.js?v=20261209v8';
+import { CONTACT, FORM, MAIL } from './config.js?v=20261209v8';
 
 const app = $('#app');
 const LS = 'wiw_umfrage_v1';
@@ -20,7 +20,7 @@ const store = {
 };
 let saveTimer;
 function persist() {
-  const full = { id: S.id, test: S.test, started: S.started, answers: S.answers, consent: S.consent, photos: S.photos, step: S.step, page: S.page, done: S.done, sent: S.sent, at: Date.now() };
+  const full = { id: S.id, test: S.test, started: S.started, qvStart: S.qvStart, answers: S.answers, consent: S.consent, photos: S.photos, step: S.step, page: S.page, done: S.done, sent: S.sent, at: Date.now() };
   // Fotos passen evtl. nicht in den Speicher – dann zumindest die Antworten sichern
   if (!store.set(full)) store.set({ ...full, photos: [] });
 }
@@ -70,7 +70,7 @@ function viewStart() {
       h('div.right', {}, open ? h('button.btn', { type: 'button', onclick: () => { Object.assign(S, saved, { done: null, sent: null }); S.photos ||= []; S.step === 'review' ? viewReview() : viewPage(Math.min(S.page || 0, S.q.pages.length - 1)); } }, 'Befragung fortsetzen')
         : h('button.btn', { type: 'button', onclick: () => { if (saved?.done) { store.clear(); } reset(); viewConsent(); } }, saved?.done ? 'Neue Befragung beginnen' : 'Befragung beginnen'))));
 }
-function reset() { Object.assign(S, { answers: {}, consent: {}, photos: [], page: 0, errors: {}, id: null, started: null, done: null, sent: null }); }
+function reset() { Object.assign(S, { qvStart: null, answers: {}, consent: {}, photos: [], page: 0, errors: {}, id: null, started: null, done: null, sent: null }); }
 
 // ---------- Hinweise und Einverständnis ----------
 function viewConsent() {
@@ -92,7 +92,7 @@ function viewConsent() {
       h('div.right', {}, h('button.btn', { type: 'button', onclick: () => {
         try {
           c.teilnahme = true;
-          if (!S.id) { S.id = newId(); S.started = new Date().toISOString(); }
+          if (!S.id) { S.id = newId(); S.started = new Date().toISOString(); S.qvStart = S.q.version; }
           S.consent = { ...c, zeit: new Date().toISOString() }; persist(); viewPage(0);
         } catch (e) { (window.wiwErr || console.error)('Start: ' + (e && e.message || e) + (e && e.stack ? ' | ' + String(e.stack).split('\n')[0] : '')); }
       } }, 'Einverstanden und beginnen'))));
@@ -162,7 +162,7 @@ function viewPage(i) {
   const go = (j) => { persist(); j >= n ? viewReview() : viewPage(j); };
   frame(
     h('div.progress', {}, h('div.meta', {}, h('span', {}, `Abschnitt ${i + 1} von ${n}`), h('span', {}, `${Math.round(i / n * 100)} %`)), h('div.bar', { role: 'progressbar', 'aria-label': 'Fortschritt', 'aria-valuemin': 0, 'aria-valuemax': n, 'aria-valuenow': i }, h('span', { style: { width: `${i / n * 100}%` } }))),
-    h('div.section-head', {}, h('h2', {}, p.section), h('p.sub', {}, p.sub)),
+    h('div.section-head', {}, h('h2', {}, p.section), h('p.sub', {}, p.sub), p.intro ? h('p.page-intro', {}, p.intro) : null),
     content,
     h('p#savestate.savestate', { 'aria-live': 'polite' }),
     h('div.nav', {},
@@ -211,7 +211,8 @@ async function pack(obj) {
   } catch { return 'J' + b64url(raw); } // ältere Browser: unkomprimiert
 }
 async function messages() {
-  const payload = { v: 1, id: S.id, qv: S.q.version, test: S.test, started: S.started, submitted: S.done, consent: S.consent, answers: S.answers, photos: S.photos.map(p => ({ slot: p.slot, w: p.w, h: p.h })) };
+  const qvStart = S.qvStart || 'V07'; // ältere Zwischenstände stammen aus V07
+  const payload = { v: 1, id: S.id, qv: qvStart === S.q.version ? S.q.version : `${qvStart}/${S.q.version}`, test: S.test, started: S.started, submitted: S.done, consent: S.consent, answers: S.answers, photos: S.photos.map(p => ({ slot: p.slot, w: p.w, h: p.h })) };
   const code = await pack(payload);
   const n = S.photos.length;
   const main = `WOHNEN IM WANDEL – Antworten\nInterview ${S.id}${S.test ? ' (TEST)' : ''} · ${fmtDate(S.done)}\n${n ? `Dazu ${n} Foto-Nachricht${n > 1 ? 'en' : ''}.\n` : ''}Bitte unverändert senden.\n\nWIW1.A.${S.id}.${code}`;
@@ -327,7 +328,7 @@ function viewThanks() {
 
 // ---------- Start ----------
 (async function init() {
-  try { S.q = await (await fetch('./questionnaire.json?v=20261207d')).json(); }
+  try { S.q = await (await fetch('./questionnaire.json?v=20261209v8')).json(); }
   catch { app.textContent = 'Die Befragung konnte nicht geladen werden. Bitte laden Sie die Seite neu.'; return; }
   S.test = location.hash === '#test';
   // Zurück-Taste des Geräts/Browsers: einen Schritt zurück innerhalb der Befragung statt die Seite zu verlassen

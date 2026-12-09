@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wohnen im Wandel</title>
-<link rel="stylesheet" href="css/app.css?v=20261207d">
+<link rel="stylesheet" href="css/app.css?v=20261209v8">
 </head>
 <body>
 <div id="app"><div class="wrap"><p>Die Befragung wird geladen …</p></div></div>
@@ -15,6 +15,6 @@ function wiwErr(m) { var d = document.getElementById('wiw-err'); if (!d) { d = d
 window.addEventListener('error', function (e) { wiwErr((e.message || 'Fehler') + (e.filename ? ' @ ' + e.filename.split('/').pop() + ':' + e.lineno : '')); });
 window.addEventListener('unhandledrejection', function (e) { wiwErr(String(e.reason && e.reason.message || e.reason)); });
 </script>
-<script type="module" src="js/survey.js?v=20261207d"></script>
+<script type="module" src="js/survey.js?v=20261209v8"></script>
 </body>
 </html>

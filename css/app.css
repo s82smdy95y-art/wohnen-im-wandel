@@ -170,3 +170,15 @@ label.btn{display:inline-flex;align-items:center;justify-content:center;cursor:p
 a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.thumbs img{width:120px;height:90px;object-fit:cover;border:1px solid #000}
 .photo-box img{max-width:100%;height:auto;display:block;margin-bottom:8px}
+
+/* V08: Beispiele, Seiteneinleitung, Antwortknöpfe je Person, freiwillige Blöcke */
+.page-intro { margin-top: calc(var(--u) * 1.5); font-size: var(--fs); line-height: var(--lh); }
+.example { margin-top: calc(var(--u) * 1); font-size: var(--fs-s); color: #555; font-style: italic; }
+.example span { font-style: normal; font-weight: 700; color: #333; }
+.radio-rows { display: grid; gap: calc(var(--u) * 2); }
+.radio-row { border: 1px solid var(--g2, #ccc); padding: calc(var(--u) * 1.5); }
+.radio-row-label { font-weight: 700; margin: 0 0 calc(var(--u) * .5); }
+.radio-col-label { font-size: var(--fs-s); margin: calc(var(--u) * 1) 0 calc(var(--u) * .5); color: #333; }
+.radio-line { --cols: 3; }
+details.group-more > summary { cursor: pointer; font-weight: 700; padding: calc(var(--u) * 1) 0; }
+.opts.radio-line { display: flex; flex-wrap: wrap; gap: calc(var(--u) * .5) calc(var(--u) * 3); }

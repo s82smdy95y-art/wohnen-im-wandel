@@ -1,5 +1,5 @@
 // Darstellung der Fragebogenelemente. Antworten werden in `A` (Objekt) gehalten; `changed()` speichert.
-import { h } from './dom.js?v=20261207d';
+import { h } from './dom.js?v=20261209v8';
 let uid = 0; const nid = (p) => `${p}-${++uid}`;
 
 export function renderItem(item, A, ctx) {
@@ -22,6 +22,7 @@ export function renderItem(item, A, ctx) {
   const body = h('div.q-body');
   const W = widgets[item.type]; if (W) W(item, A, ctx, body, wrap);
   if (body.childNodes.length) wrap.append(body);
+  if (item.example) wrap.append(h('p.example', {}, h('span', {}, 'Beispiel: '), item.example));
   if (ctx.errors?.[item.id]) { wrap.classList.add('error'); const m = h('p.errmsg', { role: 'alert' }, ctx.errors[item.id]); const clearErr = () => { wrap.classList.remove('error'); m.remove(); delete ctx.errors[item.id]; wrap.removeEventListener('input', clearErr); wrap.removeEventListener('change', clearErr); }; wrap.addEventListener('input', clearErr); wrap.addEventListener('change', clearErr); const after = wrap.querySelector(':scope > .q-label, :scope > legend, :scope > h3, :scope > label'); after ? after.after(m) : wrap.prepend(m); }
   return wrap;
 }
@@ -98,6 +99,28 @@ const widgets = {
       else { inp = c.multiline ? h('textarea', { rows: 2, 'aria-label': al }) : h('input', { type: 'text', 'aria-label': al }); inp.value = rowObj[c.id] || ''; inp.addEventListener('input', () => { rowObj[c.id] = inp.value; ctx.changed(); }); }
       return h('td', { 'data-label': c.label }, inp);
     };
+    if (fixed && item.layout === 'radios') {
+      const list = h('div.radio-rows', groupLabel(wrap, item));
+      for (const r of item.rows) {
+        const ro = v[r.id] ||= {};
+        const block = h('div.radio-row', {}, h('p.radio-row-label', {}, r.label));
+        for (const c of item.columns) {
+          if (!c.select) { block.append(h('div.field', {}, h('label', {}, c.label), cell(ro, c, r.label).firstChild)); continue; }
+          const name = nid('rr'); const boxes = [];
+          const grid = h('div.opts.radio-line', { role: 'radiogroup', 'aria-label': `${r.label}: ${c.label}`, style: { '--cols': c.select.length } });
+          for (const [val, l] of c.select) {
+            const inp = h('input', { type: 'radio', name, value: val }); inp.checked = ro[c.id] === val; boxes.push(inp);
+            inp.addEventListener('click', () => { if (ro[c.id] === val && inp.dataset.was === '1') { delete ro[c.id]; inp.checked = false; } else ro[c.id] = val; boxes.forEach(b => b.dataset.was = b.checked ? '1' : ''); ctx.changed(); });
+            inp.dataset.was = inp.checked ? '1' : '';
+            grid.append(h('label.opt', {}, inp, h('span.ol', {}, l)));
+          }
+          block.append(h('p.radio-col-label', {}, c.label), grid);
+        }
+        list.append(block);
+      }
+      body.append(list, h('p.small.muted.no-print', {}, 'Ein zweites Antippen derselben Antwort hebt sie wieder auf.'));
+      return;
+    }
     if (fixed) {
       for (const r of item.rows) {
         const ro = v[r.id] ||= {};
@@ -122,7 +145,13 @@ const widgets = {
   },
   group(item, A, ctx, body) {
     const v = A[item.id] ||= {};
-    for (const sub of item.items) body.append(renderItem(sub, v, { ...ctx, child: true, prefix: item.id + '-', errors: null }));
+    let target = body;
+    if (item.collapsed) {
+      const filled = JSON.stringify(v).replace(/[{}\[\]":,]|false|true/g, '').trim().length > 0;
+      const det = h('details.group-more', { open: filled }, h('summary', {}, 'Ausfüllen (freiwillig)'));
+      body.append(det); target = det;
+    }
+    for (const sub of item.items) target.append(renderItem(sub, v, { ...ctx, child: true, prefix: item.id + '-', errors: null }));
   },
   photo(item, A, ctx, body, wrap) { ctx.photo(item, body, wrap); widgets.text({ ...item, inline: false, lines: item.lines || 3, label: '' }, A, ctx, body, wrap); body.lastChild.setAttribute('aria-label', 'Beschreibung zu ' + item.label); body.lastChild.setAttribute('placeholder', 'Beschreibung (optional)'); },
   sketch(item, A, ctx, body, wrap) { ctx.photo(item, body, wrap); },
