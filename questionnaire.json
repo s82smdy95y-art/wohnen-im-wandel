@@ -242,7 +242,7 @@
       },
       {
        "id": "wohndauer",
-       "label": "Hier wohnhaft seit ca.:",
+       "label": "So lange wohnen Sie schon hier:",
        "suffix": "Jahre",
        "input": "number"
       }

@@ -3,10 +3,10 @@
 // 1) als E-Mail an Ken (Web3Forms) – Mailtext in der Verwaltung unter „Import“ einfügen;
 // 2) zur Sicherung an Kens Google-Formular (in Teilstücken „WIWP.<schlüssel>.<k>.<n>.<daten>“, max. ca. 30.000 Zeichen je Feld).
 // Der private Verwaltungsbereich setzt die Teilstücke beim Import wieder zu den WIW1-Codes zusammen.
-import { h, $, clear, fmtDate } from './dom.js?v=20261209v8';
-import { renderItem } from './render.js?v=20261209v8';
-import { flatten, validate, answeredCount } from './answers.js?v=20261209v8';
-import { CONTACT, FORM, MAIL } from './config.js?v=20261209v8';
+import { h, $, clear, fmtDate } from './dom.js?v=20261209v8b';
+import { renderItem } from './render.js?v=20261209v8b';
+import { flatten, validate, answeredCount } from './answers.js?v=20261209v8b';
+import { CONTACT, FORM, MAIL } from './config.js?v=20261209v8b';
 
 const app = $('#app');
 const LS = 'wiw_umfrage_v1';
@@ -328,7 +328,7 @@ function viewThanks() {
 
 // ---------- Start ----------
 (async function init() {
-  try { S.q = await (await fetch('./questionnaire.json?v=20261209v8')).json(); }
+  try { S.q = await (await fetch('./questionnaire.json?v=20261209v8b')).json(); }
   catch { app.textContent = 'Die Befragung konnte nicht geladen werden. Bitte laden Sie die Seite neu.'; return; }
   S.test = location.hash === '#test';
   // Zurück-Taste des Geräts/Browsers: einen Schritt zurück innerhalb der Befragung statt die Seite zu verlassen
