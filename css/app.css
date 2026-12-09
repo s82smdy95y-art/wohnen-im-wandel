@@ -235,3 +235,10 @@ details.group-more > summary { cursor: pointer; font-weight: 700; padding: calc(
   .field > .fin { display: block; }
   .field > .fin > .suffix { display: none; }
 }
+/* V08d: Antworttexte in Matrizen immer linksbündig neben dem Kreis, nie zentriert */
+@media (max-width: 760px) {
+  .tbl.cards.matrix td, .tbl.cards.matrix td.c { text-align: left; justify-content: flex-start; align-items: flex-start; }
+  .tbl.cards.matrix td[data-label]::before { padding-top: 10px; text-align: left; }
+  .tbl.cards.matrix td .cell-radio { min-height: 44px; align-items: flex-start; padding-top: 10px; }
+  .opt { align-items: flex-start; }
+}

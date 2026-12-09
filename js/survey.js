@@ -3,10 +3,10 @@
 // 1) als E-Mail an Ken (Web3Forms) – Mailtext in der Verwaltung unter „Import“ einfügen;
 // 2) zur Sicherung an Kens Google-Formular (in Teilstücken „WIWP.<schlüssel>.<k>.<n>.<daten>“, max. ca. 30.000 Zeichen je Feld).
 // Der private Verwaltungsbereich setzt die Teilstücke beim Import wieder zu den WIW1-Codes zusammen.
-import { h, $, clear, fmtDate } from './dom.js?v=20261209v8f';
-import { renderItem } from './render.js?v=20261209v8f';
-import { flatten, validate, answeredCount } from './answers.js?v=20261209v8f';
-import { CONTACT, FORM, MAIL } from './config.js?v=20261209v8f';
+import { h, $, clear, fmtDate } from './dom.js?v=20261209v8g';
+import { renderItem } from './render.js?v=20261209v8g';
+import { flatten, validate, answeredCount } from './answers.js?v=20261209v8g';
+import { CONTACT, FORM, MAIL } from './config.js?v=20261209v8g';
 
 const app = $('#app');
 const LS = 'wiw_umfrage_v1';
@@ -352,7 +352,7 @@ function viewThanks() {
 
 // ---------- Start ----------
 (async function init() {
-  try { S.q = await (await fetch('./questionnaire.json?v=20261209v8f')).json(); }
+  try { S.q = await (await fetch('./questionnaire.json?v=20261209v8g')).json(); }
   catch { app.textContent = 'Die Befragung konnte nicht geladen werden. Bitte laden Sie die Seite neu.'; return; }
   S.test = location.hash === '#test';
   window.addEventListener('hashchange', () => { if (location.hash === '#vorschau' || S.step === 'preview') location.reload(); });
