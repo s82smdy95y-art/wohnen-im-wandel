@@ -3,10 +3,10 @@
 // 1) als E-Mail an Ken (Web3Forms) – Mailtext in der Verwaltung unter „Import“ einfügen;
 // 2) zur Sicherung an Kens Google-Formular (in Teilstücken „WIWP.<schlüssel>.<k>.<n>.<daten>“, max. ca. 30.000 Zeichen je Feld).
 // Der private Verwaltungsbereich setzt die Teilstücke beim Import wieder zu den WIW1-Codes zusammen.
-import { h, $, clear, fmtDate } from './dom.js?v=20261209v8c';
-import { renderItem } from './render.js?v=20261209v8c';
-import { flatten, validate, answeredCount } from './answers.js?v=20261209v8c';
-import { CONTACT, FORM, MAIL } from './config.js?v=20261209v8c';
+import { h, $, clear, fmtDate } from './dom.js?v=20261209v8d';
+import { renderItem } from './render.js?v=20261209v8d';
+import { flatten, validate, answeredCount } from './answers.js?v=20261209v8d';
+import { CONTACT, FORM, MAIL } from './config.js?v=20261209v8d';
 
 const app = $('#app');
 const LS = 'wiw_umfrage_v1';
@@ -58,7 +58,13 @@ function viewPreview() {
   const ctx = { changed: () => {}, explanations: {}, photo: (item, body) => body.append(h('p.small.muted', {}, item.type === 'sketch' ? '[Hier kann ein Foto der Skizze aufgenommen oder hochgeladen werden.]' : '[Hier kann ein Foto aufgenommen oder hochgeladen werden.]')), errors: {} };
   const pages = S.q.pages.map((p, i) => {
     const content = h('div'); let lastNr = null;
-    for (const it of p.items) { const showNr = it.nr !== '00' && it.nr !== lastNr; lastNr = it.nr; content.append(renderItem(it, A, { ...ctx, showNr, indent: p.id !== 'p00' })); }
+    for (const it of p.items) {
+      const showNr = it.nr !== '00' && it.nr !== lastNr; lastNr = it.nr; const el = renderItem(it, A, { ...ctx, showNr, indent: p.id !== 'p00' });
+      // Auswahllisten sind im Ausdruck zugeklappt – Antwortmöglichkeiten deshalb darunter aufführen
+      const lists = [...(it.columns || []).filter(c => c.select && it.layout !== 'radios').map(c => [c.label, c.select.map(x => x[1])]), ...(it.items || []).flatMap(x => (x.fields || []).filter(f => f.input === 'select').map(f => [f.label, f.options]))];
+      if (lists.length) el.append(h('p.small.muted', {}, 'Auswahl: ' + lists.map(([l, o]) => `${l.replace(/:$/, '')}: ${o.join(' · ')}`).join(' | ')));
+      content.append(el);
+    }
     return h('section.preview-page', {}, h('p.small.muted', {}, `Abschnitt ${i + 1} von ${S.q.pages.length}`), h('div.section-head', {}, h('h2', {}, p.section), h('p.sub', {}, p.sub), p.intro ? h('p.page-intro', {}, p.intro) : null), content);
   });
   frame(
@@ -346,7 +352,7 @@ function viewThanks() {
 
 // ---------- Start ----------
 (async function init() {
-  try { S.q = await (await fetch('./questionnaire.json?v=20261209v8c')).json(); }
+  try { S.q = await (await fetch('./questionnaire.json?v=20261209v8d')).json(); }
   catch { app.textContent = 'Die Befragung konnte nicht geladen werden. Bitte laden Sie die Seite neu.'; return; }
   S.test = location.hash === '#test';
   window.addEventListener('hashchange', () => { if (location.hash === '#vorschau' || S.step === 'preview') location.reload(); });
