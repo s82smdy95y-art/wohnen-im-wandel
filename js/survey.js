@@ -292,7 +292,7 @@ async function sendMail(main, codes) {
 }
 async function sendMailOnce(main, body, note) {
   const head = main.slice(0, main.indexOf('WIW1.')).replace(/Dazu \d+ Foto-Nachricht(en)?\.\n/, '').replace('Bitte unverändert senden.', '').trim();
-  const message = `${head}\n${note ? '\n' + note + '\n' : ''}\nSo importieren: Text dieser Mail lang drücken → „Alles auswählen“ → „Kopieren“ → Verwaltung → Import → einfügen → „Importieren“.\n\n${body}`;
+  const message = `${head}\n${note ? '\n' + note + '\n' : ''}\nSo importieren – am Laptop: Mail über „…“ → „Herunterladen“ als Datei speichern → Verwaltung → Import → Datei hineinziehen. Am Handy: Text lang drücken → „Alles auswählen“ → „Kopieren“ → Verwaltung → Import → einfügen.\n\n${body}`;
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 60000);
   try {
     // FormData statt JSON: einfache Anfrage ohne CORS-Vorabprüfung
