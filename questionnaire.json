@@ -500,11 +500,11 @@
      "columns": [
       {
        "v": "funktioniert_gut",
-       "label": "Funktioniert gut"
+       "label": "Passt gut"
       },
       {
        "v": "stoert",
-       "label": "Stört"
+       "label": "Stört mich"
       }
      ],
      "rows": [
@@ -718,19 +718,19 @@
        "select": [
         [
          "T",
-         "täglich"
+         "Täglich"
         ],
         [
          "W",
-         "wöchentlich"
+         "Wöchentlich"
         ],
         [
          "S",
-         "seltener"
+         "Seltener"
         ],
         [
          "N",
-         "nie"
+         "Nie"
         ]
        ]
       },
@@ -748,11 +748,11 @@
         ],
         [
          "U",
-         "weiß nicht"
+         "Weiß nicht"
         ],
         [
          "X",
-         "brauche ich nicht"
+         "Brauche ich nicht"
         ]
        ]
       }
@@ -1401,23 +1401,23 @@
        "select": [
         [
          "unter 2",
-         "in weniger als 2 Jahren"
+         "In weniger als 2 Jahren"
         ],
         [
          "2–5",
-         "in 2–5 Jahren"
+         "In 2–5 Jahren"
         ],
         [
          "5–10",
-         "in 5–10 Jahren"
+         "In 5–10 Jahren"
         ],
         [
          "über 10",
-         "in mehr als 10 Jahren"
+         "In mehr als 10 Jahren"
         ],
         [
          "unklar",
-         "weiß nicht"
+         "Weiß nicht"
         ]
        ]
       },
@@ -1427,15 +1427,15 @@
        "select": [
         [
          "sicher",
-         "sicher"
+         "Sicher"
         ],
         [
          "möglich",
-         "möglich"
+         "Möglich"
         ],
         [
          "unklar",
-         "weiß nicht"
+         "Weiß nicht"
         ]
        ]
       },
@@ -1729,7 +1729,7 @@
      "nr": "12",
      "type": "matrix",
      "label": "Was davon kommt für Sie in Frage?",
-     "hint": "Kreuzen Sie pro Zeile an, was zutrifft. Zeilen, die Sie nicht betreffen, lassen Sie leer oder wählen „Betrifft mich nicht“.",
+     "hint": "Kreuzen Sie pro Zeile an, was zutrifft. Zeilen, die Sie nicht betreffen, lassen Sie leer oder wählen „Nicht relevant“.",
      "rowHeader": "Wohnaspekt",
      "columns": [
       {
@@ -1754,7 +1754,7 @@
       },
       {
        "v": "nicht_zutreffend",
-       "label": "Betrifft mich nicht"
+       "label": "Nicht relevant"
       }
      ],
      "rows": [
@@ -1878,7 +1878,7 @@
         ],
         [
          "B",
-         "Unter Bedingungen"
+         "Bedingt"
         ],
         [
          "N",
@@ -1896,7 +1896,7 @@
         ],
         [
          "B",
-         "Unter Bedingungen"
+         "Bedingt"
         ],
         [
          "N",
@@ -2014,12 +2014,12 @@
      "nr": "14a",
      "type": "matrix",
      "label": "Welche Räume möchten Sie nur für sich, welche könnten Sie teilen?",
-     "hint": "Denken Sie an die Form aus Frage 14, die am besten zu Ihnen passt. Passt keine, wählen Sie „Betrifft mich nicht“.",
+     "hint": "Denken Sie an die Form aus Frage 14, die am besten zu Ihnen passt. Passt keine, wählen Sie „Nicht relevant“.",
      "rowHeader": "Wohnaspekt",
      "columns": [
       {
        "v": "nur_eigener_haushalt",
-       "label": "Nur für uns"
+       "label": "Nicht teilen"
       },
       {
        "v": "zeitweise_gemeinsam",
@@ -2031,7 +2031,7 @@
       },
       {
        "v": "nicht_relevant",
-       "label": "Betrifft mich nicht"
+       "label": "Nicht relevant"
       }
      ],
      "rows": [
