@@ -184,3 +184,33 @@ details.group-more > summary { cursor: pointer; font-weight: 700; padding: calc(
 .opts.radio-line { display: flex; flex-wrap: wrap; gap: calc(var(--u) * .5) calc(var(--u) * 3); }
 .preview-page { margin-top: calc(var(--u) * 6); padding-top: calc(var(--u) * 3); border-top: 3px solid var(--black); }
 @media print { .preview-page { break-before: page; } .preview-page .q { break-inside: avoid; } }
+
+/* V08b: strenges Raster – alles bündig an einer linken Flucht, gleiche Spalten */
+.q-head { display: block; }
+.q-head .q-nr { display: inline-block; min-width: calc(var(--u) * 5); }
+.q.indent .q-body, .q.indent .hint, .q.indent .explain { margin-left: 0; }
+.q-head .q-label { display: inline; }
+.q-head.nonr .q-label { display: block; }
+/* Eingabefelder: Beschriftung in fester Spalte, Felder untereinander in einer Flucht */
+.fields { display: grid; gap: calc(var(--u) * 2); }
+.field { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: calc(var(--u) * 2); row-gap: var(--u); align-items: center; }
+.field > .fl { grid-column: 1; }
+.field > .fin { grid-column: 2; display: flex; align-items: center; gap: var(--u); }
+.field > .unk { grid-column: 2; }
+.field .fin input, .field .fin select { width: 200px; min-width: 0; max-width: 100%; }
+.field.s .fin input { width: 120px; min-width: 0; max-width: 120px; }
+.field .unk { display: flex; gap: calc(var(--u) * 1.5); align-items: center; min-height: 40px; cursor: pointer; }
+.field .unk input[type=checkbox] { width: 24px; min-width: 0; max-width: 24px; }
+/* Antwortknöpfe in Zeilen: gleich breite Spalten */
+.opts.radio-line { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 0 calc(var(--u) * 2); }
+@media (max-width: 760px) {
+  .field { grid-template-columns: minmax(0, 1fr); }
+  .field > .fl, .field > .fin, .field > .unk { grid-column: 1; }
+  .opts.radio-line { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  /* Bewertungsmatrix: zwei gleich breite Spalten, Priorität in eigener Zeile */
+  .tbl.cards.matrix tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--u) * 2); }
+  .tbl.cards.matrix tbody th { grid-column: 1 / -1; }
+  .tbl.cards.matrix td { width: auto; min-height: 44px; }
+  .tbl.cards.matrix td.star { grid-column: 1 / -1; border-top: var(--line); margin-top: calc(var(--u) / 2); padding-top: var(--u); }
+  .tbl.cards.matrix td[data-label]::before { line-height: 1.3; }
+}

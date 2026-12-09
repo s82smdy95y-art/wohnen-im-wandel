@@ -1,14 +1,14 @@
 // Darstellung der Fragebogenelemente. Antworten werden in `A` (Objekt) gehalten; `changed()` speichert.
-import { h } from './dom.js?v=20261209v8d';
+import { h } from './dom.js?v=20261209v8e';
 let uid = 0; const nid = (p) => `${p}-${++uid}`;
 
 export function renderItem(item, A, ctx) {
   // A: Antwortobjekt des Kontexts (bei Gruppen: Unterobjekt); ctx: { changed, explanations, showNr, photo, errors, child }
   const showNr = ctx.showNr && item.nr && !ctx.child;
-  const wrap = h('section.q', { id: 'q-' + (ctx.prefix || '') + item.id, class: [ctx.child ? 'child' : '', showNr || (ctx.indent && !ctx.child) ? 'indent' : '', ctx.errors?.[item.id] ? 'error' : ''].join(' ') });
+  const wrap = h('section.q', { id: 'q-' + (ctx.prefix || '') + item.id, class: [ctx.child ? 'child' : '', ctx.errors?.[item.id] ? 'error' : ''].join(' ') });
   if (item.label && !(item.inline && item.type === 'text')) {
     const lid = nid('l');
-    wrap.append(h('div.q-head', { class: showNr || ctx.indent ? '' : 'nonr' }, showNr ? h('span.q-nr', { 'aria-hidden': 'true' }, item.nr) : (ctx.indent ? h('span') : null), h(ctx.child ? 'h4.q-label.sub' : 'h3.q-label', { id: lid }, item.label)));
+    wrap.append(h('div.q-head', { class: showNr ? '' : 'nonr' }, showNr ? h('span.q-nr', { 'aria-hidden': 'true' }, item.nr) : null, h(ctx.child ? 'h4.q-label.sub' : 'h3.q-label', { id: lid }, item.label)));
     wrap.dataset.labelId = lid;
   }
   if (item.desc) wrap.append(h('p.desc', {}, item.desc));
@@ -48,12 +48,12 @@ const widgets = {
       const id = nid('f'); let inp;
       if (f.input === 'select') { inp = h('select', { id }, h('option', { value: '' }, '–'), f.options.map(o => h('option', { value: o }, o))); inp.value = v[f.id] || ''; inp.addEventListener('change', () => { v[f.id] = inp.value; ctx.changed(); }); }
       else { inp = h('input', { id, type: 'text', inputmode: f.input === 'number' ? 'decimal' : 'text' }); inp.value = v[f.id] ?? ''; inp.addEventListener('input', () => { v[f.id] = inp.value; ctx.changed(); }); }
-      const fe = h('div.field', { class: f.size === 's' || f.input === 'number' ? 's' : '' }, h('label', { for: id }, f.label), inp, f.suffix ? h('span', {}, f.suffix) : null);
+      const fe = h('div.field', { class: f.size === 's' || f.input === 'number' ? 's' : '' }, h('label.fl', { for: id }, f.label), h('div.fin', {}, inp, f.suffix ? h('span.suffix', {}, f.suffix) : null));
       if (f.unknown) {
         const cb = h('input', { type: 'checkbox', id: nid('u') }); cb.checked = !!v[f.id + '_unknown'];
         const sync = () => { inp.disabled = cb.checked; }; sync();
         cb.addEventListener('change', () => { v[f.id + '_unknown'] = cb.checked; if (cb.checked) { v[f.id] = ''; inp.value = ''; } sync(); ctx.changed(); });
-        fe.append(h('label.unk', { for: cb.id }, '/', cb, f.unknown));
+        fe.append(h('label.unk', { for: cb.id }, cb, h('span', {}, f.unknown)));
       }
       row.append(fe);
     }
@@ -78,7 +78,7 @@ const widgets = {
       if (item.star) {
         const cb = h('input', { type: 'checkbox', 'aria-label': `${r.label}: persönliche Priorität (Stern)` }); cb.checked = stars.includes(r.id); starBoxes.push([cb, r.id]);
         cb.addEventListener('change', () => { const i = stars.indexOf(r.id); if (cb.checked && i < 0) stars.push(r.id); if (!cb.checked && i >= 0) stars.splice(i, 1); limit(); ctx.changed(); });
-        tr.append(h('td.c', { 'data-label': '★ Priorität' }, h('label.cell-radio', {}, cb)));
+        tr.append(h('td.c.star', { 'data-label': '★ Priorität' }, h('label.cell-radio', {}, cb)));
       }
       tb.append(tr);
     }
