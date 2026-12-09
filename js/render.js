@@ -1,5 +1,5 @@
 // Darstellung der Fragebogenelemente. Antworten werden in `A` (Objekt) gehalten; `changed()` speichert.
-import { h } from './dom.js?v=20261209v8e';
+import { h } from './dom.js?v=20261209v8f';
 let uid = 0; const nid = (p) => `${p}-${++uid}`;
 
 export function renderItem(item, A, ctx) {
@@ -48,7 +48,7 @@ const widgets = {
       const id = nid('f'); let inp;
       if (f.input === 'select') { inp = h('select', { id }, h('option', { value: '' }, '–'), f.options.map(o => h('option', { value: o }, o))); inp.value = v[f.id] || ''; inp.addEventListener('change', () => { v[f.id] = inp.value; ctx.changed(); }); }
       else { inp = h('input', { id, type: 'text', inputmode: f.input === 'number' ? 'decimal' : 'text' }); inp.value = v[f.id] ?? ''; inp.addEventListener('input', () => { v[f.id] = inp.value; ctx.changed(); }); }
-      const fe = h('div.field', { class: f.size === 's' || f.input === 'number' ? 's' : '' }, h('label.fl', { for: id }, f.label), h('div.fin', {}, inp, f.suffix ? h('span.suffix', {}, f.suffix) : null));
+      const fe = h('div.field', { class: f.size === 's' || f.input === 'number' ? 's' : '' }, h('label.fl', { for: id }, f.label.replace(/:\s*$/, ''), f.suffix ? h('span.unit', {}, ` (in ${f.suffix === 'Jahre' ? 'Jahren' : f.suffix})`) : null, /\?\s*$/.test(f.label) ? '' : ':'), h('div.fin', {}, inp, f.suffix ? h('span.suffix', {}, f.suffix) : null));
       if (f.unknown) {
         const cb = h('input', { type: 'checkbox', id: nid('u') }); cb.checked = !!v[f.id + '_unknown'];
         const sync = () => { inp.disabled = cb.checked; }; sync();
