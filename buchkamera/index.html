@@ -5,19 +5,19 @@
 #v{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}video,#ov{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #big{position:absolute;left:0;right:0;top:0;padding:12px 16px;background:#120b0dcc;font-size:19px;font-weight:700;display:flex;gap:12px;align-items:center}#n{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}#dot{width:18px;height:18px;border-radius:50%;background:#888;flex:none}
 #prog{position:absolute;left:0;bottom:0;height:10px;width:0;background:#00b8dc}#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-#last{height:64px;padding:0;border:2px solid #fff;border-radius:6px;background:#2d1c21;overflow:hidden;min-width:84px}#last img{height:100%;display:block}#zoom{position:fixed;inset:0;background:#000;overflow:auto;z-index:5;border:0;padding:0;display:block;text-align:left}#zoom img{height:135vh;max-width:none;display:block}#zoom p{position:fixed;left:12px;bottom:12px;margin:0;background:#120b0dcc;color:#fff;padding:6px 12px;border-radius:8px}
+#pv{position:absolute;right:10px;bottom:16px;width:min(46%,300px);min-height:0;padding:0;border:3px solid #fff;border-radius:8px;overflow:hidden;background:#2d1c21;box-shadow:0 4px 18px #000a}#pv.l{right:auto;left:10px}#pv canvas,#pv img{display:block;width:100%}#pv span{position:absolute;left:0;bottom:0;background:#120b0dd9;color:#fff;font-size:14px;padding:2px 8px;border-radius:0 6px 0 0}#pv.ok{border-color:#3ddc84}#zoom{position:fixed;inset:0;background:#000;overflow:auto;z-index:5;border:0;padding:0;display:block;text-align:left}#zoom img{height:135vh;max-width:none;display:block}#zoom p{position:fixed;left:12px;bottom:12px;margin:0;background:#120b0dcc;color:#fff;padding:6px 12px;border-radius:8px}
 #ctl{padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}button{font:600 17px system-ui;min-height:48px;padding:8px 16px;border-radius:9px;border:1.5px solid #ff9db3;background:none;color:#ff9db3}button.pri{background:#ff9db3;color:#2a0a13}button:disabled{opacity:.4}select{font:17px system-ui;min-height:48px;border-radius:9px;background:#2d1c21;color:#fff;border:1.5px solid #6b4a53;padding:6px}
 #intro{position:absolute;inset:0;overflow:auto;padding:24px;background:#6e1530}#intro h1{margin:0 0 12px;font-size:34px;line-height:1.1}#intro li{margin:8px 0}#info{font-size:14px;color:#d8bfc5;width:100%}[hidden]{display:none!important}:focus-visible{outline:3px solid #00b8dc}
-body.kopf>*{rotate:180deg}body.kopf{flex-direction:column-reverse}#ctl #run{flex:1 1 60%;min-height:60px;font-size:20px}.auto #shot,.auto #turn,.auto #pdf,.auto #save,.auto #wipe,.auto #hold{display:none}#ctl #last{order:-1}@media(orientation:landscape) and (max-height:520px){body{flex-direction:row}body.kopf{flex-direction:row-reverse}#ctl{width:190px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;overflow:auto}#ctl button,#ctl select{flex:none;min-height:44px;font-size:16px}#ctl #last{height:60px}#ctl #run{flex:none;font-size:17px}}
+body.kopf>*{rotate:180deg}body.kopf{flex-direction:column-reverse}#ctl #run{flex:1 1 60%;min-height:60px;font-size:20px}.auto #shot,.auto #turn,.auto #pdf,.auto #save,.auto #wipe,.auto #hold{display:none}@media(orientation:landscape) and (max-height:520px){body{flex-direction:row}body.kopf{flex-direction:row-reverse}#ctl{width:190px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;overflow:auto}#ctl button,#ctl select{flex:none;min-height:44px;font-size:16px}#pv{width:36%}#ctl #run{flex:none;font-size:17px}}
 </style></head><body>
-<div id="v"><video id="cam" playsinline muted autoplay></video><canvas id="ov"></canvas><div id="big" role="status"><span id="dot"></span><span id="st">Bereit</span><span id="n"></span></div><div id="prog"></div><div id="flash"></div>
+<div id="v"><video id="cam" playsinline muted autoplay></video><canvas id="ov"></canvas><div id="big" role="status"><span id="dot"></span><span id="st">Bereit</span><span id="n"></span></div><button id="pv" aria-label="Letzten Scan groß ansehen" hidden></button><div id="prog"></div><div id="flash"></div>
 <div id="intro"><h1>Buchkamera</h1><ol><li>Handy quer über das Buch ins Stativ klemmen, Lautstärke hoch.</li><li>„Automatik starten“ tippen, dann nur noch umblättern und die Seite kurz am Rand festhalten.</li><li>Piep heißt: gescannt, weiterblättern. Steht das Handy kopfüber, wird alles von selbst gedreht.</li></ol><button class="pri" id="go">Kamera starten</button><p id="err" role="alert"></p></div></div>
-<div id="ctl"><button id="last" aria-label="Letzte fertige Doppelseite groß ansehen" hidden></button><button class="pri" id="run" disabled>Automatik starten</button><button id="shot" disabled>Jetzt auslösen</button><button id="undo" disabled>Letzte löschen</button><select id="hold" aria-label="Tempo: wie lange die Seite still liegen muss"><option value="0.6" selected>Schnell</option><option value="1.2">Mittel</option><option value="2.5">Langsam</option></select><button id="turn">Bild drehen</button><button id="pdf" disabled>Scan-PDF</button><button id="save" disabled>Für Übersetzung</button><button id="wipe" disabled>Alle löschen</button><div id="info">Die Aufnahmen bleiben auf diesem Gerät. Bucherkennung: Scanic. Glättung: UVDoc. Beide Open Source (MIT).</div></div><button id="zoom" hidden aria-label="Schließen"></button>
-<script src="core.js?v=4"></script><script>
+<div id="ctl"><button class="pri" id="run" disabled>Automatik starten</button><button id="shot" disabled>Jetzt auslösen</button><button id="undo" disabled>Letzte löschen</button><select id="hold" aria-label="Tempo: wie lange die Seite still liegen muss"><option value="0.4" selected>Schnell</option><option value="1">Mittel</option><option value="2">Langsam</option><option value="t4">Alle 4 s</option><option value="t6">Alle 6 s</option><option value="t8">Alle 8 s</option></select><button id="turn">Bild drehen</button><button id="pdf" disabled>Scan-PDF</button><button id="save" disabled>Für Übersetzung</button><button id="wipe" disabled>Alle löschen</button><div id="info">Die Aufnahmen bleiben auf diesem Gerät. Bucherkennung: Scanic. Glättung: UVDoc. Beide Open Source (MIT).</div></div><button id="zoom" hidden aria-label="Schließen"></button>
+<script src="core.js?v=5"></script><script>
 {
 const $ = i => document.getElementById(i), cam = $('cam'), GW = 160, GH = 120, BX = 16, BY = 12;
-let shots = [], running = false, busy = false, turned = true, stillAt = 0, past = [], ref = null, ac, track, quad = null, seen = 0, lost = 0, looking = false, turn = 0, fixed = null, acc = [0, 0, 0, 0], probing = false, probed = 0;
-const mk = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }), small = mk(GW, GH), sx = small.getContext('2d', { willReadFrequently: true });
+let shots = [], running = false, busy = false, turned = true, past = [], ref = null, ac, track, quad = null, seen = 0, lost = 0, looking = false, turn = 0, fixed = null, acc = [0, 0, 0, 0], probing = false, probed = 0;
+const mk = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 // Speicher: jede Aufnahme sofort sichern
 const dbp = new Promise(ok => { try { const r = indexedDB.open('buchkamera', 1); r.onupgradeneeded = () => r.result.createObjectStore('s', { keyPath: 'id' }); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); } catch { ok(null); } });
 const idb = async (m, f) => { const d = await dbp; if (!d) return null; return new Promise(ok => { const t = d.transaction('s', m), q = f(t.objectStore('s')); t.oncomplete = () => ok(q.result ?? true); t.onerror = t.onabort = () => ok(null); }); };
@@ -26,13 +26,16 @@ window.__p = 0; const tone = a => { window.__p++; try { a.pause(); a.currentTime
 // iPhone: Töne dürfen später nur von selbst spielen, wenn sie beim Antippen einmal gestartet wurden
 const unlock = () => { SAME.muted = true; SAME.play().then(() => { SAME.pause(); SAME.muted = false; SAME.currentTime = 0; }).catch(() => { SAME.muted = false; }); tone(OK); };
 const say = (t, c) => { if ($('st').textContent !== t) $('st').textContent = t; $('dot').style.background = c; };
-const setLast = blob => { const b = $('last'), o = b.firstChild; if (o) URL.revokeObjectURL(o.src); b.replaceChildren(); b.hidden = !blob; if (blob) { const im = new Image(); im.alt = ''; im.src = URL.createObjectURL(blob); b.append(im); } };
+const nr = s => shots.indexOf(s) + 1;
+function show(el, text, ok) { const b = $('pv'), o = b.querySelector('img'); if (o) URL.revokeObjectURL(o.src); const t = document.createElement('span'); t.textContent = text; b.replaceChildren(el, t); b.classList.toggle('ok', !!ok); if (quad) b.classList.toggle('l', quad.reduce((a, p) => a + p[0], 0) / 4 > .56); b.hidden = false; }
+// Sofort nach dem Piep: schnelle Vorschau, danach ersetzt durch den fertigen Scan
+function quick(c, q, n) { try { const Q = turned4(q), M = Core.homography(Q), t = Core.apply(M, .5, 0), u = Core.apply(M, .5, 1), F = { p: [Q[0], t, Q[1], Q[2], u, Q[3]], b: Core.defaultFrame().b }, px = c.getContext('2d').getImageData(0, 0, c.width, c.height), a = [0, 1].map(i => Core.clean(Core.warp(px, F, i, 420), 'clean')), o = mk(a[0].w + a[1].w, Math.max(a[0].h, a[1].h)), x = o.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, o.width, o.height); x.putImageData(new ImageData(a[0].data, a[0].w, a[0].h), 0, 0); x.putImageData(new ImageData(a[1].data, a[1].w, a[1].h), a[0].w, 0); show(o, `Scan ${n}, wird geglättet`); } catch { } }
 let shown = null, same = false;
 function ui() {
-  const open = shots.filter(s => !s.flat && !s.bad).length, bad = shots.filter(s => s.bad).length; $('n').textContent = shots.length ? shots.length + (shots.length === 1 ? ' Aufnahme' : ' Aufnahmen') : '';
+  if (!shots.includes(shown)) shown = null; const open = shots.filter(s => !s.flat && !s.bad).length, bad = shots.filter(s => s.bad).length; $('n').textContent = shots.length ? shots.length + (shots.length === 1 ? ' Aufnahme' : ' Aufnahmen') : '';
   $('undo').disabled = $('wipe').disabled = !shots.length; $('pdf').disabled = $('save').disabled = !shots.length || open > 0 || packing; $('run').textContent = running ? 'Automatik anhalten' : shots.length ? 'Automatik fortsetzen' : 'Automatik starten'; document.body.classList.toggle('auto', running);
   if (open) $('info').textContent = `Wird entzerrt: noch ${open}. Danach sind die PDFs bereit.`; else if (bad) $('info').textContent = `Buch nicht erkannt auf Aufnahme ${shots.map((s, i) => s.bad ? i + 1 : 0).filter(Boolean).join(', ')}. Diese bleiben unverändert im PDF.`; else if (shots.length) $('info').textContent = `Alle entzerrt. ${size}`;
-  const l = shots.findLast ? shots.findLast(s => s.flat) : [...shots].reverse().find(s => s.flat); if (l !== shown) { shown = l; setLast(l?.flat); }
+  const l = shots.filter(s => s.flat).at(-1), newest = shots.at(-1); if (!shots.length) { $('pv').hidden = true; shown = null; } else if (l && l !== shown && (l === newest || !$('pv').firstChild || $('pv').hidden)) { shown = l; const im = new Image(); im.alt = ''; im.src = URL.createObjectURL(l.flat); show(im, `Scan ${nr(l)} fertig`, true); }
 }
 // ---------- Bucherkennung (Scanic, neuronales Netz im Browser) ----------
 let packing = false, size = ''; const SC = import('https://cdn.jsdelivr.net/npm/scanic@1.8.0/dist/scanic.js').catch(() => null);
@@ -50,11 +53,11 @@ async function find(src, W, H) {
 }
 async function look() {
   if (looking || !cam.videoWidth) return; looking = true;
-  try { const q = await find(cam, cam.videoWidth, cam.videoHeight); if (q) { const jump = !quad || Math.max(...q.map((p, i) => Math.hypot(p[0] - quad[i][0], p[1] - quad[i][1]))) > .03; quad = jump ? q : quad.map((p, i) => [p[0] * .6 + q[i][0] * .4, p[1] * .6 + q[i][1] * .4]); seen = performance.now(); } } catch (e) { $('info').textContent = e.message; }
+  try { const q = await find(mid, mid.width, mid.height); if (q) { const jump = !quad || Math.max(...q.map((p, i) => Math.hypot(p[0] - quad[i][0], p[1] - quad[i][1]))) > .03; quad = jump ? q : quad.map((p, i) => [p[0] * .6 + q[i][0] * .4, p[1] * .6 + q[i][1] * .4]); seen = performance.now(); } } catch (e) { $('info').textContent = e.message; }
   looking = false;
 }
 // ---------- Entzerren im Hintergrund (UVDoc) ----------
-const wk = new Worker('worker.js?v=4'), waiting = new Map();
+const wk = new Worker('worker.js?v=5'), waiting = new Map();
 wk.onmessage = async ({ data: d }) => {
   if (d.warn) { $('info').textContent = 'Glättung nicht geladen, es wird nur gerade gerückt.'; return; }
   if (d.probe) { probing = false; vote(d.votes); return; }
@@ -80,26 +83,47 @@ $('go').onclick = async () => {
   SC.then(m => { if (!m) $('info').textContent = 'Bucherkennung nicht geladen. Internet prüfen und Seite neu laden.'; }); $('intro').hidden = true; $('run').disabled = $('shot').disabled = false; lock(); info(); say('Buch ausrichten', '#888'); loop();
 };
 async function lock() { try { await navigator.wakeLock.request('screen'); } catch { } }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && track) { lock(); cam.play().catch(() => { }); past = []; stillAt = 0; } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && track) { lock(); cam.play().catch(() => { }); past = []; calm = 0; } });
 const info = () => { const W = Math.max(cam.videoWidth, cam.videoHeight), H = Math.min(cam.videoWidth, cam.videoHeight); $('info').textContent = `Kamerabild ${W} × ${H}. ` + (W < 2500 ? 'Für kleine Schrift knapp: Handy so tief wie möglich über das Buch.' : 'Gut für Textseiten.') + ' Die Aufnahmen bleiben auf diesem Gerät.'; };
 
 // Graubild, Helligkeitsschwankungen der Kamera herausgerechnet
-function gray() { sx.drawImage(cam, 0, 0, GW, GH); const d = sx.getImageData(0, 0, GW, GH).data, g = new Float32Array(GW * GH); let m = 0; for (let i = 0; i < g.length; i++) m += g[i] = (d[i * 4] * 77 + d[i * 4 + 1] * 151 + d[i * 4 + 2] * 28) / 256; m = 128 / Math.max(8, m / g.length); for (let i = 0; i < g.length; i++) g[i] *= m; return g; }
+// In Halbierungen verkleinern: ein einziger großer Schritt lässt Schrift bei kleinstem Wackeln flimmern
+const steps = []; let mid = mk(4, 4);
+function gray() {
+  let src = cam, w = cam.videoWidth, h = cam.videoHeight, n = 0;
+  while (Math.max(w, h) > 640) { w = Math.round(w / 2); h = Math.round(h / 2); const c = steps[n] ||= mk(w, h); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } c.getContext('2d').drawImage(src, 0, 0, w, h); src = c; n++; }
+  if (n) mid = src; else { mid.width = w; mid.height = h; mid.getContext('2d').drawImage(cam, 0, 0); }
+  const d = mid.getContext('2d').getImageData(0, 0, w, h).data, g = new Float32Array(GW * GH), k = new Uint16Array(GW * GH); let m = 0;
+  for (let y = 0, i = 0; y < h; y++) { const r = (y * GH / h | 0) * GW; for (let x = 0; x < w; x++, i += 4) { const q = r + (x * GW / w | 0); g[q] += (d[i] * 77 + d[i + 1] * 151 + d[i + 2] * 28) / 256; k[q]++; } }
+  for (let q = 0; q < g.length; q++) m += g[q] /= k[q] || 1; m = 128 / Math.max(8, m / g.length); for (let q = 0; q < g.length; q++) g[q] *= m;
+  // weichgezeichnete Fassung für die Bewegung: Zittern der Schrift fällt weg, eine umschlagende Seite bleibt sichtbar
+  const b = g.b = new Float32Array(g.length); for (let y = 1; y < GH - 1; y++) for (let x = 1; x < GW - 1; x++) { const q = y * GW + x; b[q] = (g[q - GW - 1] + g[q - GW] + g[q - GW + 1] + g[q - 1] + g[q] + g[q + 1] + g[q + GW - 1] + g[q + GW] + g[q + GW + 1]) / 9; }
+  return g;
+}
+const inner = () => { const q = quad || [[0, 0], [1, 0], [1, 1], [0, 1]], cx = q.reduce((a, p) => a + p[0], 0) / 4, cy = q.reduce((a, p) => a + p[1], 0) / 4; return q.map(p => [cx + (p[0] - cx) * .72, cy + (p[1] - cy) * .72]); };
 // Anteil der Bildfelder, in denen sich etwas bewegt
-function moving(a, b) { let c = 0, n = 0; const X = quad ? quad.map(p => p[0] * BX) : [0, BX], Y = quad ? quad.map(p => p[1] * BY) : [0, BY], x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y); const w = GW / BX, h = GH / BY; for (let y = 0; y < BY; y++) for (let x = 0; x < BX; x++) { if (x + .5 < x0 || x + .5 > x1 || y + .5 < y0 || y + .5 > y1) continue; n++; let s = 0; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const k = (y * h + j) * GW + x * w + i; s += Math.abs(a[k] - b[k]); } if (s / (w * h) > 5) c++; } return c / (n || 1); }
+function moving(a, b) { a = a.b; b = b.b; let c = 0, n = 0; const Q = inner(), X = Q.map(p => p[0] * BX), Y = Q.map(p => p[1] * BY), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y); const w = GW / BX, h = GH / BY; for (let y = 0; y < BY; y++) for (let x = 0; x < BX; x++) { if (x + .5 < x0 || x + .5 > x1 || y + .5 < y0 || y + .5 > y1) continue; n++; let s = 0; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const k = (y * h + j) * GW + x * w + i; s += Math.abs(a[k] - b[k]); } if (s / (w * h) > 5) c++; } return c / (n || 1); }
 // Ähnlichkeit der Seitenstruktur (1 = identisch)
-function alike(a, b) { const X = quad ? quad.map(p => p[0] * GW) : [0, GW], Y = quad ? quad.map(p => p[1] * GH) : [0, GH], x0 = Math.max(2, Math.min(...X) | 0), x1 = Math.min(GW - 2, Math.max(...X)), y0 = Math.max(2, Math.min(...Y) | 0), y1 = Math.min(GH - 2, Math.max(...Y)); let ab = 0, aa = 0, bb = 0; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const k = y * GW + x, h = g => g[k] - (g[k - 2] + g[k + 2] + g[k - 2 * GW] + g[k + 2 * GW]) / 4, p = h(a), q = h(b); ab += p * q; aa += p * p; bb += q * q; } return ab / Math.sqrt(aa * bb || 1); }
+function alike(a, b) {
+  const Q = inner(), X = Q.map(p => p[0] * GW), Y = Q.map(p => p[1] * GH), x0 = Math.max(5, Math.min(...X) | 0), x1 = Math.min(GW - 5, Math.max(...X) | 0), y0 = Math.max(5, Math.min(...Y) | 0), y1 = Math.min(GH - 5, Math.max(...Y) | 0), w = x1 - x0, h = y1 - y0;
+  if (w < 8 || h < 8) return 0;
+  // Zeilenmuster herausziehen, Falz (senkrechte Linie, auf jeder Seite gleich) abziehen, kleine Verschiebungen zulassen
+  const cut = (g, dx, dy) => { const o = new Float32Array(w * h); for (let x = 0; x < w; x++) { let m = 0; for (let y = 0; y < h; y++) { const k = (y + y0 + dy) * GW + x + x0 + dx; m += o[y * w + x] = g[k] - (g[k - 2] + g[k + 2] + g[k - 2 * GW] + g[k + 2 * GW]) / 4; } m /= h; for (let y = 0; y < h; y++) o[y * w + x] -= m; } return o; };
+  const p = cut(a, 0, 0); let pp = 0, best = 0; for (const v of p) pp += v * v;
+  for (let dy = -2; dy < 3; dy++) for (let dx = -1; dx < 2; dx++) { const q = cut(b, dx, dy); let pq = 0, qq = 0; for (let i = 0; i < q.length; i++) { pq += p[i] * q[i]; qq += q[i] * q[i]; } best = Math.max(best, pq / Math.sqrt(pp * qq || 1)); }
+  return best;
+}
 function sharp(c) { const s = mk(480, 360), x = s.getContext('2d', { willReadFrequently: true }), q = quad || [[.3, .3]]; x.drawImage(c, c.width * q.reduce((a, p) => a + p[0], 0) / q.length - 400, c.height * q.reduce((a, p) => a + p[1], 0) / q.length - 180, 480, 360, 0, 0, 480, 360); const d = x.getImageData(0, 0, 480, 360).data; let v = 0; for (let i = 4; i < d.length - 4; i += 4) v += (d[i + 1] - d[i - 3]) ** 2; return v; }
 
 async function capture(auto) {
   if (busy) return; busy = true; say('Aufnahme, Seite halten', '#00b8dc');
   try {
-    let best = null, bs = -1; // schärfstes von drei Bildern
-    for (let k = 0; k < 2; k++) { const c = mk(cam.videoWidth, cam.videoHeight); c.getContext('2d').drawImage(cam, 0, 0); const s = sharp(c); if (s > bs) { if (best) best.width = 0; best = c; bs = s; } else c.width = 0; await new Promise(r => setTimeout(r, 60)); }
-    const g = gray(); if (auto && past.length && moving(g, past.at(-1).g) > .06) { stillAt = 0; busy = false; return; } // währenddessen bewegt: noch einmal warten
-    const live = quad; tone(OK); $('flash').animate?.([{ opacity: .8 }, { opacity: 0 }], 350); say(running ? 'Umblättern' : 'Aufgenommen', '#3ddc84'); ref = g; turned = false; same = false; stillAt = 0; past = [{ t: performance.now(), g }]; $('prog').style.width = 0;
-    const blob = await new Promise(r => best.toBlob(r, 'image/jpeg', .93)); best.width = 0; if (!blob) throw Error('Speicher');
-    const s = { id: Date.now(), blob, quad: null }; try { const b = await createImageBitmap(blob); s.quad = await find(b, b.width, b.height); b.close(); } catch { } s.quad ||= live;
+    let best = null, bs = -1; // schärferes von zwei Bildern
+    for (let k = 0; k < 2; k++) { const c = mk(cam.videoWidth, cam.videoHeight); c.getContext('2d').drawImage(cam, 0, 0); const s = sharp(c); if (s > bs) { if (best) best.width = 0; best = c; bs = s; } else c.width = 0; if (!k) await new Promise(r => setTimeout(r, 50)); }
+    const g = gray(), live = quad; tone(OK); $('flash').animate?.([{ opacity: .8 }, { opacity: 0 }], 350); say(running ? 'Umblättern' : 'Aufgenommen', '#3ddc84'); ref = g; turned = flipped = false; same = false; calm = 0; lastShot = lastBig = performance.now(); past = [{ t: lastShot, g }]; $('prog').style.width = 0;
+    const k = 1100 / Math.max(best.width, best.height), sm = mk(Math.round(best.width * k), Math.round(best.height * k)); sm.getContext('2d').drawImage(best, 0, 0, sm.width, sm.height);
+    const s = { id: Date.now(), blob: null, quad: null }, made = new Promise(r => best.toBlob(r, 'image/jpeg', .93)); try { s.quad = await find(sm, sm.width, sm.height); } catch { } s.quad ||= live; if (s.quad) quick(sm, s.quad, shots.length + 1);
+    s.blob = await made; best.width = 0; if (!s.blob) throw Error('Speicher');
     shots.push(s); if (await idb('readwrite', o => o.put(s)) === null) $('info').textContent = 'Achtung: Der Browser kann nicht zwischenspeichern. Aufnahmen bald sichern und Seite offen lassen.';
     process(s); ui();
   } catch { tone(SAME); say('Aufnahme fehlgeschlagen, bitte sichern', '#ff5a5a'); }
@@ -109,19 +133,29 @@ function overlay(now) {
   const c = $('ov'), W = c.clientWidth, H = c.clientHeight; if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
   const x = c.getContext('2d'); x.clearRect(0, 0, W, H); const ok = quad && now - seen < 1500; if (!ok) return; const k = Math.min(W / cam.videoWidth, H / cam.videoHeight), w = cam.videoWidth * k, h = cam.videoHeight * k, P = p => [(W - w) / 2 + p[0] * w, (H - h) / 2 + p[1] * h], M = Core.homography(turned4(quad)); x.lineJoin = 'round'; x.beginPath(); for (const p of quad) x.lineTo(...P(p)); x.closePath(); x.fillStyle = '#00b8dc22'; x.fill(); x.moveTo(...P(Core.apply(M, .5, 0))); x.lineTo(...P(Core.apply(M, .5, 1))); x.lineWidth = 5; x.strokeStyle = '#00b8dc'; x.stroke();
 }
+let flipped = false, calm = 0, floor = .05, lastBig = 0, lastShot = 0, tickAt = 0, cost = 0;
 function loop() {
-  setTimeout(loop, 100); if (!cam.videoWidth || busy || document.hidden) return; const now = performance.now(), g = gray(); past.push({ t: now, g }); while (past.length > 1 && now - past[1].t > 300) past.shift();
-  if (now - lost > 350) { lost = now; look(); } if (!running && !probing && !waiting.size && quad && now - seen < 800 && now - probed > 2500 && fixed == null) { probing = true; probed = now; createImageBitmap(cam).then(b => wk.postMessage({ probe: b, quad }, [b]), () => { probing = false; }); } overlay(now); const inView = quad && now - seen < 1500 && quad.every(p => p[0] > .004 && p[0] < .996 && p[1] > .004 && p[1] < .996);
+  setTimeout(loop, 80); if (!cam.videoWidth || busy || document.hidden) { tickAt = 0; return; }
+  const now = performance.now(), g = gray(), dt = tickAt ? Math.min(400, now - tickAt) : 0; tickAt = now; past.push({ t: now, g }); while (past.length > 1 && now - past[1].t > 280) past.shift();
+  if (now - lost > (running ? 600 : 350)) { lost = now; look(); }
+  if (!running && !probing && !waiting.size && quad && now - seen < 800 && now - probed > 2500 && fixed == null) { probing = true; probed = now; createImageBitmap(cam).then(b => wk.postMessage({ probe: b, quad }, [b]), () => { probing = false; }); }
+  overlay(now); const inView = quad && now - seen < 1500;
   if (!running) { $('prog').style.width = 0; if (!shots.length) say(inView ? 'Buch erkannt' : 'Ganzes Buch ins Bild rücken', inView ? '#00b8dc' : '#ffb020'); return; }
-  const m = moving(g, past[0].g); if (m > .1) { turned = true; same = false; }
-  if (m > .045) { stillAt = 0; $('prog').style.width = 0; if (turned) say('Seite festhalten', '#ffb020'); return; }
-  if (!turned && ref && alike(ref, g) < .5) turned = true;
-  if (!turned) { $('prog').style.width = 0; same ? say('Gleiche Seite, bitte umblättern', '#ffb020') : say('Umblättern', '#3ddc84'); return; }
-  if (!inView) { stillAt = 0; $('prog').style.width = 0; say('Buch nicht ganz im Bild', '#ffb020'); return; }
-  stillAt ||= now; const need = +$('hold').value * 1000, p = Math.min(1, (now - stillAt) / need); $('prog').style.width = p * 100 + '%'; say('Stillhalten', '#00b8dc');
-  if (p >= 1) { if (ref && alike(ref, g) > .96) { turned = false; same = true; stillAt = 0; tone(SAME); say('Gleiche Seite, bitte umblättern', '#ffb020'); return; } capture(true); }
+  const mode = $('hold').value, m = moving(g, past[0].g); cost = cost * .9 + (performance.now() - now) * .1;
+  $('info').textContent = `Bewegung ${Math.round(m * 100)} %, Rechenzeit ${Math.round(cost)} ms` + (waiting.size ? `, noch ${waiting.size} zu glätten` : '');
+  // Fester Takt: löst immer aus, ganz ohne Bewegungserkennung
+  if (mode[0] === 't') { const need = +mode.slice(1) * 1000, left = need - (now - lastShot); $('prog').style.width = Math.min(100, 100 - left / need * 100) + '%'; say(left > 1500 ? `Umblättern ${Math.ceil(left / 1000)}` : 'Stillhalten', left > 1500 ? '#3ddc84' : '#ffb020'); if (left <= 0) capture(true); return; }
+  // Grundrauschen der Kamera mitlernen, damit Zittern und wenig Licht nicht stören
+  floor = Math.min(floor * 1.01 + .0004, Math.max(m, .005)); const limit = Math.max(.12, Math.min(.3, floor * 2 + .06));
+  if (m > .35) { lastBig = now; flipped = true; } if (!turned && ref && (m > .2 || moving(g, ref) > .16)) { turned = true; same = false; lastBig = now; }
+  if (!turned) { calm = 0; $('prog').style.width = 0; same ? say('Gleiche Seite, bitte umblättern', '#ffb020') : say('Umblättern', '#3ddc84'); return; }
+  if (!quad) { say('Buch nicht erkannt, ganz ins Bild rücken', '#ffb020'); return; }
+  const need = +mode * 1000; calm = m < limit ? calm + dt : m > .35 ? 0 : Math.max(0, calm - dt * .5); $('prog').style.width = Math.min(100, calm / need * 100) + '%'; say(m > .35 ? 'Seite festhalten' : 'Stillhalten', m > .35 ? '#ffb020' : '#00b8dc');
+  // Spätestens nach kurzer Zeit ohne große Bewegung trotzdem auslösen
+  if (calm >= need || now - lastBig > need + 1700) { // Neue Seite: Gleiche Seiten bleiben auch bei Wackeln über 0,75 ähnlich, neue liegen darunter
+    if (ref && alike(ref, g) > .75) { turned = false; calm = 0; if (flipped) { same = true; tone(SAME); } return; } capture(true); }
 }
-$('run').onclick = () => { running = !running; turned = !ref || turned; stillAt = 0; if (running && !shots.length) turned = true; ac?.resume?.(); ui(); if (!running) say('Pause', '#888'); };
+$('run').onclick = () => { running = !running; turned = !ref || turned; calm = 0; lastShot = lastBig = performance.now(); if (running && !shots.length) turned = true; ac?.resume?.(); ui(); if (!running) say('Pause', '#888'); };
 $('shot').onclick = () => { ac?.resume?.(); capture(false); };
 $('undo').onclick = async () => { const s = shots.pop(); if (!s) return; ref = null; turned = false; await idb('readwrite', o => o.delete(s.id)); ui(); say('Gelöscht. Neu auslösen mit „Jetzt auslösen“', '#888'); };
 let sure; $('wipe').onclick = async () => { if (!sure) { $('wipe').textContent = 'Wirklich alle?'; sure = setTimeout(() => { sure = 0; $('wipe').textContent = 'Alle löschen'; }, 4000); return; } clearTimeout(sure); sure = 0; $('wipe').textContent = 'Alle löschen'; running = false; pack = null; part = 0; await idb('readwrite', o => o.clear()); shots = []; ref = null; turned = true; acc = [0, 0, 0, 0]; fixed = null; ui(); };
@@ -151,7 +185,7 @@ $('pdf').onclick = () => ready('pdf', $('pdf'), 'Scan-PDF', async () => { const 
 $('save').onclick = () => { if (part * 50 >= shots.length) part = 0; const from = part * 50; ready('zip', $('save'), 'Für Übersetzung', async () => ({ blob: await zip(shots.slice(from, from + 50).map((s, i) => ({ name: `${s.flat ? 'Flach' : 'Roh'}-${String(from + i + 1).padStart(4, '0')}.jpg`, blob: s.flat || s.blob }))), name: `Buch-Teil-${String(part + 1).padStart(2, '0')}.zip`, type: 'application/zip' })); };
 (async () => { const l = await idb('readonly', o => o.getAll()); if (Array.isArray(l) && l.length) { shots = l; turned = true; ui(); for (const s of l) { if (s.flat && !s.votes) delete s.flat; await process(s); } } })();
 $('turn').onclick = () => { fixed = ((fixed ?? turn) + 1) % 4; setTurn(fixed); for (const s of shots) if (!waiting.has(s.id)) { delete s.flat; delete s.bad; s.turn = fixed; process(s); } ui(); };
-$('last').onclick = () => { const im = new Image(), p = document.createElement('p'); im.src = $('last').firstChild.src; im.alt = 'Fertige Doppelseite'; p.textContent = 'Tippen schließt'; $('zoom').replaceChildren(im, p); $('zoom').hidden = false; }; $('zoom').onclick = () => { $('zoom').hidden = true; };
-window.__a = () => ref ? +alike(ref, gray()).toFixed(2) : null; window.__t = () => ({ turn, p: window.__p, n: shots.length, flat: shots.filter(s => s.flat).length, st: $('st').textContent });
+$('pv').onclick = () => { const l = shown || shots.at(-1), im = new Image(), p = document.createElement('p'), src = $('pv').firstChild; im.src = src.tagName === 'IMG' ? src.src : src.toDataURL('image/png'); im.alt = 'Scan ' + nr(l); p.textContent = 'Tippen schließt'; $('zoom').replaceChildren(im, p); $('zoom').hidden = false; }; $('zoom').onclick = () => { $('zoom').hidden = true; };
+window.__a = () => ref ? +alike(ref, gray()).toFixed(2) : null; window.__t = () => ({ m: $('info').textContent.slice(0, 40), turn, p: window.__p, n: shots.length, flat: shots.filter(s => s.flat).length, st: $('st').textContent });
 }
 </script></body></html>

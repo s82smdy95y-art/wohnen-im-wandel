@@ -1,5 +1,5 @@
 // Entzerrt Doppelseiten im Hintergrund: UVDoc (MIT) sagt je Buchseite ein Gitter voraus, das die Wölbung beschreibt.
-importScripts('core.js?v=4');
+importScripts('core.js?v=5');
 const ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.27.0/dist/';
 let ses = null, tried = false, dir = null;
 const runtime = () => { if (typeof ort === 'undefined') importScripts(ORT + 'ort.wasm.min.js'); ort.env.wasm.wasmPaths = ORT; ort.env.wasm.numThreads = 1; };
