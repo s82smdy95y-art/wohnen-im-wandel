@@ -120,8 +120,10 @@ const Core = (() => {
 
   // Anteil dunkler Bildpunkte; dient zum Erkennen leerer Seiten
   function ink(img) {
-    const { data: D, w, h } = img; let c = 0, n = 0;
-    for (let y = h * .04 | 0; y < h * .96; y += 2) for (let x = w * .06 | 0; x < w * .94; x += 2) { const i = (y * w + x) * 4; n++; if (D[i] + D[i + 1] + D[i + 2] < 480) c++; }
+    const { data: D, w, h } = img, hist = new Uint32Array(766); let c = 0, n = 0;
+    for (let y = h * .04 | 0; y < h * .96; y += 2) for (let x = w * .06 | 0; x < w * .94; x += 2) { const i = (y * w + x) * 4; n++; hist[D[i] + D[i + 1] + D[i + 2]]++; }
+    let m = 0, k = 0; while ((k += hist[m]) < n / 2) m++; // dunkler als das Papier, auch bei blassem Druck
+    for (let i = 0; i < m - 110; i++) c += hist[i];
     return c / n;
   }
 

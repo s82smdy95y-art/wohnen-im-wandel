@@ -1,0 +1,51 @@
+// Entzerrt Doppelseiten im Hintergrund: UVDoc (MIT) sagt je Buchseite ein Gitter voraus, das die Wölbung beschreibt.
+importScripts('core.js');
+const ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.27.0/dist/';
+let ses = null, tried = false;
+async function model() {
+  if (tried) return ses; tried = true;
+  try { importScripts(ORT + 'ort.wasm.min.js'); ort.env.wasm.wasmPaths = ORT; ort.env.wasm.numThreads = 1; ses = await ort.InferenceSession.create(new URL('uvdoc.onnx', self.location).href, { executionProviders: ['wasm'] }); } catch (e) { postMessage({ warn: String(e.message || e) }); tried = false; ses = null; }
+  return ses;
+}
+const f16 = new Uint16Array(256); // k/255 als Gleitkommazahl mit halber Genauigkeit
+{ const f = new Float32Array(1), u = new Uint32Array(f.buffer); for (let i = 1; i < 256; i++) { f[0] = i / 255; const x = u[0], e = (x >> 23 & 255) - 112; f16[i] = (e << 10 | x >> 13 & 1023) + (x >> 12 & 1); } }
+const from16 = h => { const s = h >> 15 ? -1 : 1, e = h >> 10 & 31, m = h & 1023; return e ? s * 2 ** (e - 15) * (1 + m / 1024) : s * 2 ** -14 * m / 1024; };
+const sample = (S, W, H, X, Y, o) => { X = X < 0 ? 0 : X > W - 1.001 ? W - 1.001 : X; Y = Y < 0 ? 0 : Y > H - 1.001 ? H - 1.001 : Y; const x = X | 0, y = Y | 0, fx = X - x, fy = Y - y, i = (y * W + x) * 4, j = i + W * 4, a = (1 - fx) * (1 - fy), b = fx * (1 - fy), c = (1 - fx) * fy, d = fx * fy; o[0] = S[i] * a + S[i + 4] * b + S[j] * c + S[j + 4] * d; o[1] = S[i + 1] * a + S[i + 5] * b + S[j + 1] * c + S[j + 5] * d; o[2] = S[i + 2] * a + S[i + 6] * b + S[j + 2] * c + S[j + 6] * d; };
+
+// Falz im entzerrten Buch: Spalte, an der sich die Helligkeit über die ganze Höhe hinweg ändert
+function fold(S, W, H, m) {
+  const n = 400, r = 90, g = new Float32Array(n * r), o = [0, 0, 0];
+  for (let y = 0; y < r; y++) for (let x = 0; x < n; x++) { const [X, Y] = Core.apply(m, (x + .5) / n, .06 + .88 * y / r); sample(S, W, H, X * W, Y * H, o); g[y * n + x] = (o[0] + o[1] + o[2]) / 3; }
+  let best = 0, at = .5;
+  for (let x = n * .44 | 0; x < n * .56; x++) { const step = [], dip = []; for (let y = 0; y < r; y++) { const k = y * n + x, l = (g[k - 5] + g[k - 6] + g[k - 7]) / 3, q = (g[k + 5] + g[k + 6] + g[k + 7]) / 3, c = (g[k - 1] + g[k] + g[k + 1]) / 3; step.push(q - l); dip.push((l + q) / 2 - c); } const med = a => a.sort((p, q) => p - q)[a.length >> 1]; const s = Math.max(Math.abs(med(step)), med(dip) * 1.5) * (1 - Math.abs(x / n - .5) * 3); if (s > best) { best = s; at = (x + .5) / n; } }
+  return best > 2 ? at : .5;
+}
+async function job({ id, blob, quad, mode }) {
+  const bm = await createImageBitmap(blob), W = bm.width, H = bm.height, c = new OffscreenCanvas(W, H), cx = c.getContext('2d', { willReadFrequently: true }); cx.drawImage(bm, 0, 0); bm.close(); const S = cx.getImageData(0, 0, W, H).data; c.width = 1;
+  const m = Core.homography(quad), f = fold(S, W, H, m), P = quad.map(p => [p[0] * W, p[1] * H]), d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const bw = (d(P[0], P[1]) + d(P[3], P[2])) / 2, bh = (d(P[0], P[3]) + d(P[1], P[2])) / 2, k = Math.min(1.25, 2400 / bh), h = Math.round(bh * k), w = Math.round(bw * k / 2), net = await model(), out = new OffscreenCanvas(w * 2, h), ox = out.getContext('2d'), o = [0, 0, 0];
+  for (const side of [0, 1]) {
+    const M = net ? .06 : 0, u0 = side ? f - (net ? .004 : 0) : -M * .6, u1 = side ? 1 + M * .6 : f + (net ? .004 : 0), v0 = -M, v1 = 1 + M; let G = null;
+    if (net) {
+      const T = new Uint16Array(3 * 712 * 488), ss = 2;
+      for (let y = 0; y < 712; y++) for (let x = 0; x < 488; x++) { let r = 0, g = 0, b = 0; for (let j = 0; j < ss; j++) for (let i = 0; i < ss; i++) { const [X, Y] = Core.apply(m, u0 + (u1 - u0) * (x + (i + .5) / ss) / 488, v0 + (v1 - v0) * (y + (j + .5) / ss) / 712); sample(S, W, H, X * W, Y * H, o); r += o[0]; g += o[1]; b += o[2]; } const q = y * 488 + x; T[q] = f16[r / 4 + .5 | 0]; T[q + 347456] = f16[g / 4 + .5 | 0]; T[q + 694912] = f16[b / 4 + .5 | 0]; }
+      const res = await net.run({ input: new ort.Tensor('float16', typeof Float16Array === 'undefined' ? T : new Float16Array(T.buffer), [1, 3, 712, 488]) }), t = res[net.outputNames[0]].data;
+      G = t instanceof Uint16Array ? Float32Array.from(t, from16) : Float32Array.from(t);
+      // Unplausibles Gitter verwerfen, dann nur perspektivisch entzerren
+      const at = (k, r, c) => G[k * 1395 + r * 31 + c]; let bad = false; for (let r = 0; r < 45 && !bad; r += 4) for (let c = 0; c < 30; c++) if (at(0, r, c + 1) < at(0, r, c)) { bad = true; break; } if (bad || at(0, 22, 30) - at(0, 22, 0) < 1.2 || at(1, 44, 15) - at(1, 0, 15) < 1.2) G = null;
+    }
+    const img = new Uint8ClampedArray(w * h * 4); let q = 0;
+    for (let y = 0; y < h; y++) {
+      const gy = y / (h - 1) * 44, r = Math.min(43, gy | 0), fy = gy - r;
+      for (let x = 0; x < w; x++, q += 4) {
+        let u, v;
+        if (G) { const gx = x / (w - 1) * 30, cc = Math.min(29, gx | 0), fx = gx - cc, i = r * 31 + cc, a = (1 - fx) * (1 - fy), b = fx * (1 - fy), e = (1 - fx) * fy, g = fx * fy; u = u0 + (u1 - u0) * ((G[i] * a + G[i + 1] * b + G[i + 31] * e + G[i + 32] * g) + 1) / 2; const j = i + 1395; v = v0 + (v1 - v0) * ((G[j] * a + G[j + 1] * b + G[j + 31] * e + G[j + 32] * g) + 1) / 2; }
+        else { const lo = side ? f : 0, hi = side ? 1 : f; u = lo + (hi - lo) * x / w; v = y / h; }
+        const z = m[6] * u + m[7] * v + 1; sample(S, W, H, (m[0] * u + m[1] * v + m[2]) / z * W, (m[3] * u + m[4] * v + m[5]) / z * H, o); img[q] = o[0]; img[q + 1] = o[1]; img[q + 2] = o[2]; img[q + 3] = 255;
+      }
+    }
+    const e = Core.clean({ data: img, w, h }, mode || 'clean'); ox.putImageData(new ImageData(e.data, w, h), side * w, 0);
+  }
+  return { id, flat: await out.convertToBlob({ type: 'image/jpeg', quality: .85 }), w: w * 2, h, ml: !!net, bh };
+}
+let chain = Promise.resolve(); onmessage = e => { chain = chain.then(async () => { const t = performance.now(); try { const r = await job(e.data); postMessage({ ...r, ms: performance.now() - t }); } catch (x) { postMessage({ id: e.data.id, error: String(x.message || x) }); } }); };

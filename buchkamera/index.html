@@ -3,20 +3,20 @@
 <style>
 *{box-sizing:border-box}html,body{height:100%}body{margin:0;background:#120b0d;color:#fff;font:17px/1.4 system-ui,sans-serif;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
 #v{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}video,#ov{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-#big{position:absolute;left:0;right:0;top:0;padding:12px 16px;background:#120b0dcc;font-size:22px;font-weight:700;display:flex;gap:12px;align-items:center}#n{margin-left:auto;font-variant-numeric:tabular-nums}#dot{width:18px;height:18px;border-radius:50%;background:#888;flex:none}
+#big{position:absolute;left:0;right:0;top:0;padding:12px 16px;background:#120b0dcc;font-size:19px;font-weight:700;display:flex;gap:12px;align-items:center}#n{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}#dot{width:18px;height:18px;border-radius:50%;background:#888;flex:none}
 #prog{position:absolute;left:0;bottom:0;height:10px;width:0;background:#00b8dc}#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-#last{position:absolute;right:10px;bottom:20px;width:110px;border:2px solid #fff;border-radius:6px}
+#last{height:64px;padding:0;border:2px solid #fff;border-radius:6px;background:#2d1c21;overflow:hidden;min-width:84px}#last img{height:100%;display:block}#zoom{position:fixed;inset:0;background:#000;overflow:auto;z-index:5;border:0;padding:0;display:block;text-align:left}#zoom img{height:135vh;max-width:none;display:block}#zoom p{position:fixed;left:12px;bottom:12px;margin:0;background:#120b0dcc;color:#fff;padding:6px 12px;border-radius:8px}
 #ctl{padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}button{font:600 17px system-ui;min-height:48px;padding:8px 16px;border-radius:9px;border:1.5px solid #ff9db3;background:none;color:#ff9db3}button.pri{background:#ff9db3;color:#2a0a13}button:disabled{opacity:.4}select{font:17px system-ui;min-height:48px;border-radius:9px;background:#2d1c21;color:#fff;border:1.5px solid #6b4a53;padding:6px}
 #intro{position:absolute;inset:0;overflow:auto;padding:24px;background:#6e1530}#intro h1{margin:0 0 12px;font-size:34px;line-height:1.1}#intro li{margin:8px 0}#info{font-size:14px;color:#d8bfc5;width:100%}[hidden]{display:none!important}:focus-visible{outline:3px solid #00b8dc}
-@media(orientation:landscape) and (max-height:520px){body{flex-direction:row}#ctl{width:190px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;overflow:auto}#ctl button,#ctl select{flex:none;min-height:44px;font-size:16px}#last{width:84px}}
+#ctl #last{order:-1}@media(orientation:landscape) and (max-height:520px){body{flex-direction:row}#ctl{width:190px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;overflow:auto}#ctl button,#ctl select{flex:none;min-height:44px;font-size:16px}#ctl #last{height:60px}}
 </style></head><body>
-<div id="v"><video id="cam" playsinline muted autoplay></video><canvas id="ov"></canvas><div id="big" role="status"><span id="dot"></span><span id="st">Bereit</span><span id="n"></span></div><img id="last" alt="Letzte Aufnahme" hidden><div id="prog"></div><div id="flash"></div>
-<div id="intro"><h1>Buchkamera</h1><ol><li>Handy quer über das Buch ins Stativ klemmen, Stummschalter aus, Ton laut.</li><li>Umblättern und die Seite am Rand festhalten.</li><li>Liegt die Seite still, wird fotografiert. Nach dem hellen Doppelton weiterblättern.</li></ol><button class="pri" id="go">Kamera starten</button><p id="err" role="alert"></p></div></div>
-<div id="ctl"><button class="pri" id="run" disabled>Start</button><button id="shot" disabled>Jetzt auslösen</button><button id="undo" disabled>Letzte löschen</button><select id="hold" aria-label="Wie lange die Seite still liegen muss"><option value="1">1 s still</option><option value="1.5" selected>1,5 s still</option><option value="2.5">2,5 s still</option><option value="4">4 s still</option></select><button id="save" disabled>Aufnahmen sichern</button><button id="wipe" disabled>Alle löschen</button><div id="info">Die Aufnahmen bleiben auf diesem Gerät.</div></div>
+<div id="v"><video id="cam" playsinline muted autoplay></video><canvas id="ov"></canvas><div id="big" role="status"><span id="dot"></span><span id="st">Bereit</span><span id="n"></span></div><div id="prog"></div><div id="flash"></div>
+<div id="intro"><h1>Buchkamera</h1><ol><li>Handy quer über das Buch ins Stativ klemmen, Stummschalter aus, Ton laut.</li><li>Umblättern und die Seite am Rand festhalten.</li><li>Ist das Buch blau umrandet und liegt still, wird fotografiert. Nach dem hellen Doppelton weiterblättern.</li></ol><button class="pri" id="go">Kamera starten</button><p id="err" role="alert"></p></div></div>
+<div id="ctl"><button id="last" aria-label="Letzte fertige Doppelseite groß ansehen" hidden></button><button class="pri" id="run" disabled>Start</button><button id="shot" disabled>Jetzt auslösen</button><button id="undo" disabled>Letzte löschen</button><select id="hold" aria-label="Wie lange die Seite still liegen muss"><option value="1">1 s still</option><option value="1.5" selected>1,5 s still</option><option value="2.5">2,5 s still</option><option value="4">4 s still</option></select><button id="turn">Bild drehen</button><button id="pdf" disabled>Scan-PDF</button><button id="save" disabled>Für Übersetzung</button><button id="wipe" disabled>Alle löschen</button><div id="info">Die Aufnahmen bleiben auf diesem Gerät. Bucherkennung: Scanic. Glättung: UVDoc. Beide Open Source (MIT).</div></div><button id="zoom" hidden aria-label="Schließen"></button>
 <script src="core.js"></script><script>
 {
 const $ = i => document.getElementById(i), cam = $('cam'), GW = 160, GH = 120, BX = 16, BY = 12;
-let shots = [], running = false, busy = false, turned = true, stillAt = 0, past = [], ref = null, ac, track, frameBox = null, lastSug = 0;
+let shots = [], running = false, busy = false, turned = true, stillAt = 0, past = [], ref = null, ac, track, quad = null, seen = 0, lost = 0, looking = false, rot = 0, big = 1; try { rot = +localStorage.rot || 0; } catch { }
 const mk = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }), small = mk(GW, GH), sx = small.getContext('2d', { willReadFrequently: true });
 // Speicher: jede Aufnahme sofort sichern
 const dbp = new Promise(ok => { try { const r = indexedDB.open('buchkamera', 1); r.onupgradeneeded = () => r.result.createObjectStore('s', { keyPath: 'id' }); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); } catch { ok(null); } });
@@ -24,7 +24,39 @@ const idb = async (m, f) => { const d = await dbp; if (!d) return null; return n
 const tone = (list) => { if (!ac) return; ac.resume?.(); let t = ac.currentTime + .02; for (const [f, d] of list) { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.6, t + .01); g.gain.setValueAtTime(.6, t + d - .03); g.gain.linearRampToValueAtTime(0, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d); t += d + .05; } };
 const OK = [[1320, .12], [1760, .18]], SAME = [[330, .3]];
 const say = (t, c) => { if ($('st').textContent !== t) $('st').textContent = t; $('dot').style.background = c; };
-function ui() { $('n').textContent = shots.length ? `${shots.length} Doppelseite${shots.length > 1 ? 'n' : ''}` : ''; for (const b of ['undo', 'save', 'wipe']) $(b).disabled = !shots.length; const l = shots.at(-1); $('last').hidden = !l; if (l) { URL.revokeObjectURL($('last').src); $('last').src = URL.createObjectURL(l.blob); } $('run').textContent = running ? 'Pause' : shots.length ? 'Weiter' : 'Start'; }
+const setLast = blob => { const b = $('last'), o = b.firstChild; if (o) URL.revokeObjectURL(o.src); b.replaceChildren(); b.hidden = !blob; if (blob) { const im = new Image(); im.alt = ''; im.src = URL.createObjectURL(blob); b.append(im); } };
+let shown = null, same = false;
+function ui() {
+  const open = shots.filter(s => !s.flat && !s.bad).length, bad = shots.filter(s => s.bad).length; $('n').textContent = shots.length ? shots.length + (shots.length === 1 ? ' Aufnahme' : ' Aufnahmen') : '';
+  $('undo').disabled = $('wipe').disabled = !shots.length; $('pdf').disabled = $('save').disabled = !shots.length || open > 0 || packing; $('run').textContent = running ? 'Pause' : shots.length ? 'Weiter' : 'Start';
+  if (open) $('info').textContent = `Wird entzerrt: noch ${open}. Danach sind die PDFs bereit.`; else if (bad) $('info').textContent = `Buch nicht erkannt auf Aufnahme ${shots.map((s, i) => s.bad ? i + 1 : 0).filter(Boolean).join(', ')}. Diese bleiben unverändert im PDF.`; else if (shots.length) $('info').textContent = `Alle entzerrt. ${size}`;
+  const l = shots.findLast ? shots.findLast(s => s.flat) : [...shots].reverse().find(s => s.flat); if (l !== shown) { shown = l; setLast(l?.flat); }
+}
+// ---------- Bucherkennung (Scanic, neuronales Netz im Browser) ----------
+let packing = false, size = ''; const SC = import('https://cdn.jsdelivr.net/npm/scanic@1.8.0/dist/scanic.js').catch(() => null);
+const order = q => { let p = [q.topLeft, q.topRight, q.bottomRight, q.bottomLeft]; for (let i = 0; i < rot; i++) p = [p[3], p[0], p[1], p[2]]; return p; };
+async function find(src, W, H) {
+  const m = await SC; if (!m) throw Error('Bucherkennung nicht geladen, bitte Internet prüfen und neu laden'); const k = 448 / Math.max(W, H), c = mk(Math.round(W * k), Math.round(H * k)); c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+  const r = await m.scanDocument(c, { detector: 'ml', ml: { minScore: .6 } }); if (!r.success || !r.corners) return null;
+  const p = order(r.corners).map(q => [q.x / c.width, q.y / c.height]); let a = 0; for (let i = 0; i < 4; i++) { const [x, y] = p[i], [u, v] = p[(i + 1) % 4]; a += x * v - u * y; } return Math.abs(a) / 2 > .08 ? p : null;
+}
+async function look() {
+  if (looking || !cam.videoWidth) return; looking = true;
+  try { const q = await find(cam, cam.videoWidth, cam.videoHeight); if (q) { const jump = !quad || Math.max(...q.map((p, i) => Math.hypot(p[0] - quad[i][0], p[1] - quad[i][1]))) > .03; quad = jump ? q : quad.map((p, i) => [p[0] * .6 + q[i][0] * .4, p[1] * .6 + q[i][1] * .4]); seen = performance.now(); } } catch (e) { $('info').textContent = e.message; }
+  looking = false;
+}
+// ---------- Entzerren im Hintergrund (UVDoc) ----------
+const wk = new Worker('worker.js'), waiting = new Map();
+wk.onmessage = async ({ data: d }) => {
+  if (d.warn) { $('info').textContent = 'Glättung nicht geladen, es wird nur gerade gerückt.'; return; }
+  const s = shots.find(x => x.id === d.id); waiting.delete(d.id); if (!s) return; if (d.error) s.bad = true; else { s.flat = d.flat; s.w = d.w; s.h = d.h; size = d.bh < 1500 ? 'Tipp: Handy näher ans Buch, dann wird die Schrift schärfer.' : ''; }
+  await idb('readwrite', o => o.put(s)); ui();
+};
+async function process(s) {
+  if (s.flat || s.bad || waiting.has(s.id)) return; waiting.set(s.id, 1);
+  if (!s.quad) { try { const b = await createImageBitmap(s.blob); s.quad = await find(b, b.width, b.height); b.close(); } catch { } if (!s.quad) { s.bad = true; waiting.delete(s.id); await idb('readwrite', o => o.put(s)); return ui(); } }
+  wk.postMessage({ id: s.id, blob: s.blob, quad: s.quad });
+}
 
 $('go').onclick = async () => {
   $('err').textContent = '';
@@ -35,7 +67,7 @@ $('go').onclick = async () => {
     cam.srcObject = s; await cam.play(); track = s.getVideoTracks()[0];
   } catch (e) { $('err').textContent = e.name === 'NotAllowedError' ? 'Der Kamerazugriff wurde abgelehnt. In den Safari-Einstellungen dieser Website erlauben und neu laden.' : 'Die Kamera lässt sich nicht öffnen: ' + (e.message || e.name); return; }
   track.onended = () => { running = false; ui(); say('Kamera unterbrochen, bitte Seite neu laden', '#ff5a5a'); };
-  $('intro').hidden = true; $('run').disabled = $('shot').disabled = false; lock(); info(); say('Buch ausrichten, dann Start', '#888'); loop();
+  SC.then(m => { if (!m) $('info').textContent = 'Bucherkennung nicht geladen. Internet prüfen und Seite neu laden.'; }); $('intro').hidden = true; $('run').disabled = $('shot').disabled = false; lock(); info(); say('Buch ausrichten, dann Start', '#888'); loop();
 };
 async function lock() { try { await navigator.wakeLock.request('screen'); } catch { } }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && track) { lock(); cam.play().catch(() => { }); past = []; stillAt = 0; } });
@@ -44,42 +76,43 @@ const info = () => { const W = Math.max(cam.videoWidth, cam.videoHeight), H = Ma
 // Graubild, Helligkeitsschwankungen der Kamera herausgerechnet
 function gray() { sx.drawImage(cam, 0, 0, GW, GH); const d = sx.getImageData(0, 0, GW, GH).data, g = new Float32Array(GW * GH); let m = 0; for (let i = 0; i < g.length; i++) m += g[i] = (d[i * 4] * 77 + d[i * 4 + 1] * 151 + d[i * 4 + 2] * 28) / 256; m = 128 / Math.max(8, m / g.length); for (let i = 0; i < g.length; i++) g[i] *= m; return g; }
 // Anteil der Bildfelder, in denen sich etwas bewegt
-function moving(a, b) { let c = 0; const w = GW / BX, h = GH / BY; for (let y = 0; y < BY; y++) for (let x = 0; x < BX; x++) { let s = 0; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const k = (y * h + j) * GW + x * w + i; s += Math.abs(a[k] - b[k]); } if (s / (w * h) > 5) c++; } return c / (BX * BY); }
+function moving(a, b) { let c = 0, n = 0; const X = quad ? quad.map(p => p[0] * BX) : [0, BX], Y = quad ? quad.map(p => p[1] * BY) : [0, BY], x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y); const w = GW / BX, h = GH / BY; for (let y = 0; y < BY; y++) for (let x = 0; x < BX; x++) { if (x + .5 < x0 || x + .5 > x1 || y + .5 < y0 || y + .5 > y1) continue; n++; let s = 0; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const k = (y * h + j) * GW + x * w + i; s += Math.abs(a[k] - b[k]); } if (s / (w * h) > 5) c++; } return c / (n || 1); }
 // Ähnlichkeit der Seitenstruktur (1 = identisch)
-function alike(a, b) { let ab = 0, aa = 0, bb = 0; for (let y = 2; y < GH - 2; y++) for (let x = 2; x < GW - 2; x++) { const k = y * GW + x, h = g => g[k] - (g[k - 2] + g[k + 2] + g[k - 2 * GW] + g[k + 2 * GW]) / 4, p = h(a), q = h(b); ab += p * q; aa += p * p; bb += q * q; } return ab / Math.sqrt(aa * bb || 1); }
-function sharp(c) { const s = mk(480, 360), x = s.getContext('2d', { willReadFrequently: true }); x.drawImage(c, c.width * .3, c.height * .3, 480, 360, 0, 0, 480, 360); const d = x.getImageData(0, 0, 480, 360).data; let v = 0; for (let i = 4; i < d.length - 4; i += 4) v += (d[i + 1] - d[i - 3]) ** 2; return v; }
+function alike(a, b) { const X = quad ? quad.map(p => p[0] * GW) : [0, GW], Y = quad ? quad.map(p => p[1] * GH) : [0, GH], x0 = Math.max(2, Math.min(...X) | 0), x1 = Math.min(GW - 2, Math.max(...X)), y0 = Math.max(2, Math.min(...Y) | 0), y1 = Math.min(GH - 2, Math.max(...Y)); let ab = 0, aa = 0, bb = 0; for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const k = y * GW + x, h = g => g[k] - (g[k - 2] + g[k + 2] + g[k - 2 * GW] + g[k + 2 * GW]) / 4, p = h(a), q = h(b); ab += p * q; aa += p * p; bb += q * q; } return ab / Math.sqrt(aa * bb || 1); }
+function sharp(c) { const s = mk(480, 360), x = s.getContext('2d', { willReadFrequently: true }), q = quad || [[.3, .3]]; x.drawImage(c, c.width * q.reduce((a, p) => a + p[0], 0) / q.length - 400, c.height * q.reduce((a, p) => a + p[1], 0) / q.length - 180, 480, 360, 0, 0, 480, 360); const d = x.getImageData(0, 0, 480, 360).data; let v = 0; for (let i = 4; i < d.length - 4; i += 4) v += (d[i + 1] - d[i - 3]) ** 2; return v; }
 
 async function capture(auto) {
   if (busy) return; busy = true; say('Aufnahme, Seite halten', '#00b8dc');
   try {
     let best = null, bs = -1; // schärfstes von drei Bildern
-    for (let k = 0; k < 3; k++) { const c = mk(cam.videoWidth, cam.videoHeight); c.getContext('2d').drawImage(cam, 0, 0); const s = sharp(c); if (s > bs) { if (best) best.width = 0; best = c; bs = s; } else c.width = 0; await new Promise(r => setTimeout(r, 90)); }
+    for (let k = 0; k < 4; k++) { const c = mk(cam.videoWidth, cam.videoHeight); c.getContext('2d').drawImage(cam, 0, 0); const s = sharp(c); if (s > bs) { if (best) best.width = 0; best = c; bs = s; } else c.width = 0; await new Promise(r => setTimeout(r, 90)); }
     const g = gray(); if (auto && past.length && moving(g, past.at(-1).g) > .06) { stillAt = 0; busy = false; return; } // währenddessen bewegt: noch einmal warten
     const blob = await new Promise(r => best.toBlob(r, 'image/jpeg', .93)); best.width = 0; if (!blob) throw Error('Speicher');
-    const s = { id: Date.now(), blob }; shots.push(s); if (await idb('readwrite', o => o.put(s)) === null) $('info').textContent = 'Achtung: Der Browser kann nicht zwischenspeichern. Aufnahmen bald sichern und Seite offen lassen.';
-    ref = g; turned = false; stillAt = 0; tone(OK); $('flash').animate?.([{ opacity: .8 }, { opacity: 0 }], 350); ui(); say(running ? 'Umblättern' : 'Aufgenommen', '#3ddc84');
+    const s = { id: Date.now(), blob, quad: null }; try { const b = await createImageBitmap(blob); s.quad = await find(b, b.width, b.height); b.close(); } catch { } if (auto && !s.quad) { stillAt = 0; busy = false; return; }
+    shots.push(s); if (await idb('readwrite', o => o.put(s)) === null) $('info').textContent = 'Achtung: Der Browser kann nicht zwischenspeichern. Aufnahmen bald sichern und Seite offen lassen.';
+    process(s); ref = g; turned = false; stillAt = 0; tone(OK); past = []; $('flash').animate?.([{ opacity: .8 }, { opacity: 0 }], 350); ui(); say(running ? 'Umblättern' : 'Aufgenommen', '#3ddc84');
   } catch { tone(SAME); say('Aufnahme fehlgeschlagen, bitte sichern', '#ff5a5a'); }
   busy = false;
 }
 function overlay(now) {
   const c = $('ov'), W = c.clientWidth, H = c.clientHeight; if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
-  if (now - lastSug > 1200) { lastSug = now; const s = 480 / Math.max(cam.videoWidth, cam.videoHeight), t = mk(cam.videoWidth * s | 0, cam.videoHeight * s | 0), x = t.getContext('2d', { willReadFrequently: true }); x.drawImage(cam, 0, 0, t.width, t.height); const r = Core.suggest(x.getImageData(0, 0, t.width, t.height)); frameBox = r.found >= 5 ? r.frame.p : null; }
-  const x = c.getContext('2d'); x.clearRect(0, 0, W, H); if (!frameBox) return; const k = Math.min(W / cam.videoWidth, H / cam.videoHeight), w = cam.videoWidth * k, h = cam.videoHeight * k, ox = (W - w) / 2, oy = (H - h) / 2; x.strokeStyle = '#00b8dc'; x.lineWidth = 3; x.beginPath(); for (const i of [0, 1, 2, 3, 4, 5, 0]) x.lineTo(ox + frameBox[i][0] * w, oy + frameBox[i][1] * h); x.moveTo(ox + frameBox[1][0] * w, oy + frameBox[1][1] * h); x.lineTo(ox + frameBox[4][0] * w, oy + frameBox[4][1] * h); x.stroke();
+  const x = c.getContext('2d'); x.clearRect(0, 0, W, H); const ok = quad && now - seen < 1500; if (!ok) return; const k = Math.min(W / cam.videoWidth, H / cam.videoHeight), w = cam.videoWidth * k, h = cam.videoHeight * k, P = p => [(W - w) / 2 + p[0] * w, (H - h) / 2 + p[1] * h], M = Core.homography(quad); x.lineJoin = 'round'; x.beginPath(); for (const p of quad) x.lineTo(...P(p)); x.closePath(); x.fillStyle = '#00b8dc22'; x.fill(); x.moveTo(...P(Core.apply(M, .5, 0))); x.lineTo(...P(Core.apply(M, .5, 1))); x.lineWidth = 5; x.strokeStyle = '#00b8dc'; x.stroke();
 }
 function loop() {
   setTimeout(loop, 100); if (!cam.videoWidth || busy || document.hidden) return; const now = performance.now(), g = gray(); past.push({ t: now, g }); while (past.length > 1 && now - past[1].t > 300) past.shift();
-  if (!turned || !running) overlay(now); else $('ov').getContext('2d').clearRect(0, 0, $('ov').width, $('ov').height);
-  if (!running) { $('prog').style.width = 0; return; }
-  const m = moving(g, past[0].g); if (m > .1) turned = true;
+  if (now - lost > 350) { lost = now; look(); } overlay(now); const inView = quad && now - seen < 1500 && quad.every(p => p[0] > .004 && p[0] < .996 && p[1] > .004 && p[1] < .996);
+  if (!running) { $('prog').style.width = 0; if (!shots.length) say(inView ? 'Buch erkannt, Start tippen' : 'Ganzes Buch ins Bild rücken', inView ? '#00b8dc' : '#ffb020'); return; }
+  const m = moving(g, past[0].g); if (m > .1) { turned = true; same = false; }
   if (m > .045) { stillAt = 0; $('prog').style.width = 0; if (turned) say('Seite festhalten', '#ffb020'); return; }
-  if (!turned) { $('prog').style.width = 0; say('Umblättern', '#3ddc84'); return; }
+  if (!turned) { $('prog').style.width = 0; same ? say('Gleiche Seite, bitte umblättern', '#ffb020') : say('Umblättern', '#3ddc84'); return; }
+  if (!inView) { stillAt = 0; $('prog').style.width = 0; say('Buch nicht ganz im Bild', '#ffb020'); return; }
   stillAt ||= now; const need = +$('hold').value * 1000, p = Math.min(1, (now - stillAt) / need); $('prog').style.width = p * 100 + '%'; say('Stillhalten', '#00b8dc');
-  if (p >= 1) { if (ref && alike(ref, g) > .93) { turned = false; stillAt = 0; tone(SAME); say('Gleiche Seite, bitte umblättern', '#ffb020'); return; } capture(true); }
+  if (p >= 1) { if (ref && alike(ref, g) > .93) { turned = false; same = true; stillAt = 0; tone(SAME); say('Gleiche Seite, bitte umblättern', '#ffb020'); return; } capture(true); }
 }
 $('run').onclick = () => { running = !running; turned = !ref || turned; stillAt = 0; if (running && !shots.length) turned = true; ac?.resume?.(); ui(); if (!running) say('Pause', '#888'); };
 $('shot').onclick = () => { ac?.resume?.(); capture(false); };
-$('undo').onclick = async () => { const s = shots.pop(); if (!s) return; ref = null; turned = false; await idb('readwrite', o => o.delete(s.id)); ui(); say('Gelöscht. Seite neu auflegen oder „Jetzt auslösen“', '#888'); turned = false; };
-let sure; $('wipe').onclick = async () => { if (!sure) { $('wipe').textContent = 'Wirklich alle?'; sure = setTimeout(() => { sure = 0; $('wipe').textContent = 'Alle löschen'; }, 4000); return; } clearTimeout(sure); sure = 0; $('wipe').textContent = 'Alle löschen'; running = false; await idb('readwrite', o => o.clear()); shots = []; ref = null; turned = true; ui(); };
+$('undo').onclick = async () => { const s = shots.pop(); if (!s) return; ref = null; turned = false; await idb('readwrite', o => o.delete(s.id)); ui(); say('Gelöscht. Neu auslösen mit „Jetzt auslösen“', '#888'); };
+let sure; $('wipe').onclick = async () => { if (!sure) { $('wipe').textContent = 'Wirklich alle?'; sure = setTimeout(() => { sure = 0; $('wipe').textContent = 'Alle löschen'; }, 4000); return; } clearTimeout(sure); sure = 0; $('wipe').textContent = 'Alle löschen'; running = false; pack = null; part = 0; await idb('readwrite', o => o.clear()); shots = []; ref = null; turned = true; ui(); };
 
 // ZIP ohne Kompression: eine Datei je 50 Aufnahmen, Reihenfolge bleibt erhalten
 const T = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n; });
@@ -89,12 +122,24 @@ async function zip(list) {
     const e = new DataView(new ArrayBuffer(46)); e.setUint32(0, 0x504b0102); e.setUint16(4, 20, true); e.setUint16(6, 20, true); e.setUint16(14, 0x21, true); e.setUint32(16, c, true); e.setUint32(20, d.length, true); e.setUint32(24, d.length, true); e.setUint16(28, nm.length, true); e.setUint32(42, pos, true); dir.push(e, nm); parts.push(h, nm, blob); pos += 30 + nm.length + d.length; }
   const size = dir.reduce((a, x) => a + x.byteLength, 0), z = new DataView(new ArrayBuffer(22)); z.setUint32(0, 0x504b0506); z.setUint16(8, list.length, true); z.setUint16(10, list.length, true); z.setUint32(12, size, true); z.setUint32(16, pos, true); return new Blob([...parts, ...dir, z], { type: 'application/zip' });
 }
-let part = 0; $('save').onclick = async () => {
-  running = false; ui(); const b = $('save'), N = Math.ceil(shots.length / 50); if (part >= N) part = 0; b.disabled = true; say('Wird gepackt', '#00b8dc');
-  const from = part * 50, f = await zip(shots.slice(from, from + 50).map((s, i) => ({ name: `Buch-${String(from + i + 1).padStart(4, '0')}.jpg`, blob: s.blob }))), a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = `Buch-Teil-${String(part + 1).padStart(2, '0')}.zip`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 120000);
-  part++; b.disabled = false; b.textContent = part < N ? `Teil ${part + 1} von ${N} sichern` : 'Aufnahmen sichern'; say(part < N ? `Teil ${part} geladen, weiter mit Teil ${part + 1}` : 'Alles geladen, liegt in „Downloads“', '#3ddc84');
-};
-(async () => { const l = await idb('readonly', o => o.getAll()); if (Array.isArray(l) && l.length) { shots = l; turned = true; ui(); } })();
-window.__t = () => ({ n: shots.length, st: $('st').textContent });
+let part = 0, pack = null;
+async function deliver(blob, name, type) {
+  const f = new File([blob], name, { type });
+  if (/iP(hone|ad)|Android/.test(navigator.userAgent) && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return true; } catch (e) { if (e.name === 'AbortError') return false; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 120000); return true;
+}
+// Erst packen, dann mit einem zweiten Tippen sichern: Das iPhone öffnet „Teilen“ nur direkt nach einem Tippen.
+async function ready(kind, btn, label, make) {
+  if (pack?.kind === kind && pack.n === shots.length) { const p = pack, ok = await deliver(p.blob, p.name, p.type); if (ok) { pack = null; if (kind === 'zip') part++; const N = Math.ceil(shots.length / 50); if (kind === 'zip' && part < N) { btn.textContent = `Teil ${part + 1} von ${N}`; say(`Teil ${part} gesichert, weiter mit Teil ${part + 1}`, '#3ddc84'); } else { part = 0; btn.textContent = label; btn.className = ''; say('Gesichert', '#3ddc84'); } } return; }
+  running = false; packing = true; ui(); say('Wird gepackt', '#00b8dc'); try { pack = { kind, n: shots.length, ...await make() }; btn.textContent = 'Jetzt sichern'; btn.className = 'pri'; say('Fertig, „Jetzt sichern“ tippen', '#3ddc84'); } catch (e) { say('Das hat nicht geklappt: ' + e.message, '#ff5a5a'); } packing = false; ui();
+}
+const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, 0)}-${String(d.getDate()).padStart(2, 0)}`; };
+const picture = async s => { if (s.flat) return { blob: s.flat, w: s.w, h: s.h }; const b = await createImageBitmap(s.blob), r = { blob: s.blob, w: b.width, h: b.height }; b.close(); return r; };
+$('pdf').onclick = () => ready('pdf', $('pdf'), 'Scan-PDF', async () => { const [W, H] = Core.A4, sheets = []; for (const s of shots) { const p = await picture(s), k = Math.min(W / p.w, H / p.h); sheets.push({ w: W, h: H, items: [{ ...p, dw: p.w * k, dh: p.h * k, x: (W - p.w * k) / 2, y: (H - p.h * k) / 2 }] }); } return { blob: Core.imagePdf(sheets, 'Buchscan'), name: `Buch Scan ${day()}.pdf`, type: 'application/pdf' }; });
+$('save').onclick = () => { if (part * 50 >= shots.length) part = 0; const from = part * 50; ready('zip', $('save'), 'Für Übersetzung', async () => ({ blob: await zip(shots.slice(from, from + 50).map((s, i) => ({ name: `${s.flat ? 'Flach' : 'Roh'}-${String(from + i + 1).padStart(4, '0')}.jpg`, blob: s.flat || s.blob }))), name: `Buch-Teil-${String(part + 1).padStart(2, '0')}.zip`, type: 'application/zip' })); };
+(async () => { const l = await idb('readonly', o => o.getAll()); if (Array.isArray(l) && l.length) { shots = l; turned = true; ui(); for (const s of l) await process(s); } })();
+$('turn').onclick = () => { rot = (rot + 1) % 4; try { localStorage.rot = rot; } catch { } quad = null; for (const s of shots) if (!waiting.has(s.id)) { if (s.quad) s.quad = [s.quad[3], s.quad[0], s.quad[1], s.quad[2]]; delete s.flat; delete s.bad; process(s); } ui(); };
+$('last').onclick = () => { const im = new Image(), p = document.createElement('p'); im.src = $('last').firstChild.src; im.alt = 'Fertige Doppelseite'; p.textContent = 'Tippen schließt'; $('zoom').replaceChildren(im, p); $('zoom').hidden = false; }; $('zoom').onclick = () => { $('zoom').hidden = true; };
+window.__t = () => ({ n: shots.length, flat: shots.filter(s => s.flat).length, st: $('st').textContent });
 }
 </script></body></html>
