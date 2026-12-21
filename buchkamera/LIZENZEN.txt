@@ -30,3 +30,6 @@ SOFTWARE.
 --- Töne ---
 - piep.wav (Scannerton), aus react-qr-scanner, MIT-Lizenz, Yudiel Curbelo, https://github.com/yudielcurbelo/react-qr-scanner
 - gleich.mp3 (Hinweis „gleiche Seite“), aus @fastmotion/sfx, CC0 1.0, SFX Kit by Wyzowl
+
+--- Leserichtung ---
+- orient.onnx (erkennt 0/90/180/270 Grad), aus RapidOrientation / PaddleClas, Apache-Lizenz 2.0, https://github.com/RapidAI, http://www.apache.org/licenses/LICENSE-2.0

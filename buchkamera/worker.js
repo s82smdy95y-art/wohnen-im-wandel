@@ -1,10 +1,28 @@
 // Entzerrt Doppelseiten im Hintergrund: UVDoc (MIT) sagt je Buchseite ein Gitter voraus, das die Wölbung beschreibt.
-importScripts('core.js');
+importScripts('core.js?v=4');
 const ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.27.0/dist/';
-let ses = null, tried = false;
+let ses = null, tried = false, dir = null;
+const runtime = () => { if (typeof ort === 'undefined') importScripts(ORT + 'ort.wasm.min.js'); ort.env.wasm.wasmPaths = ORT; ort.env.wasm.numThreads = 1; };
+const turnQuad = (q, t) => q.map((_, i) => q[(i + t) % 4]);
+// Leserichtung (RapidOrientation, Apache 2.0): beide Buchhälften in allen vier Lagen prüfen und die Punkte zusammenzählen
+async function direction(S, W, H, quad) {
+  try { runtime(); dir ||= await ort.InferenceSession.create(new URL('orient.onnx', self.location).href, { executionProviders: ['wasm'] }); } catch { return null; }
+  const P = quad.map(p => [p[0] * W, p[1] * H]), d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), w = (d(P[0], P[1]) + d(P[3], P[2])) / 2, h = (d(P[0], P[3]) + d(P[1], P[2])) / 2, wide = w >= h, pw = wide ? w / 2 : w, ph = wide ? h : h / 2, px = Math.min(pw, ph) / 256, m = Core.homography(quad), N = 224, ss = Math.max(2, Math.min(6, Math.round(px))), o = [0, 0, 0], votes = [0, 0, 0, 0], ME = [.485, .456, .406], SD = [.229, .224, .225];
+  for (const half of [0, 1]) {
+    const cx = wide ? (half ? .75 : .25) : .5, cy = wide ? .5 : (half ? .75 : .25), g = new Float32Array(N * N * 3);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let a = 0, b = 0, c = 0; for (let j = 0; j < ss; j++) for (let i = 0; i < ss; i++) { const [X, Y] = Core.apply(m, cx + (x + (i + .5) / ss - N / 2) * px / w, cy + (y + (j + .5) / ss - N / 2) * px / h); sample(S, W, H, X * W, Y * H, o); a += o[2]; b += o[1]; c += o[0]; } const k = (y * N + x) * 3, n = ss * ss * 255; g[k] = (a / n - ME[0]) / SD[0]; g[k + 1] = (b / n - ME[1]) / SD[1]; g[k + 2] = (c / n - ME[2]) / SD[2]; }
+    for (let t = 0; t < 4; t++) {
+      const T = new Float32Array(3 * N * N); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const [u, v] = t === 0 ? [x, y] : t === 1 ? [y, N - 1 - x] : t === 2 ? [N - 1 - x, N - 1 - y] : [N - 1 - y, x], k = (v * N + u) * 3, q = y * N + x; T[q] = g[k]; T[q + N * N] = g[k + 1]; T[q + 2 * N * N] = g[k + 2]; }
+      const res = (await dir.run({ [dir.inputNames[0]]: new ort.Tensor('float32', T, [1, 3, N, N]) }))[dir.outputNames[0]].data; for (let l = 0; l < 4; l++) votes[(l - t + 4) % 4] += res[l] / 8;
+    }
+  }
+  // Hochformatiges Viereck = Buch liegt quer im Bild, sonst nur aufrecht oder kopfüber
+  for (let l = 0; l < 4; l++) if ((l % 2 === 1) === wide) votes[l] *= .3;
+  return votes;
+}
 async function model() {
   if (tried) return ses; tried = true;
-  try { importScripts(ORT + 'ort.wasm.min.js'); ort.env.wasm.wasmPaths = ORT; ort.env.wasm.numThreads = 1; ses = await ort.InferenceSession.create(new URL('uvdoc.onnx', self.location).href, { executionProviders: ['wasm'] }); } catch (e) { postMessage({ warn: String(e.message || e) }); tried = false; ses = null; }
+  try { runtime(); ses = await ort.InferenceSession.create(new URL('uvdoc.onnx', self.location).href, { executionProviders: ['wasm'] }); } catch (e) { postMessage({ warn: String(e.message || e) }); tried = false; ses = null; }
   return ses;
 }
 const f16 = new Uint16Array(256); // k/255 als Gleitkommazahl mit halber Genauigkeit
@@ -20,8 +38,11 @@ function fold(S, W, H, m) {
   for (let x = n * .44 | 0; x < n * .56; x++) { const step = [], dip = []; for (let y = 0; y < r; y++) { const k = y * n + x, l = (g[k - 5] + g[k - 6] + g[k - 7]) / 3, q = (g[k + 5] + g[k + 6] + g[k + 7]) / 3, c = (g[k - 1] + g[k] + g[k + 1]) / 3; step.push(q - l); dip.push((l + q) / 2 - c); } const med = a => a.sort((p, q) => p - q)[a.length >> 1]; const s = Math.max(Math.abs(med(step)), med(dip) * 1.5) * (1 - Math.abs(x / n - .5) * 3); if (s > best) { best = s; at = (x + .5) / n; } }
   return best > 2 ? at : .5;
 }
-async function job({ id, blob, quad, mode }) {
-  const bm = await createImageBitmap(blob), W = bm.width, H = bm.height, c = new OffscreenCanvas(W, H), cx = c.getContext('2d', { willReadFrequently: true }); cx.drawImage(bm, 0, 0); bm.close(); const S = cx.getImageData(0, 0, W, H).data; c.width = 1;
+async function job({ id, blob, quad: base, mode, turn, prior, probe }) {
+  const bm = probe || await createImageBitmap(blob), W = bm.width, H = bm.height, c = new OffscreenCanvas(W, H), cx = c.getContext('2d', { willReadFrequently: true }); cx.drawImage(bm, 0, 0); bm.close(); const S = cx.getImageData(0, 0, W, H).data; c.width = 1;
+  const votes = await direction(S, W, H, base); if (probe) return { id: 0, votes };
+  if (turn == null) { const v = (votes || [0, 0, 0, 0]).map((x, i) => x + (prior?.[i] || 0)); turn = v.indexOf(Math.max(...v)); if (!votes && !prior) turn = 0; }
+  const quad = turnQuad(base, turn);
   const m = Core.homography(quad), f = fold(S, W, H, m), P = quad.map(p => [p[0] * W, p[1] * H]), d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
   const bw = (d(P[0], P[1]) + d(P[3], P[2])) / 2, bh = (d(P[0], P[3]) + d(P[1], P[2])) / 2, k = Math.min(1.25, 2400 / bh), h = Math.round(bh * k), w = Math.round(bw * k / 2), net = await model(), out = new OffscreenCanvas(w * 2, h), ox = out.getContext('2d'), o = [0, 0, 0];
   for (const side of [0, 1]) {
@@ -46,6 +67,6 @@ async function job({ id, blob, quad, mode }) {
     }
     const e = Core.clean({ data: img, w, h }, mode || 'clean'); ox.putImageData(new ImageData(e.data, w, h), side * w, 0);
   }
-  return { id, flat: await out.convertToBlob({ type: 'image/jpeg', quality: .85 }), w: w * 2, h, ml: !!net, bh };
+  return { id, flat: await out.convertToBlob({ type: 'image/jpeg', quality: .85 }), w: w * 2, h, ml: !!net, bh, votes, turn };
 }
-let chain = Promise.resolve(); onmessage = e => { chain = chain.then(async () => { const t = performance.now(); try { const r = await job(e.data); postMessage({ ...r, ms: performance.now() - t }); } catch (x) { postMessage({ id: e.data.id, error: String(x.message || x) }); } }); };
+let chain = Promise.resolve(); onmessage = e => { chain = chain.then(async () => { const t = performance.now(); try { const r = await job(e.data); postMessage({ ...r, probe: !!e.data.probe, ms: performance.now() - t }); } catch (x) { postMessage({ id: e.data.id, error: String(x.message || x) }); } }); };
