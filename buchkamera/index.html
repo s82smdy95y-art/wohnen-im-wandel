@@ -5,18 +5,18 @@
 #v{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}video,#ov{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #big{position:absolute;left:0;right:0;top:0;padding:12px 16px;background:#120b0dcc;font-size:19px;font-weight:700;display:flex;gap:12px;align-items:center}#n{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}#dot{width:18px;height:18px;border-radius:50%;background:#888;flex:none}
 #prog{position:absolute;left:0;bottom:0;height:10px;width:0;background:#00b8dc}#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-#pv{position:absolute;right:10px;bottom:16px;width:min(46%,300px);min-height:0;padding:0;border:3px solid #fff;border-radius:8px;overflow:hidden;background:#2d1c21;box-shadow:0 4px 18px #000a}#pv.l{right:auto;left:10px}#pv canvas,#pv img{display:block;width:100%}#pv span{position:absolute;left:0;bottom:0;background:#120b0dd9;color:#fff;font-size:14px;padding:2px 8px;border-radius:0 6px 0 0}#pv.ok{border-color:#3ddc84}#zoom{position:fixed;inset:0;background:#000;z-index:5;display:flex;flex-direction:column}#zi{flex:1;min-height:0;overflow:auto}#zi img{display:block;width:100%}#zi img.g{width:auto;max-width:none;height:150vh}#zb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:#120b0d}#zb button{min-height:44px;padding:6px 12px;font-size:16px}#zn{font-weight:700;font-size:15px}
+#pv{position:absolute;right:10px;bottom:16px;width:min(24%,130px);min-height:0;padding:0;border:3px solid #fff;border-radius:8px;overflow:hidden;background:#2d1c21;box-shadow:0 4px 18px #000a}#pv canvas,#pv img{display:block;width:100%}#pv span{position:absolute;left:0;bottom:0;background:#120b0dd9;color:#fff;font-size:13px;padding:1px 6px;border-radius:0 6px 0 0}#pv.ok{border-color:#3ddc84}#zoom{position:fixed;inset:0;background:#000;z-index:5;display:flex;flex-direction:column}#zi{flex:1;min-height:0;overflow:auto}#zi img{display:block;width:100%}#zi img.g{width:auto;max-width:none;height:150vh}#zb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:#120b0d}#zb button{min-height:44px;padding:6px 12px;font-size:16px}#zn{font-weight:700;font-size:15px}
 #ctl{padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}button{font:600 17px system-ui;min-height:48px;padding:8px 16px;border-radius:9px;border:1.5px solid #ff9db3;background:none;color:#ff9db3}button.pri{background:#ff9db3;color:#2a0a13}button:disabled{opacity:.4}select{font:17px system-ui;min-height:48px;border-radius:9px;background:#2d1c21;color:#fff;border:1.5px solid #6b4a53;padding:6px}
 #intro{position:absolute;inset:0;overflow:auto;padding:24px;background:#6e1530}#intro h1{margin:0 0 12px;font-size:34px;line-height:1.1}#intro li{margin:8px 0}#info{font-size:14px;color:#d8bfc5;width:100%}[hidden]{display:none!important}:focus-visible{outline:3px solid #00b8dc}
-body.kopf>*{rotate:180deg}body.kopf{flex-direction:column-reverse}#ctl #run{flex:1 1 60%;min-height:60px;font-size:20px}.auto #shot,.auto #turn,.auto #pdf,.auto #save,.auto #wipe,.auto #hold{display:none}@media(orientation:landscape) and (max-height:520px){body{flex-direction:row}body.kopf{flex-direction:row-reverse}#ctl{width:190px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;overflow:auto}#ctl button,#ctl select{flex:none;min-height:44px;font-size:16px}#pv{width:36%}#ctl #run{flex:none;font-size:17px}}
+body.kopf>*{rotate:180deg}body.kopf{flex-direction:column-reverse}#ctl #run{flex:1 1 60%;min-height:60px;font-size:20px}.auto .st{display:none!important}#ctl details{width:100%}#ctl summary{min-height:44px;display:flex;align-items:center;color:#ff9db3;font-weight:600;cursor:pointer}#ctl details div{display:flex;flex-wrap:wrap;gap:8px}#pg{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;width:100%;font-size:15px}#pg input{width:76px;font:17px system-ui;min-height:44px;border-radius:9px;background:#2d1c21;color:#fff;border:1.5px solid #6b4a53;padding:6px}#ctl #fin{flex:1 1 60%}#end{position:fixed;inset:0;background:#120b0d;z-index:4;overflow:auto;padding:20px 16px 40px}#end h2{margin:0 0 6px;font-size:26px;line-height:1.15}#end p{margin:0 0 12px;max-width:60ch}#end .row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}#eb{height:8px;background:#3a252b;border-radius:4px;overflow:hidden;margin:0 0 14px}#eb i{display:block;height:100%;width:0;background:#00b8dc}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}#grid button{padding:0;min-height:0;border:3px solid #3a252b;border-radius:8px;overflow:hidden;background:#fff;color:#fff;text-align:left}#grid img{display:block;width:100%;aspect-ratio:1.4;object-fit:contain;background:#fff}#grid span{display:block;background:#120b0d;font-size:13px;padding:4px 6px}#grid .fix{border-color:#00b8dc}#grid .look{border-color:#ffb020}@media(orientation:landscape) and (max-height:520px){body{flex-direction:row}body.kopf{flex-direction:row-reverse}#ctl{width:190px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;overflow:auto}#ctl button,#ctl select{flex:none;min-height:44px;font-size:16px}#pv{width:min(18%,120px)}#ctl #run{flex:none;font-size:17px}}
 </style></head><body>
 <div id="v"><video id="cam" playsinline muted autoplay></video><canvas id="ov"></canvas><div id="big" role="status"><span id="dot"></span><span id="st">Bereit</span><span id="n"></span></div><button id="pv" aria-label="Letzten Scan groß ansehen" hidden></button><div id="prog"></div><div id="flash"></div>
-<div id="intro"><h1>Buchkamera</h1><ol><li>Handy quer über das Buch ins Stativ klemmen, Lautstärke hoch.</li><li>„Automatik starten“ tippen, dann nur noch umblättern und die Seite kurz am Rand festhalten.</li><li>Piep heißt: gescannt, weiterblättern. Steht das Handy kopfüber, wird alles von selbst gedreht.</li></ol><button class="pri" id="go">Kamera starten</button><p id="err" role="alert"></p></div></div>
-<div id="ctl"><button class="pri" id="run" disabled>Automatik starten</button><button id="shot" disabled>Jetzt auslösen</button><button id="undo" disabled>Letzte löschen</button><select id="hold" aria-label="Tempo: wie lange die Seite still liegen muss"><option value="0.4" selected>Schnell</option><option value="1">Mittel</option><option value="2">Langsam</option><option value="t4">Alle 4 s</option><option value="t6">Alle 6 s</option><option value="t8">Alle 8 s</option></select><button id="turn">Bild drehen</button><button id="pdf" disabled>Scan-PDF</button><button id="save" disabled>Für Übersetzung</button><button id="wipe" disabled>Alle löschen</button><div id="info">Die Aufnahmen bleiben auf diesem Gerät. Bucherkennung: Scanic. Glättung: UVDoc. Beide Open Source (MIT).</div></div><div id="zoom" hidden role="dialog" aria-label="Scans prüfen"><div id="zi"></div><div id="zb"><button id="zp" aria-label="Vorheriger Scan">Zurück</button><span id="zn"></span><button id="zx" aria-label="Nächster Scan">Weiter</button><button id="zd">Löschen</button><button id="za">Danach einfügen</button><button id="zc" class="pri">Schließen</button></div></div>
-<script src="core.js?v=6"></script><script>
+<div id="intro"><h1>Buchkamera</h1><ol><li>Handy quer über das Buch ins Stativ klemmen, Lautstärke hoch.</li><li>„Automatik starten“ tippen, dann nur noch umblättern und die Seite kurz am Rand festhalten.</li><li>Piep heißt: gescannt, weiterblättern.</li><li>Am Ende „Buch fertig“ tippen: Dann werden alle Seiten geprüft und die PDFs erstellt.</li></ol><button class="pri" id="go">Kamera starten</button><p id="err" role="alert"></p></div></div>
+<div id="ctl"><button class="pri" id="run" disabled>Automatik starten</button><button id="fin" class="st" disabled>Buch fertig</button><button id="undo" disabled>Letzte löschen</button><div id="pg" class="st"><label for="nx">Nächste Seite</label><input id="nx" type="number" inputmode="numeric" min="1"><label for="lp">letzte Seite im Buch</label><input id="lp" type="number" inputmode="numeric" min="1"></div><details class="st"><summary>Mehr</summary><div><button id="shot" disabled>Jetzt auslösen</button><select id="hold" aria-label="Tempo: wie lange die Seite still liegen muss"><option value="0.4" selected>Schnell</option><option value="1">Mittel</option><option value="2">Langsam</option><option value="t4">Alle 4 s</option><option value="t6">Alle 6 s</option><option value="t8">Alle 8 s</option></select><button id="kopf">Anzeige drehen</button><button id="turn">Scans drehen</button><button id="wipe" disabled>Alle löschen</button></div></details><div id="info">Die Aufnahmen bleiben auf diesem Gerät. Bucherkennung: Scanic. Glättung: UVDoc. Beide Open Source (MIT).</div></div><div id="end" hidden role="dialog" aria-labelledby="eh"><h2 id="eh"></h2><p id="es" role="status"></p><div id="eb"><i></i></div><div class="row"><button id="pdf" class="pri" disabled>Scan-PDF</button><button id="save" disabled>Für Übersetzung</button><button id="back">Weiter scannen</button></div><div id="grid"></div></div><div id="zoom" hidden role="dialog" aria-label="Scans prüfen"><div id="zi"></div><div id="zb"><button id="zp" aria-label="Vorheriger Scan">Zurück</button><span id="zn"></span><button id="zx" aria-label="Nächster Scan">Weiter</button><button id="zd">Löschen</button><button id="zr">Neu aufnehmen</button><button id="za">Danach einfügen</button><button id="zc" class="pri">Schließen</button></div></div>
+<script src="core.js?v=7"></script><script>
 {
 const $ = i => document.getElementById(i), cam = $('cam'), GW = 160, GH = 120, BX = 16, BY = 12;
-let shots = [], running = false, busy = false, turned = true, past = [], ref = null, ac, track, quad = null, seen = 0, lost = 0, looking = false, turn = 0, fixed = null, acc = [0, 0, 0, 0], probing = false, probed = 0;
+let shots = [], running = false, busy = false, turned = true, past = [], ref = null, ac, track, quad = null, seen = 0, lost = 0, looking = false, turn = 0, locked = false, votesIn = 0, redo = null, setId = 0, acc = [0, 0, 0, 0], probing = false, probed = 0;
 const mk = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 // Speicher: jede Aufnahme sofort sichern
 const dbp = new Promise(ok => { try { const r = indexedDB.open('buchkamera', 1); r.onupgradeneeded = () => r.result.createObjectStore('s', { keyPath: 'id' }); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); } catch { ok(null); } });
@@ -25,52 +25,108 @@ const OK = new Audio('piep.wav'), SAME = new Audio('gleich.mp3'); for (const a o
 window.__p = 0; const tone = a => { window.__p++; try { a.pause(); a.currentTime = 0; } catch { } a.play().catch(() => { if (!ac) return; ac.resume?.(); const o = ac.createOscillator(), t = ac.currentTime; o.frequency.value = a === OK ? 1760 : 330; o.connect(ac.destination); o.start(t); o.stop(t + .2); }); };
 // iPhone: Töne dürfen später nur von selbst spielen, wenn sie beim Antippen einmal gestartet wurden
 const unlock = () => { SAME.muted = true; SAME.play().then(() => { SAME.pause(); SAME.muted = false; SAME.currentTime = 0; }).catch(() => { SAME.muted = false; }); tone(OK); };
-const say = (t, c) => { if ($('st').textContent !== t) $('st').textContent = t; $('dot').style.background = c; };
+const say = (t, c) => { if (!$('end').hidden) $('es').textContent = t; if ($('st').textContent !== t) $('st').textContent = t; $('dot').style.background = c; };
 const nr = s => shots.indexOf(s) + 1;
-function show(el, text, ok) { const b = $('pv'), o = b.querySelector('img'); if (o) URL.revokeObjectURL(o.src); const t = document.createElement('span'); t.textContent = text; b.replaceChildren(el, t); b.classList.toggle('ok', !!ok); if (quad) b.classList.toggle('l', quad.reduce((a, p) => a + p[0], 0) / 4 > .56); b.hidden = false; }
+function show(el, text, ok) { const b = $('pv'), o = b.querySelector('img'); if (o) URL.revokeObjectURL(o.src); const t = document.createElement('span'); t.textContent = text; b.replaceChildren(el, t); b.classList.toggle('ok', !!ok); b.hidden = false; }
 // Sofort nach dem Piep: schnelle Vorschau, danach ersetzt durch den fertigen Scan
-function quick(c, q, n) { try { const Q = turned4(q), M = Core.homography(Q), t = Core.apply(M, .5, 0), u = Core.apply(M, .5, 1), F = { p: [Q[0], t, Q[1], Q[2], u, Q[3]], b: Core.defaultFrame().b }, px = c.getContext('2d').getImageData(0, 0, c.width, c.height), a = [0, 1].map(i => Core.clean(Core.warp(px, F, i, 420), 'clean')), o = mk(a[0].w + a[1].w, Math.max(a[0].h, a[1].h)), x = o.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, o.width, o.height); x.putImageData(new ImageData(a[0].data, a[0].w, a[0].h), 0, 0); x.putImageData(new ImageData(a[1].data, a[1].w, a[1].h), a[0].w, 0); show(o, `Scan ${n}, wird geglättet`); } catch { } }
+function quick(c, q, n) { try { const Q = turned4(q), M = Core.homography(Q), t = Core.apply(M, .5, 0), u = Core.apply(M, .5, 1), F = { p: [Q[0], t, Q[1], Q[2], u, Q[3]], b: Core.defaultFrame().b }, px = c.getContext('2d').getImageData(0, 0, c.width, c.height), a = [0, 1].map(i => Core.clean(Core.warp(px, F, i, 420), 'clean')), o = mk(a[0].w + a[1].w, Math.max(a[0].h, a[1].h)), x = o.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, o.width, o.height); x.putImageData(new ImageData(a[0].data, a[0].w, a[0].h), 0, 0); x.putImageData(new ImageData(a[1].data, a[1].w, a[1].h), a[0].w, 0); show(o, `${n}`); } catch { } }
+// Seitenzähler: zeigt beim Scannen, welche Seite dran ist und wann das Buch zu Ende ist
+let book = { next: 0, last: 0 }; try { book = { ...book, ...JSON.parse(localStorage.buch || '{}') }; } catch { }
+const keep = () => { try { localStorage.buch = JSON.stringify(book); } catch { } $('nx').value = book.next || ''; $('lp').value = book.last || ''; }; $('nx').value = book.next || ''; $('lp').value = book.last || '';
+$('nx').onchange = $('lp').onchange = () => { book.next = Math.max(0, +$('nx').value || 0); book.last = Math.max(0, +$('lp').value || 0); keep(); ui(); };
+const flipUi = on => { document.body.classList.toggle('kopf', on); try { localStorage.kopf = on ? 1 : ''; } catch { } }; try { flipUi(!!localStorage.kopf); } catch { } $('kopf').onclick = () => flipUi(!document.body.classList.contains('kopf'));
 let added = null, shown = null, same = false;
+const todo = s => s.todo || !s.flat && !s.bad;
 function ui() {
-  if (!shots.includes(shown)) shown = null; const open = shots.filter(s => !s.flat && !s.bad).length, bad = shots.filter(s => s.bad).length; $('n').textContent = after != null ? `Einfügen nach ${shots.findIndex(x => x.id === after) + 1}` : shots.length ? shots.length + (shots.length === 1 ? ' Aufnahme' : ' Aufnahmen') : '';
-  $('undo').disabled = $('wipe').disabled = !shots.length; $('pdf').disabled = $('save').disabled = !shots.length || open > 0 || packing; $('run').textContent = running ? 'Automatik anhalten' : shots.length ? 'Automatik fortsetzen' : 'Automatik starten'; document.body.classList.toggle('auto', running);
-  if (open) $('info').textContent = `Wird entzerrt: noch ${open}. Danach sind die PDFs bereit.`; else if (bad) $('info').textContent = `Buch nicht erkannt auf Aufnahme ${shots.map((s, i) => s.bad ? i + 1 : 0).filter(Boolean).join(', ')}. Diese bleiben unverändert im PDF.`; else if (shots.length) $('info').textContent = `Alle entzerrt. ${size}`;
-  const l = added?.flat ? added : shots.filter(s => s.flat).at(-1), newest = added || shots.at(-1); if (!shots.length) { $('pv').hidden = true; shown = null; } else if (l && l !== shown && (l === newest || !$('pv').firstChild || $('pv').hidden)) { shown = l; const im = new Image(); im.alt = ''; im.src = URL.createObjectURL(l.flat); show(im, `Scan ${nr(l)} fertig`, true); }
+  if (!shots.includes(shown)) shown = null; const open = shots.filter(todo).length;
+  $('n').textContent = redo != null ? `Ersetzt Nr. ${shots.findIndex(x => x.id === redo) + 1}` : after != null ? `Einfügen nach ${shots.findIndex(x => x.id === after) + 1}` : shots.length ? `${shots.length} Scan${shots.length > 1 ? 's' : ''}` + (book.next ? `, Seite ${book.next}${book.last ? ' von ' + book.last : ''}` : '') : '';
+  $('undo').disabled = $('wipe').disabled = $('fin').disabled = !shots.length; $('pdf').disabled = $('save').disabled = !shots.length || open > 0 || packing || checking; $('run').textContent = running ? 'Automatik anhalten' : shots.length ? 'Weiter scannen' : 'Automatik starten'; document.body.classList.toggle('auto', running);
+  if (open) $('info').textContent = `Wird entzerrt: noch ${open}.`; else if (shots.length && !running) $('info').textContent = `Alle ${shots.length} gespeichert. ${size}`;
+  const l = added?.flat ? added : shots.filter(s => s.flat).at(-1), newest = added || shots.at(-1); if (!shots.length) { $('pv').hidden = true; shown = null; } else if (l && l !== shown && (l === newest || !$('pv').firstChild || $('pv').hidden)) { shown = l; const im = new Image(); im.alt = ''; im.src = URL.createObjectURL(l.flat); show(im, `${nr(l)} fertig`, true); }
 }
 // ---------- Bucherkennung (Scanic, neuronales Netz im Browser) ----------
 let packing = false, size = ''; const SC = import('https://cdn.jsdelivr.net/npm/scanic@1.8.0/dist/scanic.js').catch(() => null);
 const order = q => [q.topLeft, q.topRight, q.bottomRight, q.bottomLeft], turned4 = q => q.map((_, i) => q[(i + turn) % 4]);
-// Steht das Handy kopfüber, dreht sich die ganze Bedienung mit
-function setTurn(t) { turn = t; document.body.classList.toggle('kopf', t === 2); }
 const top4 = v => v.indexOf(Math.max(...v)), sure4 = v => { const s = [...v].sort((a, b) => b - a); return s[0] - s[1]; };
-function vote(v) { if (!v) return; acc = acc.map((x, i) => x * .7 + v[i]); if (fixed == null && sure4(acc) > .35) setTurn(top4(acc)); }
-async function flipFlat(s) { const b = await createImageBitmap(s.flat), c = mk(b.width, b.height), x = c.getContext('2d'); x.translate(c.width, c.height); x.rotate(Math.PI); x.drawImage(b, 0, 0); b.close(); s.flat = await new Promise(r => c.toBlob(r, 'image/jpeg', .9)); c.width = 0; pack = null; await idb('readwrite', o => o.put(s)); ui(); }
-function slim() { shots.slice(0, -15).forEach(s => { if (s.flat && s.blob && s !== added) { s.blob = null; idb('readwrite', o => o.put(s)); } }); }
-// Am Ende stimmen benachbarte Aufnahmen gemeinsam ab: so liegen auch reine Bildseiten richtig
-function agree() { if (fixed != null) return; shots.forEach((s, i) => { if (!s.flat || !s.votes) return; const v = [0, 0, 0, 0]; for (let k = Math.max(0, i - 3); k <= Math.min(shots.length - 1, i + 3); k++) shots[k].votes?.forEach((x, j) => v[j] += x * (k === i ? 1.5 : 1)); const t = top4(v); if (t !== s.turn && sure4(v) > .3) { if (s.blob) { delete s.flat; s.turn = t; process(s); } else if ((t + 2) % 4 === s.turn) { s.turn = t; flipFlat(s); } } }); }
+function vote(v) { if (!v || locked) return; acc = acc.map((x, i) => x * .7 + v[i]); if (sure4(acc) > .35) { turn = top4(acc); if (++votesIn >= 2) locked = true; } }
+async function flipFlat(s) { const b = await createImageBitmap(s.flat), c = mk(b.width, b.height), x = c.getContext('2d'); x.translate(c.width, c.height); x.rotate(Math.PI); x.drawImage(b, 0, 0); b.close(); s.flat = await new Promise(r => c.toBlob(r, 'image/jpeg', .9)); s.th = null; c.width = 0; pack = null; await idb('readwrite', o => o.put(s)); ui(); }
+// ---------- Das Buch ist immer gleich groß und liegt fast gleich: Ausreißer mit den Nachbarn abgleichen ----------
+const LIM = .035, dq = (a, b) => Math.max(...a.map((p, i) => Math.hypot(p[0] - b[i][0], p[1] - b[i][1]))), med = a => { a = [...a].sort((x, y) => x - y); const n = a.length >> 1; return a.length % 2 ? a[n] : (a[n - 1] + a[n]) / 2; };
+const area = q => { let a = 0; for (let i = 0; i < 4; i++) { const [x, y] = q[i], [u, v] = q[(i + 1) % 4]; a += x * v - u * y; } return Math.abs(a) / 2; }, midQuad = l => [0, 1, 2, 3].map(i => [med(l.map(q => q[i][0])), med(l.map(q => q[i][1]))]);
+// Häufigster Rahmen einer Liste; große zählen mehr, denn Bilder lassen den Rahmen immer schrumpfen
+function usual(list) { let best = null; for (const c of list) { const near = list.filter(q => dq(c, q) < LIM); if (near.length < 3) continue; const v = near.length * area(c) ** 2; if (!best || v > best.v) best = { v, c, n: near.length }; } return best; }
+// Ganzes Buch verschoben (alle Ecken gleich weit) = echt; einzelne Ecke verrutscht = Erkennungsfehler
+const moved = (a, b) => { const dx = [0, 1, 2, 3].reduce((s, i) => s + a[i][0] - b[i][0], 0) / 4, dy = [0, 1, 2, 3].reduce((s, i) => s + a[i][1] - b[i][1], 0) / 4; return dq(a, b.map(p => [p[0] + dx, p[1] + dy])) < .014 && Math.abs(area(a) / area(b) - 1) < .06; };
+const peers = (i, span = 12) => shots.map((s, k) => [s, Math.abs(k - i)]).filter(([s, d]) => d <= span && s.set === shots[i].set).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+function rightQuad(i) {
+  const own = shots[i].q0 || shots[i].quad, l = peers(i).map(s => s.q0 || s.quad).filter(Boolean), u = usual(l); if (!u) return own; const mean = midQuad(l.filter(q => dq(u.c, q) < LIM).slice(0, 7)); if (own && (dq(own, mean) < .016 || moved(own, mean))) return own;
+  if (own && l.filter(q => dq(own, q) < LIM).length >= 3 && area(own) > .9 * area(u.c)) return own; // Aufbau wurde verschoben
+  return mean;
+}
+function hintFor(i) {
+  const s = shots[i], l = peers(i, 20).filter(p => p !== s && p.sane && p.turn === (s.turn ?? turn) && p.quad && dq(p.quad, s.quad) < .08), g = [0, 1].map(k => { const n = l.filter(p => p.sane[k]).slice(0, 9); if (n.length < 3) return null; const o = new Float32Array(2790); for (let q = 0; q < 2790; q++) o[q] = med(n.map(p => p.G[k][q])); return o; });
+  const fs = l.filter(p => p.sane[0] && p.sane[1]).slice(0, 9).map(p => p.f); return g[0] || g[1] ? { f: fs.length > 2 ? med(fs) : .5, G: g } : null;
+}
+const idle = async cb => { while (waiting.size) { cb?.(); await new Promise(r => setTimeout(r, 200)); } };
+let checking = false;
+async function review() {
+  if (checking) return; checking = true; running = false; ui(); const bar = v => { $('eb').firstChild.style.width = v * 100 + '%'; }, tell = t => { $('es').textContent = t; };
+  try {
+    let all = shots.filter(todo).length || 1; for (const s of shots) process(s); await idle(() => { const o = shots.filter(todo).length; tell(`Scans werden entzerrt, noch ${o}`); bar(.4 * (1 - o / all)); });
+    // 1. Rahmen und Leserichtung
+    const sets = new Map(); for (const s of shots) if (s.votes) { const v = sets.get(s.set) || [0, 0, 0, 0]; s.votes.forEach((x, i) => v[i] += x); sets.set(s.set, v); }
+    for (const [i, s] of shots.entries()) {
+      const v = sets.get(s.set), t = s.man || !v || sure4(v) < .3 ? s.turn ?? turn : top4(v), q = rightQuad(i); s.q0 ||= s.quad; s.look = '';
+      if (s.blob) { s.fixQ = !!q && (!s.q0 || dq(q, s.q0) > .004); if (q && (!s.quad || dq(q, s.quad) > .004 || t !== s.turn || !s.G)) { s.quad = q; s.turn = t; s.bad = false; s.todo = true; process(s); } else if (!q) s.look = 'Buch nicht erkannt'; }
+      else { if (s.flat && t !== s.turn && (t + 2) % 4 === s.turn) { s.turn = t; await flipFlat(s); } if (q && s.q0 && dq(q, s.q0) > .03) s.look = 'Ausschnitt falsch'; }
+    }
+    all = waiting.size || 1; await idle(() => { tell(`Rahmen werden abgeglichen, noch ${waiting.size}`); bar(.4 + .3 * (1 - waiting.size / all)); });
+    // 2. Wölbung
+    for (const [i, s] of shots.entries()) { if (!s.blob || !s.G?.[0] || !s.G[1]) continue; const h = hintFor(i); if (!h) continue; const need = [0, 1].some(k => { if (!h.G[k]) return false; let d = 0; for (let q = 0; q < 2790; q++) d += Math.abs(s.G[k][q] - h.G[k][q]); return d / 2790 > (s.sane[k] ? .04 : .02); }) || Math.abs(s.f - h.f) > .012; if (need) { s.todo = true; process(s, h); } if (i % 10 === 0) await new Promise(r => setTimeout(r)); }
+    all = waiting.size || 1; await idle(() => { tell(`Wölbung wird abgeglichen, noch ${waiting.size}`); bar(.7 + .3 * (1 - waiting.size / all)); });
+    for (const s of shots) { if (!s.th && s.flat) { waiting.set(s.id, 1); wk.postMessage({ id: s.id, thumb: s.flat }); } } await idle();
+    for (const s of shots) await idb('readwrite', o => o.put(s));
+  } catch (e) { tell('Prüfung unterbrochen: ' + (e.message || e)); }
+  bar(1); checking = false; pack = null; part = 0; saved.clear(); ui(); list();
+}
+function list() {
+  const fix = shots.filter(s => s.fixQ || s.hinted?.some(Boolean)), look = shots.filter(s => s.look || s.bad), old = shots.filter(s => !s.blob).length;
+  $('eh').textContent = checking ? 'Buch wird geprüft' : look.length ? `${shots.length} Scans geprüft, ${look.length} bitte ansehen` : `${shots.length} Scans geprüft, alles in Ordnung`;
+  if (!checking) $('es').textContent = (fix.length ? `${fix.length} wurden automatisch korrigiert (blau). ` : '') + (look.length ? 'Gelb markierte antippen und „Neu aufnehmen“ wählen. ' : '') + (old ? `Bei ${old} älteren Scans fehlt das Rohfoto, diese bitte selbst durchsehen. ` : '') + 'Danach beide Dateien sichern: Scan-PDF und Für Übersetzung.';
+  for (const im of $('grid').querySelectorAll('img')) URL.revokeObjectURL(im.src);
+  $('grid').replaceChildren(...shots.map((s, i) => { const b = document.createElement('button'), im = new Image(), t = document.createElement('span'); im.loading = 'lazy'; im.alt = ''; const src = s.th || s.flat || s.blob; if (src) im.src = URL.createObjectURL(src); t.textContent = `${i + 1}${s.look || s.bad ? ' ' + (s.look || 'Buch nicht erkannt') : fix.includes(s) ? ' korrigiert' : ''}`; b.className = s.look || s.bad ? 'look' : fix.includes(s) ? 'fix' : ''; b.append(im, t); b.onclick = () => page(i); return b; }));
+}
+$('fin').onclick = async () => { running = false; $('end').hidden = false; checking = false; $('eh').textContent = 'Buch wird geprüft'; list(); $('eh').textContent = 'Buch wird geprüft'; await review(); };
+$('back').onclick = () => { $('end').hidden = true; ui(); };
 async function find(src, W, H) {
   const m = await SC; if (!m) throw Error('Bucherkennung nicht geladen, bitte Internet prüfen und neu laden'); const k = 448 / Math.max(W, H), c = mk(Math.round(W * k), Math.round(H * k)); c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
   const r = await m.scanDocument(c, { detector: 'ml', ml: { minScore: .6 } }); if (!r.success || !r.corners) return null;
   const p = order(r.corners).map(q => [q.x / c.width, q.y / c.height]); let a = 0; for (let i = 0; i < 4; i++) { const [x, y] = p[i], [u, v] = p[(i + 1) % 4]; a += x * v - u * y; } return Math.abs(a) / 2 > .08 ? p : null;
 }
+let hist = [];
 async function look() {
   if (looking || !cam.videoWidth) return; looking = true;
-  try { const q = await find(mid, mid.width, mid.height); if (q) { const jump = !quad || Math.max(...q.map((p, i) => Math.hypot(p[0] - quad[i][0], p[1] - quad[i][1]))) > .03; quad = jump ? q : quad.map((p, i) => [p[0] * .6 + q[i][0] * .4, p[1] * .6 + q[i][1] * .4]); seen = performance.now(); } } catch (e) { $('info').textContent = e.message; }
+  try {
+    const q = await find(mid, mid.width, mid.height); if (q) { hist.push(q); if (hist.length > 40) hist.shift(); const l4 = hist.slice(-4); if (l4.length === 4 && l4.every(p => dq(p, q) < LIM) && area(q) > .9 * area(usual(hist)?.c || q)) hist = hist.filter(p => dq(p, q) < LIM * 2); }
+    const u = usual(hist), own = q && (!u || dq(q, u.c) < .016 || moved(q, u.c)) ? q : null, use = own || u && midQuad(hist.filter(p => dq(p, u.c) < LIM)); // Bildseite täuscht die Erkennung: üblicher Rahmen gilt
+    if (use) { quad = quad && dq(quad, use) < .03 ? quad.map((p, i) => [p[0] * .6 + use[i][0] * .4, p[1] * .6 + use[i][1] * .4]) : use; seen = performance.now(); }
+  } catch (e) { $('info').textContent = e.message; }
   looking = false;
 }
 // ---------- Entzerren im Hintergrund (UVDoc) ----------
-const wk = new Worker('worker.js?v=6'), waiting = new Map();
+const wk = new Worker('worker.js?v=7'), waiting = new Map();
 wk.onmessage = async ({ data: d }) => {
   if (d.warn) { $('info').textContent = 'Glättung nicht geladen, es wird nur gerade gerückt.'; return; }
   if (d.probe) { probing = false; vote(d.votes); return; }
-  const s = shots.find(x => x.id === d.id); waiting.delete(d.id); if (!s) return; if (d.error) s.bad = true; else { s.flat = d.flat; s.w = d.w; s.h = d.h; s.turn = d.turn; if (!s.votes) { s.votes = d.votes; vote(d.votes); } size = d.bh < 1500 ? 'Tipp: Handy näher ans Buch, dann wird die Schrift schärfer.' : ''; }
-  if (!shots.some(x => !x.flat && !x.bad)) agree(); slim(); pack = null;
+  const s = shots.find(x => x.id === d.id); waiting.delete(d.id); if (!s) return; if (d.thumb) { s.th = d.th; return; }
+  s.todo = false; if (d.error) { if (!s.flat) s.bad = true; } else { s.flat = d.flat; s.th = d.th; s.w = d.w; s.h = d.h; s.turn = d.turn; s.G = d.G; s.f = d.f; s.hinted = d.hinted; s.sane = d.sane; s.used = d.used; s.bad = false; if (!s.votes) { s.votes = d.votes; vote(d.votes); } size = d.bh < 1500 ? 'Tipp: Handy näher ans Buch, dann wird die Schrift schärfer.' : ''; }
+  pack = null; if (shown === s) shown = null;
   await idb('readwrite', o => o.put(s)); ui();
 };
-async function process(s) {
-  if (s.flat || s.bad || !s.blob || waiting.has(s.id)) return; waiting.set(s.id, 1);
-  if (!s.quad) { try { const b = await createImageBitmap(s.blob); s.quad = await find(b, b.width, b.height); b.close(); } catch { } if (!s.quad) { s.bad = true; waiting.delete(s.id); await idb('readwrite', o => o.put(s)); return ui(); } }
-  wk.postMessage({ id: s.id, blob: s.blob, quad: s.quad, turn: s.turn ?? fixed, prior: acc });
+async function process(s, h) {
+  if (!s.todo && (s.flat || s.bad) || !s.blob || waiting.has(s.id)) return; waiting.set(s.id, 1);
+  if (!s.quad) { try { const b = await createImageBitmap(s.blob); s.quad = await find(b, b.width, b.height); b.close(); } catch { } s.quad ||= rightQuad(shots.indexOf(s)); if (!s.quad) { s.bad = true; s.todo = false; waiting.delete(s.id); await idb('readwrite', o => o.put(s)); return ui(); } }
+  wk.postMessage({ id: s.id, blob: s.blob, quad: s.quad, turn: s.turn ?? (locked ? turn : undefined), prior: acc, hint: h || hintFor(shots.indexOf(s)) });
 }
 
 $('go').onclick = async () => {
@@ -79,7 +135,7 @@ $('go').onclick = async () => {
   try { ac = new (window.AudioContext || window.webkitAudioContext)(); await ac.resume(); } catch { }
   try {
     const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 4032 }, height: { ideal: 3024 } } });
-    cam.srcObject = s; await cam.play(); track = s.getVideoTracks()[0];
+    cam.srcObject = s; await cam.play(); track = s.getVideoTracks()[0]; setId = Date.now(); navigator.storage?.persist?.().catch(() => { });
   } catch (e) { $('err').textContent = e.name === 'NotAllowedError' ? 'Der Kamerazugriff wurde abgelehnt. In den Safari-Einstellungen dieser Website erlauben und neu laden.' : 'Die Kamera lässt sich nicht öffnen: ' + (e.message || e.name); return; }
   track.onended = () => { running = false; ui(); say('Kamera unterbrochen, bitte Seite neu laden', '#ff5a5a'); };
   SC.then(m => { if (!m) $('info').textContent = 'Bucherkennung nicht geladen. Internet prüfen und Seite neu laden.'; }); $('intro').hidden = true; $('run').disabled = $('shot').disabled = false; lock(); info(); say('Buch ausrichten', '#888'); loop();
@@ -124,10 +180,11 @@ async function capture(auto) {
     for (let k = 0; k < 2; k++) { const c = mk(cam.videoWidth, cam.videoHeight); c.getContext('2d').drawImage(cam, 0, 0); const s = sharp(c); if (s > bs) { if (best) best.width = 0; best = c; bs = s; } else c.width = 0; if (!k) await new Promise(r => setTimeout(r, 50)); }
     const g = gray(), live = quad; tone(OK); $('flash').animate?.([{ opacity: .8 }, { opacity: 0 }], 350); say(running ? 'Umblättern' : 'Aufgenommen', '#3ddc84'); ref = g; turned = flipped = false; same = false; calm = 0; lastShot = lastBig = performance.now(); past = [{ t: lastShot, g }]; $('prog').style.width = 0;
     const k = 1100 / Math.max(best.width, best.height), sm = mk(Math.round(best.width * k), Math.round(best.height * k)); sm.getContext('2d').drawImage(best, 0, 0, sm.width, sm.height);
-    const s = { id: Date.now(), blob: null, quad: null }, made = new Promise(r => best.toBlob(r, 'image/jpeg', .93)); try { s.quad = await find(sm, sm.width, sm.height); } catch { } s.quad ||= live; if (s.quad) quick(sm, s.quad, after == null ? shots.length + 1 : shots.findIndex(x => x.id === after) + 2);
+    const s = { id: Date.now(), blob: null, quad: null }, made = new Promise(r => best.toBlob(r, 'image/jpeg', .93)); try { s.quad = await find(sm, sm.width, sm.height); } catch { } s.q0 = s.quad || live; s.set = setId; if (live && (!s.quad || dq(s.quad, live) > .016 && !moved(s.quad, live))) s.quad = live; if (s.quad) quick(sm, s.quad, redo != null ? shots.findIndex(x => x.id === redo) + 1 : after == null ? shots.length + 1 : shots.findIndex(x => x.id === after) + 2);
     s.blob = await made; best.width = 0; if (!s.blob) throw Error('Speicher');
         // Kennung liegt zwischen den Nachbarn, damit die Reihenfolge auch nach dem Neuladen stimmt
-    { const i = after == null ? shots.length : shots.findIndex(x => x.id === after) + 1, a = shots[i - 1]?.id ?? 0, z = shots[i]?.id; s.id = z == null ? Math.max(Date.now(), a + 1) : (a + z) / 2; shots.splice(i, 0, s); if (after != null) after = s.id; added = s; pack = null; part = 0; }
+    if (redo != null) { const i = shots.findIndex(x => x.id === redo); s.id = redo; waiting.delete(s.id); shots[i] = s; redo = null; added = s; pack = null; part = 0; running = false; say(`Nr. ${i + 1} ersetzt`, '#3ddc84'); }
+    else { const i = after == null ? shots.length : shots.findIndex(x => x.id === after) + 1, a = shots[i - 1]?.id ?? 0, z = shots[i]?.id; s.id = z == null ? Math.max(Date.now(), a + 1) : (a + z) / 2; shots.splice(i, 0, s); if (after != null) after = s.id; else if (book.next) { book.next += 2; keep(); if (book.last && book.next > book.last) { running = false; setTimeout(() => { tone(OK); say('Letzte Seite erreicht, „Buch fertig“ tippen', '#3ddc84'); }, 500); } } added = s; pack = null; part = 0; }
     if (await idb('readwrite', o => o.put(s)) === null) $('info').textContent = 'Achtung: Der Browser kann nicht zwischenspeichern. Aufnahmen bald sichern und Seite offen lassen.';
     process(s); ui();
   } catch { tone(SAME); say('Aufnahme fehlgeschlagen, bitte sichern', '#ff5a5a'); }
@@ -142,7 +199,7 @@ function loop() {
   setTimeout(loop, 80); if (!cam.videoWidth || busy || document.hidden) { tickAt = 0; return; }
   const now = performance.now(), g = gray(), dt = tickAt ? Math.min(400, now - tickAt) : 0; tickAt = now; past.push({ t: now, g }); while (past.length > 1 && now - past[1].t > 280) past.shift();
   if (now - lost > (running ? 600 : 350)) { lost = now; look(); }
-  if (!running && !probing && !waiting.size && quad && now - seen < 800 && now - probed > 2500 && fixed == null) { probing = true; probed = now; createImageBitmap(cam).then(b => wk.postMessage({ probe: b, quad }, [b]), () => { probing = false; }); }
+  if (!running && !probing && !waiting.size && quad && now - seen < 800 && now - probed > 2500 && !locked) { probing = true; probed = now; createImageBitmap(cam).then(b => wk.postMessage({ probe: b, quad }, [b]), () => { probing = false; }); }
   overlay(now); const inView = quad && now - seen < 1500;
   if (!running) { $('prog').style.width = 0; if (!shots.length) say(inView ? 'Buch erkannt' : 'Ganzes Buch ins Bild rücken', inView ? '#00b8dc' : '#ffb020'); return; }
   const mode = $('hold').value, m = moving(g, past[0].g); cost = cost * .9 + (performance.now() - now) * .1;
@@ -159,10 +216,10 @@ function loop() {
   if (calm >= need || now - lastBig > need + 1700) { // Neue Seite: Gleiche Seiten bleiben auch bei Wackeln über 0,75 ähnlich, neue liegen darunter
     if (ref && alike(ref, g) > .75) { turned = false; calm = 0; if (flipped) { same = true; tone(SAME); } return; } capture(true); }
 }
-$('run').onclick = () => { running = !running; if (!running && after != null && added) after = null; turned = !ref || turned; calm = 0; lastShot = lastBig = performance.now(); if (running && !shots.length) turned = true; ac?.resume?.(); ui(); if (!running) say('Pause', '#888'); };
+$('run').onclick = () => { running = !running; if (!running) { redo = null; if (added) after = null; } turned = !ref || turned; calm = 0; lastShot = lastBig = performance.now(); if (running && !shots.length) turned = true; ac?.resume?.(); ui(); if (!running) say('Pause', '#888'); };
 $('shot').onclick = () => { ac?.resume?.(); capture(false); };
 $('undo').onclick = async () => { const s = added || shots.at(-1); if (!s) return; await remove(s); say('Gelöscht, Seite noch einmal auflegen', '#888'); turned = true; ref = null; };
-let sure; $('wipe').onclick = async () => { if (!sure) { $('wipe').textContent = 'Wirklich alle?'; sure = setTimeout(() => { sure = 0; $('wipe').textContent = 'Alle löschen'; }, 4000); return; } clearTimeout(sure); sure = 0; $('wipe').textContent = 'Alle löschen'; running = false; pack = null; part = 0; await idb('readwrite', o => o.clear()); shots = []; added = null; after = null; ref = null; turned = true; acc = [0, 0, 0, 0]; fixed = null; ui(); };
+let sure; $('wipe').onclick = async () => { if (!sure) { $('wipe').textContent = 'Wirklich alle?'; sure = setTimeout(() => { sure = 0; $('wipe').textContent = 'Alle löschen'; }, 4000); return; } clearTimeout(sure); sure = 0; $('wipe').textContent = 'Alle löschen'; running = false; pack = null; part = 0; await idb('readwrite', o => o.clear()); shots = []; added = null; after = null; ref = null; turned = true; acc = [0, 0, 0, 0]; locked = false; votesIn = 0; redo = null; hist = []; book.next = 0; keep(); ui(); };
 
 // ZIP ohne Kompression: eine Datei je 50 Aufnahmen, Reihenfolge bleibt erhalten
 const T = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n; });
@@ -172,7 +229,7 @@ async function zip(list) {
     const e = new DataView(new ArrayBuffer(46)); e.setUint32(0, 0x504b0102); e.setUint16(4, 20, true); e.setUint16(6, 20, true); e.setUint16(14, 0x21, true); e.setUint32(16, c, true); e.setUint32(20, d.length, true); e.setUint32(24, d.length, true); e.setUint16(28, nm.length, true); e.setUint32(42, pos, true); dir.push(e, nm); parts.push(h, nm, blob); pos += 30 + nm.length + d.length; }
   const size = dir.reduce((a, x) => a + x.byteLength, 0), z = new DataView(new ArrayBuffer(22)); z.setUint32(0, 0x504b0506); z.setUint16(8, list.length, true); z.setUint16(10, list.length, true); z.setUint32(12, size, true); z.setUint32(16, pos, true); return new Blob([...parts, ...dir, z], { type: 'application/zip' });
 }
-let part = 0, pack = null;
+let part = 0, pack = null; const saved = new Set();
 async function deliver(blob, name, type) {
   const f = new File([blob], name, { type });
   if (/iP(hone|ad)|Android/.test(navigator.userAgent) && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return true; } catch (e) { if (e.name === 'AbortError') return false; } }
@@ -180,26 +237,27 @@ async function deliver(blob, name, type) {
 }
 // Erst packen, dann mit einem zweiten Tippen sichern: Das iPhone öffnet „Teilen“ nur direkt nach einem Tippen.
 async function ready(kind, btn, label, make) {
-  if (pack?.kind === kind && pack.n === shots.length) { const p = pack, ok = await deliver(p.blob, p.name, p.type); if (ok) { pack = null; if (kind === 'zip') part++; const N = Math.ceil(shots.length / 50); if (kind === 'zip' && part < N) { btn.textContent = `Teil ${part + 1} von ${N}`; say(`Teil ${part} gesichert, weiter mit Teil ${part + 1}`, '#3ddc84'); } else { part = 0; btn.textContent = label; btn.className = ''; say('Gesichert', '#3ddc84'); } } return; }
+  if (pack?.kind === kind && pack.n === shots.length) { const p = pack, ok = await deliver(p.blob, p.name, p.type); if (ok) { pack = null; if (kind === 'zip') part++; const N = Math.ceil(shots.length / 50); if (kind === 'zip' && part < N) { btn.textContent = `Teil ${part + 1} von ${N}`; say(`Teil ${part} gesichert, weiter mit Teil ${part + 1}`, '#3ddc84'); } else { part = 0; btn.textContent = label; btn.className = ''; saved.add(kind); if (saved.size === 2) { $('eh').textContent = 'Geschafft, das Buch ist gescannt'; say('Beide Dateien sind gesichert. Jetzt die Teile im Buchscanner in Claude laden und übersetzen.', '#3ddc84'); } else say(kind === 'pdf' ? 'Scan-PDF gesichert. Jetzt noch „Für Übersetzung“ sichern.' : 'Teile gesichert. Jetzt noch das Scan-PDF sichern.', '#3ddc84'); } } return; }
   running = false; packing = true; ui(); say('Wird gepackt', '#00b8dc'); try { pack = { kind, n: shots.length, ...await make() }; btn.textContent = 'Jetzt sichern'; btn.className = 'pri'; say('Fertig, „Jetzt sichern“ tippen', '#3ddc84'); } catch (e) { say('Das hat nicht geklappt: ' + e.message, '#ff5a5a'); } packing = false; ui();
 }
 const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, 0)}-${String(d.getDate()).padStart(2, 0)}`; };
 const picture = async s => { if (s.flat) return { blob: s.flat, w: s.w, h: s.h }; const b = await createImageBitmap(s.blob), r = { blob: s.blob, w: b.width, h: b.height }; b.close(); return r; };
 $('pdf').onclick = () => ready('pdf', $('pdf'), 'Scan-PDF', async () => { const [W, H] = Core.A4, sheets = []; for (const s of shots) { const p = await picture(s), k = Math.min(W / p.w, H / p.h); sheets.push({ w: W, h: H, items: [{ ...p, dw: p.w * k, dh: p.h * k, x: (W - p.w * k) / 2, y: (H - p.h * k) / 2 }] }); } return { blob: Core.imagePdf(sheets, 'Buchscan'), name: `Buch Scan ${day()}.pdf`, type: 'application/pdf' }; });
 $('save').onclick = () => { if (part * 50 >= shots.length) part = 0; const from = part * 50; ready('zip', $('save'), 'Für Übersetzung', async () => ({ blob: await zip(shots.slice(from, from + 50).map((s, i) => ({ name: `${s.flat ? 'Flach' : 'Roh'}-${String(from + i + 1).padStart(4, '0')}.jpg`, blob: s.flat || s.blob }))), name: `Buch-Teil-${String(part + 1).padStart(2, '0')}.zip`, type: 'application/zip' })); };
-(async () => { const l = await idb('readonly', o => o.getAll()); if (Array.isArray(l) && l.length) { shots = l; turned = true; ui(); for (const s of l) { if (s.flat && !s.votes && s.blob) delete s.flat; await process(s); } } })();
-$('turn').onclick = () => { fixed = ((fixed ?? turn) + 1) % 4; setTurn(fixed); for (const s of shots) if (!waiting.has(s.id)) { if (s.blob) { delete s.flat; delete s.bad; s.turn = fixed; process(s); } else if ((fixed + 2) % 4 === s.turn) { s.turn = fixed; flipFlat(s); } } ui(); };
+(async () => { const l = await idb('readonly', o => o.getAll()); if (Array.isArray(l) && l.length) { shots = l; turned = true; ui(); for (const s of l) { if (s.blob && (!s.G || !s.votes)) s.todo = true; await process(s); } } })();
+$('turn').onclick = () => { turn = (turn + 1) % 4; locked = true; for (const s of shots) if (!waiting.has(s.id)) { if (s.blob) { s.turn = turn; s.man = s.todo = true; process(s); } else if ((turn + 2) % 4 === s.turn) { s.turn = turn; s.man = true; flipFlat(s); } } ui(); };
 // Scans prüfen: blättern, löschen, fehlende Seiten an der richtigen Stelle nachholen
 let at = 0, after = null;
 function page(i) {
   if (!shots.length) { $('zoom').hidden = true; return; } at = Math.max(0, Math.min(shots.length - 1, i)); const s = shots[at], im = new Image(), o = $('zi').firstChild; if (o) URL.revokeObjectURL(o.src);
-  im.src = URL.createObjectURL(s.flat || s.blob); im.alt = `Scan ${at + 1}`; im.onclick = () => im.classList.toggle('g'); $('zi').replaceChildren(im); $('zi').scrollTop = 0; $('zn').textContent = `${at + 1} von ${shots.length}${s.flat ? '' : s.bad ? ', Buch nicht erkannt' : ', wird geglättet'}`; $('zp').disabled = !at; $('zx').disabled = at === shots.length - 1; $('zoom').hidden = false;
+  im.src = URL.createObjectURL(s.flat || s.blob); im.alt = `Scan ${at + 1}`; im.onclick = () => im.classList.toggle('g'); $('zi').replaceChildren(im); $('zi').scrollTop = 0; $('zn').textContent = `${at + 1} von ${shots.length}${s.look ? ', ' + s.look : s.flat ? '' : s.bad ? ', Buch nicht erkannt' : ', wird geglättet'}`; $('zp').disabled = !at; $('zx').disabled = at === shots.length - 1; $('zoom').hidden = false;
 }
-const remove = async s => { const i = shots.indexOf(s); if (i < 0) return; shots.splice(i, 1); pack = null; part = 0; if (after === s.id) after = shots[i - 1]?.id ?? null; if (added === s) { added = null; ref = null; turned = false; } await idb('readwrite', o => o.delete(s.id)); ui(); };
+const remove = async s => { const i = shots.indexOf(s); if (i < 0) return; shots.splice(i, 1); pack = null; part = 0; if (after === s.id) after = shots[i - 1]?.id ?? null; if (added === s) { if (book.next > 2) { book.next -= 2; keep(); } added = null; ref = null; turned = false; } await idb('readwrite', o => o.delete(s.id)); ui(); };
 $('pv').onclick = () => { if (running) $('run').onclick(); page(Math.max(0, shots.indexOf(added || shots.at(-1)))); };
-$('zp').onclick = () => page(at - 1); $('zx').onclick = () => page(at + 1); $('zc').onclick = () => { $('zoom').hidden = true; };
+$('zp').onclick = () => page(at - 1); $('zx').onclick = () => page(at + 1); $('zc').onclick = () => { $('zoom').hidden = true; if (!$('end').hidden) list(); };
+$('zr').onclick = () => { redo = shots[at].id; after = null; ref = null; turned = true; $('zoom').hidden = $('end').hidden = true; ui(); say(`Seite von Nr. ${at + 1} auflegen, dann „Weiter scannen“`, '#00b8dc'); };
 let sureD; $('zd').onclick = async () => { const b = $('zd'); if (!sureD) { b.textContent = 'Wirklich?'; sureD = setTimeout(() => { sureD = 0; b.textContent = 'Löschen'; }, 3000); return; } clearTimeout(sureD); sureD = 0; b.textContent = 'Löschen'; await remove(shots[at]); page(at); };
-$('za').onclick = () => { after = shots[at].id; ref = null; turned = true; $('zoom').hidden = true; ui(); say(`Neue Scans kommen nach Nr. ${at + 1}`, '#00b8dc'); };
-window.__load = l => { shots = l; ui(); }; window.__ids = () => shots.map(s => [s.id, !!s.blob, s.turn]); window.__a = () => ref ? +alike(ref, gray()).toFixed(2) : null; window.__t = () => ({ m: $('info').textContent.slice(0, 40), turn, p: window.__p, n: shots.length, flat: shots.filter(s => s.flat).length, st: $('st').textContent });
+$('za').onclick = () => { redo = null; $('end').hidden = true; after = shots[at].id; ref = null; turned = true; $('zoom').hidden = true; ui(); say(`Neue Scans kommen nach Nr. ${at + 1}`, '#00b8dc'); };
+window.__s = () => shots.map(s => ({ fixQ: s.fixQ, hinted: s.hinted, look: s.look, q: s.quad, blob: !!s.blob })); window.__flat = i => shots[i].flat; window.__load = l => { shots = l; ui(); }; window.__ids = () => shots.map(s => [s.id, !!s.blob, s.turn]); window.__a = () => ref ? +alike(ref, gray()).toFixed(2) : null; window.__t = () => ({ m: $('info').textContent.slice(0, 40), turn, p: window.__p, n: shots.length, flat: shots.filter(s => s.flat).length, st: $('st').textContent });
 }
 </script></body></html>

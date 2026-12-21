@@ -1,5 +1,5 @@
 // Entzerrt Doppelseiten im Hintergrund: UVDoc (MIT) sagt je Buchseite ein Gitter voraus, das die Wölbung beschreibt.
-importScripts('core.js?v=6');
+importScripts('core.js?v=7');
 const ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.27.0/dist/';
 let ses = null, tried = false, dir = null;
 const runtime = () => { if (typeof ort === 'undefined') importScripts(ORT + 'ort.wasm.min.js'); ort.env.wasm.wasmPaths = ORT; ort.env.wasm.numThreads = 1; };
@@ -38,12 +38,15 @@ function fold(S, W, H, m) {
   for (let x = n * .44 | 0; x < n * .56; x++) { const step = [], dip = []; for (let y = 0; y < r; y++) { const k = y * n + x, l = (g[k - 5] + g[k - 6] + g[k - 7]) / 3, q = (g[k + 5] + g[k + 6] + g[k + 7]) / 3, c = (g[k - 1] + g[k] + g[k + 1]) / 3; step.push(q - l); dip.push((l + q) / 2 - c); } const med = a => a.sort((p, q) => p - q)[a.length >> 1]; const s = Math.max(Math.abs(med(step)), med(dip) * 1.5) * (1 - Math.abs(x / n - .5) * 3); if (s > best) { best = s; at = (x + .5) / n; } }
   return best > 2 ? at : .5;
 }
-async function job({ id, blob, quad: base, mode, turn, prior, probe }) {
+const N1 = 45 * 31, off = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - b[i]); return s / a.length; };
+async function small(blob) { const b = await createImageBitmap(blob), k = 240 / b.width, c = new OffscreenCanvas(240, Math.round(b.height * k)), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(b, 0, 0, c.width, c.height); b.close(); return c.convertToBlob({ type: 'image/jpeg', quality: .75 }); }
+async function job({ id, blob, quad: base, mode, turn, prior, probe, hint, thumb }) {
+  if (thumb) return { id, thumb: true, th: await small(thumb) };
   const bm = probe || await createImageBitmap(blob), W = bm.width, H = bm.height, c = new OffscreenCanvas(W, H), cx = c.getContext('2d', { willReadFrequently: true }); cx.drawImage(bm, 0, 0); bm.close(); const S = cx.getImageData(0, 0, W, H).data; c.width = 1;
   const votes = await direction(S, W, H, base); if (probe) return { id: 0, votes };
   if (turn == null) { const v = (votes || [0, 0, 0, 0]).map((x, i) => x + (prior?.[i] || 0)); turn = v.indexOf(Math.max(...v)); if (!votes && !prior) turn = 0; }
   const quad = turnQuad(base, turn);
-  const m = Core.homography(quad), f = fold(S, W, H, m), P = quad.map(p => [p[0] * W, p[1] * H]), d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const m = Core.homography(quad), f0 = fold(S, W, H, m), f = hint && Math.abs(f0 - hint.f) > .012 ? hint.f : f0, Gs = [null, null], hinted = [false, false], sane = [false, false], P = quad.map(p => [p[0] * W, p[1] * H]), d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
   const bw = (d(P[0], P[1]) + d(P[3], P[2])) / 2, bh = (d(P[0], P[3]) + d(P[1], P[2])) / 2, k = Math.min(1.25, 2400 / bh), h = Math.round(bh * k), w = Math.round(bw * k / 2), net = await model(), out = new OffscreenCanvas(w * 2, h), ox = out.getContext('2d'), o = [0, 0, 0];
   for (const side of [0, 1]) {
     const M = net ? .06 : 0, u0 = side ? f - (net ? .004 : 0) : -M * .6, u1 = side ? 1 + M * .6 : f + (net ? .004 : 0), v0 = -M, v1 = 1 + M; let G = null;
@@ -52,8 +55,14 @@ async function job({ id, blob, quad: base, mode, turn, prior, probe }) {
       for (let y = 0; y < 712; y++) for (let x = 0; x < 488; x++) { let r = 0, g = 0, b = 0; for (let j = 0; j < ss; j++) for (let i = 0; i < ss; i++) { const [X, Y] = Core.apply(m, u0 + (u1 - u0) * (x + (i + .5) / ss) / 488, v0 + (v1 - v0) * (y + (j + .5) / ss) / 712); sample(S, W, H, X * W, Y * H, o); r += o[0]; g += o[1]; b += o[2]; } const q = y * 488 + x; T[q] = f16[r / 4 + .5 | 0]; T[q + 347456] = f16[g / 4 + .5 | 0]; T[q + 694912] = f16[b / 4 + .5 | 0]; }
       const res = await net.run({ input: new ort.Tensor('float16', typeof Float16Array === 'undefined' ? T : new Float16Array(T.buffer), [1, 3, 712, 488]) }), t = res[net.outputNames[0]].data;
       G = t instanceof Uint16Array ? Float32Array.from(t, from16) : Float32Array.from(t);
-      // Unplausibles Gitter verwerfen, dann nur perspektivisch entzerren
-      const at = (k, r, c) => G[k * 1395 + r * 31 + c]; let bad = false; for (let r = 0; r < 45 && !bad; r += 4) for (let c = 0; c < 30; c++) if (at(0, r, c + 1) < at(0, r, c)) { bad = true; break; } if (bad || at(0, 22, 30) - at(0, 22, 0) < 1.2 || at(1, 44, 15) - at(1, 0, 15) < 1.2) G = null;
+      Gs[side] = G;
+      // Plausibel: Ecken nahe an den Seitenecken, Spalten in richtiger Reihenfolge
+      const U = i => u0 + (u1 - u0) * (G[i] + 1) / 2, V = i => v0 + (v1 - v0) * (G[i + N1] + 1) / 2, L = side ? f : 0, R = side ? 1 : f; let good = true, err = 0;
+      for (const [i, a, b] of [[0, L, 0], [30, R, 0], [44 * 31, L, 1], [N1 - 1, R, 1]]) { err = Math.max(err, Math.abs(U(i) - a) / .035, Math.abs(V(i) - b) / .055); } good = err < 1;
+      for (let r = 0; r < 45 && good; r += 4) for (let c = 0; c < 30; c++) if (G[r * 31 + c + 1] < G[r * 31 + c]) { good = false; break; }
+      sane[side] = good;
+      // Das Buch ist immer gleich gewölbt: Weicht das Gitter von den Nachbarseiten ab (Bilder täuschen das Modell), gilt deren Form
+      const hg = hint?.G[side]; if (hg) { if (off(G, hg) > (good ? .04 : .02)) { G = hg; hinted[side] = true; } } else if (!good) { G = null; hinted[side] = true; }
     }
     const img = new Uint8ClampedArray(w * h * 4); let q = 0;
     for (let y = 0; y < h; y++) {
@@ -67,6 +76,7 @@ async function job({ id, blob, quad: base, mode, turn, prior, probe }) {
     }
     const e = Core.clean({ data: img, w, h }, mode || 'clean'); ox.putImageData(new ImageData(e.data, w, h), side * w, 0);
   }
-  return { id, flat: await out.convertToBlob({ type: 'image/jpeg', quality: .85 }), w: w * 2, h, ml: !!net, bh, votes, turn };
+  const flat = await out.convertToBlob({ type: 'image/jpeg', quality: .85 });
+  return { id, flat, th: await small(flat), w: w * 2, h, ml: !!net, bh, votes, turn, G: Gs, f: f0, hinted, sane };
 }
 let chain = Promise.resolve(); onmessage = e => { chain = chain.then(async () => { const t = performance.now(); try { const r = await job(e.data); postMessage({ ...r, probe: !!e.data.probe, ms: performance.now() - t }); } catch (x) { postMessage({ id: e.data.id, error: String(x.message || x) }); } }); };
