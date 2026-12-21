@@ -254,17 +254,30 @@ async function ready(kind, btn, label, make) {
 }
 // Ganzes Buch kompakt für den Chat: beginnt von selbst, danach genügt ein Tippen
 let parcel = null;
-async function compact(ids) {
-  $('intro').hidden = true; $('end').hidden = false; $('eh').textContent = 'Buch wird für Claude gepackt'; $('es').textContent = 'Bitte offen lassen.'; $('send').hidden = true; packing = true; for (const x of ['pdf', 'save']) $(x).disabled = true;
-  const files = [], lost = []; let part = [], size = 0; const close = async () => { if (part.length) files.push(new File([await zip(part)], `Buch-fuer-Claude-${files.length + 1}.zip`, { type: 'application/zip' })); part = []; size = 0; };
+// Drei Lesewege, weil iOS gespeicherte Fotos manchmal nur auf einem davon herausgibt
+async function open1(src) {
+  const err = []; if (!src) throw new Error('leer');
+  try { return await createImageBitmap(new Blob([await src.arrayBuffer()], { type: 'image/jpeg' })); } catch (e) { err.push('a:' + (e.name || e)); }
+  try { const u = await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = () => no(f.error); f.readAsArrayBuffer(src); }); return await createImageBitmap(new Blob([u], { type: 'image/jpeg' })); } catch (e) { err.push('f:' + (e?.name || e)); }
+  const u = URL.createObjectURL(src); try { const im = new Image(); im.src = u; await im.decode(); im.width = im.naturalWidth; im.height = im.naturalHeight; return im; } catch (e) { err.push('i:' + (e.name || e)); } finally { setTimeout(() => URL.revokeObjectURL(u), 5000); }
+  throw new Error(err.join(' '));
+}
+async function compact(ids, photos) {
+  $('intro').hidden = true; $('end').hidden = false; $('eh').textContent = photos ? 'Fotos werden für Claude gepackt' : 'Buch wird für Claude gepackt'; $('es').textContent = 'Bitte offen lassen.'; $('send').hidden = true; packing = true; for (const x of ['pdf', 'save']) $(x).disabled = true;
+  const files = [], lost = [], log = [], c = mk(1, 1), name = photos ? 'Fotos-fuer-Claude' : 'Buch-fuer-Claude'; let part = [], size = 0, small = 0; const close = async () => { if (part.length) files.push(new File([await zip(part)], `${name}-${files.length + 1}.zip`, { type: 'application/zip' })); part = []; size = 0; };
   for (const [i, id] of ids.entries()) {
+    const row = { n: i + 1 }; log.push(row);
     try {
-      const rec = await idb('readonly', o => o.get(id)), src = rec.flat || rec.blob, bytes = await src.arrayBuffer(), b = await createImageBitmap(new Blob([bytes], { type: 'image/jpeg' })), k = Math.min(1, 2000 / b.width), c = mk(Math.round(b.width * k), Math.round(b.height * k)), x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(b, 0, 0, c.width, c.height); b.close();
-      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .62)); c.width = 0; if (size + blob.size > 24e6) await close(); part.push({ name: `${rec.flat ? 'Flach' : 'Roh'}-${String(i + 1).padStart(4, '0')}.jpg`, blob }); size += blob.size;
+      const rec = await idb('readonly', o => o.get(id)); for (const k of ['quad', 'q0', 'turn', 'look', 'w', 'h']) row[k] = rec[k]; row.b = rec.blob?.size; row.f = rec.flat?.size; row.t = rec.th?.size; row.err = {};
+      let b, kind; for (const [k, src] of photos ? [['Foto', rec.blob], ['Flach', rec.flat], ['Klein', rec.th]] : [['Flach', rec.flat], ['Foto', rec.blob], ['Klein', rec.th]]) { try { b = await open1(src); kind = k; break; } catch (e) { row.err[k] = e.message; } }
+      if (!b) throw 0; row.kind = kind; if (kind === 'Klein') small++;
+      const W = kind === 'Foto' ? 3000 : 2000, k = Math.min(1, W / Math.max(b.width, b.height)); c.width = Math.round(b.width * k); c.height = Math.round(b.height * k); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(b, 0, 0, c.width, c.height); b.close?.();
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', kind === 'Foto' ? .7 : .62)); if (size + blob.size > 24e6) await close(); part.push({ name: `${kind}-${String(i + 1).padStart(4, '0')}.jpg`, blob }); size += blob.size;
     } catch { lost.push(i + 1); }
     $('es').textContent = `Scan ${i + 1} von ${ids.length}. Bitte offen lassen.`; $('eb').firstChild.style.width = (i + 1) / ids.length * 100 + '%'; if (i % 5 === 0) await new Promise(r => setTimeout(r));
   }
-  await close(); packing = false; parcel = files; $('eh').textContent = 'Bereit für Claude'; $('es').textContent = `${ids.length - lost.length} Scans in ${files.length} ${files.length === 1 ? 'Datei' : 'Dateien'}.` + (lost.length ? ` Nicht lesbar: ${lost.join(', ')}.` : ''); $('send').hidden = !files.length;
+  part.push({ name: `Bericht-${files.length + 1}.json`, blob: new Blob([JSON.stringify(log)], { type: 'application/json' }) });
+  await close(); packing = false; parcel = files; $('eh').textContent = 'Bereit für Claude'; $('es').textContent = `${ids.length - lost.length} Scans in ${files.length} ${files.length === 1 ? 'Datei' : 'Dateien'}.` + (small ? ` Nur klein vorhanden: ${small}.` : '') + (lost.length ? ` Nicht lesbar: ${lost.join(', ')}.` : ''); $('send').hidden = !files.length;
 }
 $('send').onclick = async () => {
   if (navigator.canShare?.({ files: parcel })) { try { await navigator.share({ files: parcel }); $('es').textContent = 'Übergeben.'; } catch (e) { if (e.name !== 'AbortError') $('es').textContent = 'Teilen ging nicht: ' + e.message; } return; }
@@ -275,10 +288,10 @@ const picture = async s => { if (s.flat) return { blob: s.flat, w: s.w, h: s.h }
 $('pdf').onclick = () => ready('pdf', $('pdf'), 'Scan-PDF', async () => { const [W, H] = Core.A4, sheets = []; for (const s of shots) { const p = await picture(s), k = Math.min(W / p.w, H / p.h); sheets.push({ w: W, h: H, items: [{ ...p, dw: p.w * k, dh: p.h * k, x: (W - p.w * k) / 2, y: (H - p.h * k) / 2 }] }); } return { blob: Core.imagePdf(sheets, 'Buchscan'), name: `Buch Scan ${day()}.pdf`, type: 'application/pdf' }; });
 $('save').onclick = () => { if (part * 50 >= shots.length) part = 0; const from = part * 50; ready('zip', $('save'), 'Für Übersetzung', async () => ({ blob: await zip(shots.slice(from, from + 50).map((s, i) => ({ name: `${s.flat ? 'Flach' : 'Roh'}-${String(from + i + 1).padStart(4, '0')}.jpg`, blob: s.flat || s.blob }))), name: `Buch-Teil-${String(part + 1).padStart(2, '0')}.zip`, type: 'application/zip' })); };
 (async () => {
-  if (location.hash === '#senden') { // Sendeseite: nur Kennungen lesen, dann Scan für Scan
+  if (location.hash === '#senden' || location.hash === '#fotos') { // Sendeseite: nur Kennungen lesen, dann Scan für Scan
     $('intro').hidden = true; $('end').hidden = false; $('eh').textContent = 'Buch wird geöffnet'; $('es').textContent = 'Scans werden gesucht'; $('pdf').hidden = $('save').hidden = $('back').hidden = true;
     const slow = setTimeout(() => { $('es').textContent = 'Das dauert ungewöhnlich lange. Bitte alle anderen Tabs der Buchkamera schließen.'; }, 12000), keys = await idb('readonly', o => o.getAllKeys()); clearTimeout(slow);
-    if (Array.isArray(keys) && keys.length) await compact(keys); else { $('eh').textContent = 'Hier liegen keine Scans'; $('es').textContent = 'Bitte den Link in dem Browser öffnen, mit dem du gescannt hast.'; } return;
+    if (Array.isArray(keys) && keys.length) await compact(keys, location.hash === '#fotos'); else { $('eh').textContent = 'Hier liegen keine Scans'; $('es').textContent = 'Bitte den Link in dem Browser öffnen, mit dem du gescannt hast.'; } return;
   }
   const l = await idb('readonly', o => o.getAll()); if (Array.isArray(l) && l.length) { shots = l; turned = true; ui(); for (const s of l) { if (s.blob && (!s.G || !s.votes)) s.todo = true; } turn = l.at(-1).turn ?? 0; ui(); } })();
 $('turn').onclick = () => { turn = (turn + 1) % 4; locked = true; for (const s of shots) if (!waiting.has(s.id)) { if (s.blob) { s.turn = turn; s.man = s.todo = true; } else if ((turn + 2) % 4 === s.turn) { s.turn = turn; s.man = true; flipFlat(s); } } ui(); };
