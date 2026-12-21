@@ -26,3 +26,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+--- Töne ---
+- piep.wav (Scannerton), aus react-qr-scanner, MIT-Lizenz, Yudiel Curbelo, https://github.com/yudielcurbelo/react-qr-scanner
+- gleich.mp3 (Hinweis „gleiche Seite“), aus @fastmotion/sfx, CC0 1.0, SFX Kit by Wyzowl
