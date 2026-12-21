@@ -223,6 +223,8 @@ const Core = (() => {
     for (const tok of String(text).split(/(\*\*|\*)/)) { if (tok === '**') bold = !bold; else if (tok === '*') it = !it; else if (tok) out.push([tok, bold || base === 'b' ? 'b' : it !== (base === 'i') ? 'i' : 'r']); }
     return out;
   }
+  // Wortbreiten merken: dasselbe Wort kommt im Buch tausendfach vor und wird je Seite in mehreren Größen probiert
+  const wide = (f, t, size) => { const m = f.seen ||= new Map(); let w = m.get(t); if (w === undefined) m.set(t, w = f.widthOfTextAtSize(t, 1000) / 1000); return w * size; };
   function wrap(text, st, size, width, fonts) {
     const lines = [];
     for (const para of String(text).split('\n')) {
@@ -230,9 +232,9 @@ const Core = (() => {
       for (const [t, f] of runs(para, st.f)) for (const part of t.split(/( +)/)) if (part) words.push([part, f]);
       const push = () => { while (line.length && /^ +$/.test(line.at(-1)[0])) line.pop(); lines.push(line); line = []; w = 0; };
       for (let [t, f] of words) {
-        let tw = fonts[f].widthOfTextAtSize(t, size); const sp = /^ +$/.test(t);
+        let tw = wide(fonts[f], t, size); const sp = /^ +$/.test(t);
         if (w + tw > width && !sp && line.length) push();
-        while (tw > width) { let n = t.length - 1; while (n > 1 && fonts[f].widthOfTextAtSize(t.slice(0, n), size) > width) n--; line.push([t.slice(0, n), f, 0]); push(); t = t.slice(n); tw = fonts[f].widthOfTextAtSize(t, size); }
+        while (tw > width) { let n = t.length - 1; while (n > 1 && wide(fonts[f], t.slice(0, n), size) > width) n--; line.push([t.slice(0, n), f, 0]); push(); t = t.slice(n); tw = wide(fonts[f], t, size); }
         if (sp && !line.length) continue;
         line.push([t, f, w]); w += tw;
       }
@@ -289,7 +291,8 @@ const Core = (() => {
           for (const it of cols[side][k] || []) {
             if (it.fig) { P.drawImage(it.fig.img, { x: X + it.x, y: A4[1] - PAD.top - it.y - it.h, width: it.w, height: it.h }); continue; }
             const by = A4[1] - PAD.top - it.y - it.lh / 2 - it.s * .32; if (it.dot) P.drawText('•', { x: X, y: by, size: it.s, font: fonts.r, color: ink });
-            for (const [t, f, x] of it.line) if (t.trim()) P.drawText(t, { x: X + it.x + x, y: by, size: it.s, font: fonts[f], color: it.grey ? grey : ink });
+            const run = []; for (const [t, f, x] of it.line) { const l = run.at(-1); if (l && l[1] === f) l[0] += t; else run.push([t, f, x]); }
+            for (const [t, f, x] of run) if (t.trim()) P.drawText(t, { x: X + it.x + x, y: by, size: it.s, font: fonts[f], color: it.grey ? grey : ink });
           }
           const foot = k && !cols[side][k] ? '' : pg?.missing ? 'Noch nicht übersetzt' : [pg?.no ? 'Buchseite ' + safe(pg.no) : '', k ? 'Fortsetzung' : ''].filter(Boolean).join(' – ');
           if (foot) { const fw = fonts.r.widthOfTextAtSize(foot, 7.5); P.drawText(foot, { x: side ? A4[0] - PAD.x - fw : PAD.x, y: 20, size: 7.5, font: fonts.r, color: grey }); }

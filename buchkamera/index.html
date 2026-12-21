@@ -5,15 +5,15 @@
 #v{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}video,#ov{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #big{position:absolute;left:0;right:0;top:0;padding:12px 16px;background:#120b0dcc;font-size:19px;font-weight:700;display:flex;gap:12px;align-items:center}#n{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}#dot{width:18px;height:18px;border-radius:50%;background:#888;flex:none}
 #prog{position:absolute;left:0;bottom:0;height:10px;width:0;background:#00b8dc}#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-#pv{position:absolute;right:10px;bottom:16px;width:min(46%,300px);min-height:0;padding:0;border:3px solid #fff;border-radius:8px;overflow:hidden;background:#2d1c21;box-shadow:0 4px 18px #000a}#pv.l{right:auto;left:10px}#pv canvas,#pv img{display:block;width:100%}#pv span{position:absolute;left:0;bottom:0;background:#120b0dd9;color:#fff;font-size:14px;padding:2px 8px;border-radius:0 6px 0 0}#pv.ok{border-color:#3ddc84}#zoom{position:fixed;inset:0;background:#000;overflow:auto;z-index:5;border:0;padding:0;display:block;text-align:left}#zoom img{height:135vh;max-width:none;display:block}#zoom p{position:fixed;left:12px;bottom:12px;margin:0;background:#120b0dcc;color:#fff;padding:6px 12px;border-radius:8px}
+#pv{position:absolute;right:10px;bottom:16px;width:min(46%,300px);min-height:0;padding:0;border:3px solid #fff;border-radius:8px;overflow:hidden;background:#2d1c21;box-shadow:0 4px 18px #000a}#pv.l{right:auto;left:10px}#pv canvas,#pv img{display:block;width:100%}#pv span{position:absolute;left:0;bottom:0;background:#120b0dd9;color:#fff;font-size:14px;padding:2px 8px;border-radius:0 6px 0 0}#pv.ok{border-color:#3ddc84}#zoom{position:fixed;inset:0;background:#000;z-index:5;display:flex;flex-direction:column}#zi{flex:1;min-height:0;overflow:auto}#zi img{display:block;width:100%}#zi img.g{width:auto;max-width:none;height:150vh}#zb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:#120b0d}#zb button{min-height:44px;padding:6px 12px;font-size:16px}#zn{font-weight:700;font-size:15px}
 #ctl{padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}button{font:600 17px system-ui;min-height:48px;padding:8px 16px;border-radius:9px;border:1.5px solid #ff9db3;background:none;color:#ff9db3}button.pri{background:#ff9db3;color:#2a0a13}button:disabled{opacity:.4}select{font:17px system-ui;min-height:48px;border-radius:9px;background:#2d1c21;color:#fff;border:1.5px solid #6b4a53;padding:6px}
 #intro{position:absolute;inset:0;overflow:auto;padding:24px;background:#6e1530}#intro h1{margin:0 0 12px;font-size:34px;line-height:1.1}#intro li{margin:8px 0}#info{font-size:14px;color:#d8bfc5;width:100%}[hidden]{display:none!important}:focus-visible{outline:3px solid #00b8dc}
 body.kopf>*{rotate:180deg}body.kopf{flex-direction:column-reverse}#ctl #run{flex:1 1 60%;min-height:60px;font-size:20px}.auto #shot,.auto #turn,.auto #pdf,.auto #save,.auto #wipe,.auto #hold{display:none}@media(orientation:landscape) and (max-height:520px){body{flex-direction:row}body.kopf{flex-direction:row-reverse}#ctl{width:190px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;overflow:auto}#ctl button,#ctl select{flex:none;min-height:44px;font-size:16px}#pv{width:36%}#ctl #run{flex:none;font-size:17px}}
 </style></head><body>
 <div id="v"><video id="cam" playsinline muted autoplay></video><canvas id="ov"></canvas><div id="big" role="status"><span id="dot"></span><span id="st">Bereit</span><span id="n"></span></div><button id="pv" aria-label="Letzten Scan groß ansehen" hidden></button><div id="prog"></div><div id="flash"></div>
 <div id="intro"><h1>Buchkamera</h1><ol><li>Handy quer über das Buch ins Stativ klemmen, Lautstärke hoch.</li><li>„Automatik starten“ tippen, dann nur noch umblättern und die Seite kurz am Rand festhalten.</li><li>Piep heißt: gescannt, weiterblättern. Steht das Handy kopfüber, wird alles von selbst gedreht.</li></ol><button class="pri" id="go">Kamera starten</button><p id="err" role="alert"></p></div></div>
-<div id="ctl"><button class="pri" id="run" disabled>Automatik starten</button><button id="shot" disabled>Jetzt auslösen</button><button id="undo" disabled>Letzte löschen</button><select id="hold" aria-label="Tempo: wie lange die Seite still liegen muss"><option value="0.4" selected>Schnell</option><option value="1">Mittel</option><option value="2">Langsam</option><option value="t4">Alle 4 s</option><option value="t6">Alle 6 s</option><option value="t8">Alle 8 s</option></select><button id="turn">Bild drehen</button><button id="pdf" disabled>Scan-PDF</button><button id="save" disabled>Für Übersetzung</button><button id="wipe" disabled>Alle löschen</button><div id="info">Die Aufnahmen bleiben auf diesem Gerät. Bucherkennung: Scanic. Glättung: UVDoc. Beide Open Source (MIT).</div></div><button id="zoom" hidden aria-label="Schließen"></button>
-<script src="core.js?v=5"></script><script>
+<div id="ctl"><button class="pri" id="run" disabled>Automatik starten</button><button id="shot" disabled>Jetzt auslösen</button><button id="undo" disabled>Letzte löschen</button><select id="hold" aria-label="Tempo: wie lange die Seite still liegen muss"><option value="0.4" selected>Schnell</option><option value="1">Mittel</option><option value="2">Langsam</option><option value="t4">Alle 4 s</option><option value="t6">Alle 6 s</option><option value="t8">Alle 8 s</option></select><button id="turn">Bild drehen</button><button id="pdf" disabled>Scan-PDF</button><button id="save" disabled>Für Übersetzung</button><button id="wipe" disabled>Alle löschen</button><div id="info">Die Aufnahmen bleiben auf diesem Gerät. Bucherkennung: Scanic. Glättung: UVDoc. Beide Open Source (MIT).</div></div><div id="zoom" hidden role="dialog" aria-label="Scans prüfen"><div id="zi"></div><div id="zb"><button id="zp" aria-label="Vorheriger Scan">Zurück</button><span id="zn"></span><button id="zx" aria-label="Nächster Scan">Weiter</button><button id="zd">Löschen</button><button id="za">Danach einfügen</button><button id="zc" class="pri">Schließen</button></div></div>
+<script src="core.js?v=6"></script><script>
 {
 const $ = i => document.getElementById(i), cam = $('cam'), GW = 160, GH = 120, BX = 16, BY = 12;
 let shots = [], running = false, busy = false, turned = true, past = [], ref = null, ac, track, quad = null, seen = 0, lost = 0, looking = false, turn = 0, fixed = null, acc = [0, 0, 0, 0], probing = false, probed = 0;
@@ -30,12 +30,12 @@ const nr = s => shots.indexOf(s) + 1;
 function show(el, text, ok) { const b = $('pv'), o = b.querySelector('img'); if (o) URL.revokeObjectURL(o.src); const t = document.createElement('span'); t.textContent = text; b.replaceChildren(el, t); b.classList.toggle('ok', !!ok); if (quad) b.classList.toggle('l', quad.reduce((a, p) => a + p[0], 0) / 4 > .56); b.hidden = false; }
 // Sofort nach dem Piep: schnelle Vorschau, danach ersetzt durch den fertigen Scan
 function quick(c, q, n) { try { const Q = turned4(q), M = Core.homography(Q), t = Core.apply(M, .5, 0), u = Core.apply(M, .5, 1), F = { p: [Q[0], t, Q[1], Q[2], u, Q[3]], b: Core.defaultFrame().b }, px = c.getContext('2d').getImageData(0, 0, c.width, c.height), a = [0, 1].map(i => Core.clean(Core.warp(px, F, i, 420), 'clean')), o = mk(a[0].w + a[1].w, Math.max(a[0].h, a[1].h)), x = o.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, o.width, o.height); x.putImageData(new ImageData(a[0].data, a[0].w, a[0].h), 0, 0); x.putImageData(new ImageData(a[1].data, a[1].w, a[1].h), a[0].w, 0); show(o, `Scan ${n}, wird geglättet`); } catch { } }
-let shown = null, same = false;
+let added = null, shown = null, same = false;
 function ui() {
-  if (!shots.includes(shown)) shown = null; const open = shots.filter(s => !s.flat && !s.bad).length, bad = shots.filter(s => s.bad).length; $('n').textContent = shots.length ? shots.length + (shots.length === 1 ? ' Aufnahme' : ' Aufnahmen') : '';
+  if (!shots.includes(shown)) shown = null; const open = shots.filter(s => !s.flat && !s.bad).length, bad = shots.filter(s => s.bad).length; $('n').textContent = after != null ? `Einfügen nach ${shots.findIndex(x => x.id === after) + 1}` : shots.length ? shots.length + (shots.length === 1 ? ' Aufnahme' : ' Aufnahmen') : '';
   $('undo').disabled = $('wipe').disabled = !shots.length; $('pdf').disabled = $('save').disabled = !shots.length || open > 0 || packing; $('run').textContent = running ? 'Automatik anhalten' : shots.length ? 'Automatik fortsetzen' : 'Automatik starten'; document.body.classList.toggle('auto', running);
   if (open) $('info').textContent = `Wird entzerrt: noch ${open}. Danach sind die PDFs bereit.`; else if (bad) $('info').textContent = `Buch nicht erkannt auf Aufnahme ${shots.map((s, i) => s.bad ? i + 1 : 0).filter(Boolean).join(', ')}. Diese bleiben unverändert im PDF.`; else if (shots.length) $('info').textContent = `Alle entzerrt. ${size}`;
-  const l = shots.filter(s => s.flat).at(-1), newest = shots.at(-1); if (!shots.length) { $('pv').hidden = true; shown = null; } else if (l && l !== shown && (l === newest || !$('pv').firstChild || $('pv').hidden)) { shown = l; const im = new Image(); im.alt = ''; im.src = URL.createObjectURL(l.flat); show(im, `Scan ${nr(l)} fertig`, true); }
+  const l = added?.flat ? added : shots.filter(s => s.flat).at(-1), newest = added || shots.at(-1); if (!shots.length) { $('pv').hidden = true; shown = null; } else if (l && l !== shown && (l === newest || !$('pv').firstChild || $('pv').hidden)) { shown = l; const im = new Image(); im.alt = ''; im.src = URL.createObjectURL(l.flat); show(im, `Scan ${nr(l)} fertig`, true); }
 }
 // ---------- Bucherkennung (Scanic, neuronales Netz im Browser) ----------
 let packing = false, size = ''; const SC = import('https://cdn.jsdelivr.net/npm/scanic@1.8.0/dist/scanic.js').catch(() => null);
@@ -44,8 +44,10 @@ const order = q => [q.topLeft, q.topRight, q.bottomRight, q.bottomLeft], turned4
 function setTurn(t) { turn = t; document.body.classList.toggle('kopf', t === 2); }
 const top4 = v => v.indexOf(Math.max(...v)), sure4 = v => { const s = [...v].sort((a, b) => b - a); return s[0] - s[1]; };
 function vote(v) { if (!v) return; acc = acc.map((x, i) => x * .7 + v[i]); if (fixed == null && sure4(acc) > .35) setTurn(top4(acc)); }
+async function flipFlat(s) { const b = await createImageBitmap(s.flat), c = mk(b.width, b.height), x = c.getContext('2d'); x.translate(c.width, c.height); x.rotate(Math.PI); x.drawImage(b, 0, 0); b.close(); s.flat = await new Promise(r => c.toBlob(r, 'image/jpeg', .9)); c.width = 0; pack = null; await idb('readwrite', o => o.put(s)); ui(); }
+function slim() { shots.slice(0, -15).forEach(s => { if (s.flat && s.blob && s !== added) { s.blob = null; idb('readwrite', o => o.put(s)); } }); }
 // Am Ende stimmen benachbarte Aufnahmen gemeinsam ab: so liegen auch reine Bildseiten richtig
-function agree() { if (fixed != null) return; shots.forEach((s, i) => { if (!s.flat || !s.votes) return; const v = [0, 0, 0, 0]; for (let k = Math.max(0, i - 3); k <= Math.min(shots.length - 1, i + 3); k++) shots[k].votes?.forEach((x, j) => v[j] += x * (k === i ? 1.5 : 1)); const t = top4(v); if (t !== s.turn && sure4(v) > .3) { delete s.flat; s.turn = t; process(s); } }); }
+function agree() { if (fixed != null) return; shots.forEach((s, i) => { if (!s.flat || !s.votes) return; const v = [0, 0, 0, 0]; for (let k = Math.max(0, i - 3); k <= Math.min(shots.length - 1, i + 3); k++) shots[k].votes?.forEach((x, j) => v[j] += x * (k === i ? 1.5 : 1)); const t = top4(v); if (t !== s.turn && sure4(v) > .3) { if (s.blob) { delete s.flat; s.turn = t; process(s); } else if ((t + 2) % 4 === s.turn) { s.turn = t; flipFlat(s); } } }); }
 async function find(src, W, H) {
   const m = await SC; if (!m) throw Error('Bucherkennung nicht geladen, bitte Internet prüfen und neu laden'); const k = 448 / Math.max(W, H), c = mk(Math.round(W * k), Math.round(H * k)); c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
   const r = await m.scanDocument(c, { detector: 'ml', ml: { minScore: .6 } }); if (!r.success || !r.corners) return null;
@@ -57,16 +59,16 @@ async function look() {
   looking = false;
 }
 // ---------- Entzerren im Hintergrund (UVDoc) ----------
-const wk = new Worker('worker.js?v=5'), waiting = new Map();
+const wk = new Worker('worker.js?v=6'), waiting = new Map();
 wk.onmessage = async ({ data: d }) => {
   if (d.warn) { $('info').textContent = 'Glättung nicht geladen, es wird nur gerade gerückt.'; return; }
   if (d.probe) { probing = false; vote(d.votes); return; }
   const s = shots.find(x => x.id === d.id); waiting.delete(d.id); if (!s) return; if (d.error) s.bad = true; else { s.flat = d.flat; s.w = d.w; s.h = d.h; s.turn = d.turn; if (!s.votes) { s.votes = d.votes; vote(d.votes); } size = d.bh < 1500 ? 'Tipp: Handy näher ans Buch, dann wird die Schrift schärfer.' : ''; }
-  if (!shots.some(x => !x.flat && !x.bad)) agree();
+  if (!shots.some(x => !x.flat && !x.bad)) agree(); slim(); pack = null;
   await idb('readwrite', o => o.put(s)); ui();
 };
 async function process(s) {
-  if (s.flat || s.bad || waiting.has(s.id)) return; waiting.set(s.id, 1);
+  if (s.flat || s.bad || !s.blob || waiting.has(s.id)) return; waiting.set(s.id, 1);
   if (!s.quad) { try { const b = await createImageBitmap(s.blob); s.quad = await find(b, b.width, b.height); b.close(); } catch { } if (!s.quad) { s.bad = true; waiting.delete(s.id); await idb('readwrite', o => o.put(s)); return ui(); } }
   wk.postMessage({ id: s.id, blob: s.blob, quad: s.quad, turn: s.turn ?? fixed, prior: acc });
 }
@@ -122,9 +124,11 @@ async function capture(auto) {
     for (let k = 0; k < 2; k++) { const c = mk(cam.videoWidth, cam.videoHeight); c.getContext('2d').drawImage(cam, 0, 0); const s = sharp(c); if (s > bs) { if (best) best.width = 0; best = c; bs = s; } else c.width = 0; if (!k) await new Promise(r => setTimeout(r, 50)); }
     const g = gray(), live = quad; tone(OK); $('flash').animate?.([{ opacity: .8 }, { opacity: 0 }], 350); say(running ? 'Umblättern' : 'Aufgenommen', '#3ddc84'); ref = g; turned = flipped = false; same = false; calm = 0; lastShot = lastBig = performance.now(); past = [{ t: lastShot, g }]; $('prog').style.width = 0;
     const k = 1100 / Math.max(best.width, best.height), sm = mk(Math.round(best.width * k), Math.round(best.height * k)); sm.getContext('2d').drawImage(best, 0, 0, sm.width, sm.height);
-    const s = { id: Date.now(), blob: null, quad: null }, made = new Promise(r => best.toBlob(r, 'image/jpeg', .93)); try { s.quad = await find(sm, sm.width, sm.height); } catch { } s.quad ||= live; if (s.quad) quick(sm, s.quad, shots.length + 1);
+    const s = { id: Date.now(), blob: null, quad: null }, made = new Promise(r => best.toBlob(r, 'image/jpeg', .93)); try { s.quad = await find(sm, sm.width, sm.height); } catch { } s.quad ||= live; if (s.quad) quick(sm, s.quad, after == null ? shots.length + 1 : shots.findIndex(x => x.id === after) + 2);
     s.blob = await made; best.width = 0; if (!s.blob) throw Error('Speicher');
-    shots.push(s); if (await idb('readwrite', o => o.put(s)) === null) $('info').textContent = 'Achtung: Der Browser kann nicht zwischenspeichern. Aufnahmen bald sichern und Seite offen lassen.';
+        // Kennung liegt zwischen den Nachbarn, damit die Reihenfolge auch nach dem Neuladen stimmt
+    { const i = after == null ? shots.length : shots.findIndex(x => x.id === after) + 1, a = shots[i - 1]?.id ?? 0, z = shots[i]?.id; s.id = z == null ? Math.max(Date.now(), a + 1) : (a + z) / 2; shots.splice(i, 0, s); if (after != null) after = s.id; added = s; pack = null; part = 0; }
+    if (await idb('readwrite', o => o.put(s)) === null) $('info').textContent = 'Achtung: Der Browser kann nicht zwischenspeichern. Aufnahmen bald sichern und Seite offen lassen.';
     process(s); ui();
   } catch { tone(SAME); say('Aufnahme fehlgeschlagen, bitte sichern', '#ff5a5a'); }
   busy = false;
@@ -155,10 +159,10 @@ function loop() {
   if (calm >= need || now - lastBig > need + 1700) { // Neue Seite: Gleiche Seiten bleiben auch bei Wackeln über 0,75 ähnlich, neue liegen darunter
     if (ref && alike(ref, g) > .75) { turned = false; calm = 0; if (flipped) { same = true; tone(SAME); } return; } capture(true); }
 }
-$('run').onclick = () => { running = !running; turned = !ref || turned; calm = 0; lastShot = lastBig = performance.now(); if (running && !shots.length) turned = true; ac?.resume?.(); ui(); if (!running) say('Pause', '#888'); };
+$('run').onclick = () => { running = !running; if (!running && after != null && added) after = null; turned = !ref || turned; calm = 0; lastShot = lastBig = performance.now(); if (running && !shots.length) turned = true; ac?.resume?.(); ui(); if (!running) say('Pause', '#888'); };
 $('shot').onclick = () => { ac?.resume?.(); capture(false); };
-$('undo').onclick = async () => { const s = shots.pop(); if (!s) return; ref = null; turned = false; await idb('readwrite', o => o.delete(s.id)); ui(); say('Gelöscht. Neu auslösen mit „Jetzt auslösen“', '#888'); };
-let sure; $('wipe').onclick = async () => { if (!sure) { $('wipe').textContent = 'Wirklich alle?'; sure = setTimeout(() => { sure = 0; $('wipe').textContent = 'Alle löschen'; }, 4000); return; } clearTimeout(sure); sure = 0; $('wipe').textContent = 'Alle löschen'; running = false; pack = null; part = 0; await idb('readwrite', o => o.clear()); shots = []; ref = null; turned = true; acc = [0, 0, 0, 0]; fixed = null; ui(); };
+$('undo').onclick = async () => { const s = added || shots.at(-1); if (!s) return; await remove(s); say('Gelöscht, Seite noch einmal auflegen', '#888'); turned = true; ref = null; };
+let sure; $('wipe').onclick = async () => { if (!sure) { $('wipe').textContent = 'Wirklich alle?'; sure = setTimeout(() => { sure = 0; $('wipe').textContent = 'Alle löschen'; }, 4000); return; } clearTimeout(sure); sure = 0; $('wipe').textContent = 'Alle löschen'; running = false; pack = null; part = 0; await idb('readwrite', o => o.clear()); shots = []; added = null; after = null; ref = null; turned = true; acc = [0, 0, 0, 0]; fixed = null; ui(); };
 
 // ZIP ohne Kompression: eine Datei je 50 Aufnahmen, Reihenfolge bleibt erhalten
 const T = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n; });
@@ -183,9 +187,19 @@ const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.
 const picture = async s => { if (s.flat) return { blob: s.flat, w: s.w, h: s.h }; const b = await createImageBitmap(s.blob), r = { blob: s.blob, w: b.width, h: b.height }; b.close(); return r; };
 $('pdf').onclick = () => ready('pdf', $('pdf'), 'Scan-PDF', async () => { const [W, H] = Core.A4, sheets = []; for (const s of shots) { const p = await picture(s), k = Math.min(W / p.w, H / p.h); sheets.push({ w: W, h: H, items: [{ ...p, dw: p.w * k, dh: p.h * k, x: (W - p.w * k) / 2, y: (H - p.h * k) / 2 }] }); } return { blob: Core.imagePdf(sheets, 'Buchscan'), name: `Buch Scan ${day()}.pdf`, type: 'application/pdf' }; });
 $('save').onclick = () => { if (part * 50 >= shots.length) part = 0; const from = part * 50; ready('zip', $('save'), 'Für Übersetzung', async () => ({ blob: await zip(shots.slice(from, from + 50).map((s, i) => ({ name: `${s.flat ? 'Flach' : 'Roh'}-${String(from + i + 1).padStart(4, '0')}.jpg`, blob: s.flat || s.blob }))), name: `Buch-Teil-${String(part + 1).padStart(2, '0')}.zip`, type: 'application/zip' })); };
-(async () => { const l = await idb('readonly', o => o.getAll()); if (Array.isArray(l) && l.length) { shots = l; turned = true; ui(); for (const s of l) { if (s.flat && !s.votes) delete s.flat; await process(s); } } })();
-$('turn').onclick = () => { fixed = ((fixed ?? turn) + 1) % 4; setTurn(fixed); for (const s of shots) if (!waiting.has(s.id)) { delete s.flat; delete s.bad; s.turn = fixed; process(s); } ui(); };
-$('pv').onclick = () => { const l = shown || shots.at(-1), im = new Image(), p = document.createElement('p'), src = $('pv').firstChild; im.src = src.tagName === 'IMG' ? src.src : src.toDataURL('image/png'); im.alt = 'Scan ' + nr(l); p.textContent = 'Tippen schließt'; $('zoom').replaceChildren(im, p); $('zoom').hidden = false; }; $('zoom').onclick = () => { $('zoom').hidden = true; };
-window.__a = () => ref ? +alike(ref, gray()).toFixed(2) : null; window.__t = () => ({ m: $('info').textContent.slice(0, 40), turn, p: window.__p, n: shots.length, flat: shots.filter(s => s.flat).length, st: $('st').textContent });
+(async () => { const l = await idb('readonly', o => o.getAll()); if (Array.isArray(l) && l.length) { shots = l; turned = true; ui(); for (const s of l) { if (s.flat && !s.votes && s.blob) delete s.flat; await process(s); } } })();
+$('turn').onclick = () => { fixed = ((fixed ?? turn) + 1) % 4; setTurn(fixed); for (const s of shots) if (!waiting.has(s.id)) { if (s.blob) { delete s.flat; delete s.bad; s.turn = fixed; process(s); } else if ((fixed + 2) % 4 === s.turn) { s.turn = fixed; flipFlat(s); } } ui(); };
+// Scans prüfen: blättern, löschen, fehlende Seiten an der richtigen Stelle nachholen
+let at = 0, after = null;
+function page(i) {
+  if (!shots.length) { $('zoom').hidden = true; return; } at = Math.max(0, Math.min(shots.length - 1, i)); const s = shots[at], im = new Image(), o = $('zi').firstChild; if (o) URL.revokeObjectURL(o.src);
+  im.src = URL.createObjectURL(s.flat || s.blob); im.alt = `Scan ${at + 1}`; im.onclick = () => im.classList.toggle('g'); $('zi').replaceChildren(im); $('zi').scrollTop = 0; $('zn').textContent = `${at + 1} von ${shots.length}${s.flat ? '' : s.bad ? ', Buch nicht erkannt' : ', wird geglättet'}`; $('zp').disabled = !at; $('zx').disabled = at === shots.length - 1; $('zoom').hidden = false;
+}
+const remove = async s => { const i = shots.indexOf(s); if (i < 0) return; shots.splice(i, 1); pack = null; part = 0; if (after === s.id) after = shots[i - 1]?.id ?? null; if (added === s) { added = null; ref = null; turned = false; } await idb('readwrite', o => o.delete(s.id)); ui(); };
+$('pv').onclick = () => { if (running) $('run').onclick(); page(Math.max(0, shots.indexOf(added || shots.at(-1)))); };
+$('zp').onclick = () => page(at - 1); $('zx').onclick = () => page(at + 1); $('zc').onclick = () => { $('zoom').hidden = true; };
+let sureD; $('zd').onclick = async () => { const b = $('zd'); if (!sureD) { b.textContent = 'Wirklich?'; sureD = setTimeout(() => { sureD = 0; b.textContent = 'Löschen'; }, 3000); return; } clearTimeout(sureD); sureD = 0; b.textContent = 'Löschen'; await remove(shots[at]); page(at); };
+$('za').onclick = () => { after = shots[at].id; ref = null; turned = true; $('zoom').hidden = true; ui(); say(`Neue Scans kommen nach Nr. ${at + 1}`, '#00b8dc'); };
+window.__load = l => { shots = l; ui(); }; window.__ids = () => shots.map(s => [s.id, !!s.blob, s.turn]); window.__a = () => ref ? +alike(ref, gray()).toFixed(2) : null; window.__t = () => ({ m: $('info').textContent.slice(0, 40), turn, p: window.__p, n: shots.length, flat: shots.filter(s => s.flat).length, st: $('st').textContent });
 }
 </script></body></html>
